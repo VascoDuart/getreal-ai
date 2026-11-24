@@ -84,3 +84,4 @@ Fluxos: F1 primeira utilização até ao fim da entrevista; F2 pausa, retoma e t
 - Aula 12 (MVP funcional em `mvp/`, guia em `mvp/LEIAME.md`): conta, persistência (Supabase ou browser), IA real gratuita com Ollama (por omissão `qwen2.5:3b`; a Edge Function `ia` reencaminha para o portátil do grupo por um túnel), voz do browser, contacto visual medido no telemóvel. Sem "Contestar avaliação". Servidor local: `node mvp/servidor-local.mjs` (`--ia-teste --porta 8081` para os testes de ponta a ponta em `mvp/testes/e2e_browser.js`). Testes: `node mvp/testes/teste_ia_nucleo.mjs` e `node mvp/testes/teste_schema.mjs`.
 - O servidor de IA (Ollama, `servidor-local.mjs` e o túnel) corre no computador do João.
 - Repositório: GitHub `VascoDuart/getreal-ai` (privado). Nunca usar a conta com "Haupper" no nome; commits sem a IA como coautora.
+- Testes de usabilidade da Aula 12 (5 participantes, tarefas T1 a T7, SUS, folhas de registo): `docs/11_testes_usabilidade.md`.
