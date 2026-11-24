@@ -194,7 +194,8 @@
   }
 
   function aplicarDados(d) {
-    S.consentimento = d.consentimento || null;
+    // RNF-P06 e T39: um consentimento dado a outra versão do texto não conta; a aplicação pede-o de novo (E01)
+    S.consentimento = d.consentimento && d.consentimento.versao === D.VERSAO_CONSENTIMENTO ? d.consentimento : null;
     S.configs = (d.configuracoes || []).map(function (c) {
       return { id: c.id, cargo: c.cargo, nivel: c.nivel, contexto: c.contexto || '', perfil: c.perfil };
     });
@@ -360,13 +361,13 @@
       '<h1 class="titulo">Antes de começar</h1>' +
       '<p class="sec">Para treinares com o entrevistador, a aplicação usa o microfone e a câmara durante a entrevista.</p>' +
       '<ul class="lista-info">' +
-      '<li>' + ic('mic') + '<div><strong>O que fazemos</strong><span>Transcrevemos a tua voz e medimos o contacto visual, no teu telemóvel. Não gravamos áudio nem vídeo.</span></div></li>' +
+      '<li>' + ic('mic') + '<div><strong>O que fazemos</strong><span>A tua voz é transcrita pelo reconhecimento de voz do teu browser (no Chrome, um serviço da Google). O contacto visual é medido no teu telemóvel. Não gravamos áudio nem vídeo.</span></div></li>' +
       '<li>' + ic('file-text') + '<div><strong>O que guardamos</strong><span>A transcrição das tuas respostas e as notas do relatório, na tua conta. O texto das respostas é analisado por um serviço de IA.</span></div></li>' +
       '<li>' + ic('trash-2') + '<div><strong>Durante quanto tempo</strong><span>Até apagares a transcrição de uma sessão ou a tua conta.</span></div></li>' +
       '</ul>' +
       '<button class="btn-texto" data-a="saberMais" aria-expanded="' + S.saberMais + '">' + (S.saberMais ? 'Mostrar menos' : 'Saber mais') + '</button>' +
-      (S.saberMais ? '<p class="sec peq">Os dados são tratados de acordo com o RGPD e não são usados para outros fins nem vendidos. O texto das respostas é enviado ao serviço de IA só para gerar o entrevistador e o relatório, sem o teu e-mail nem a tua identificação. ' +
-        'Nesta versão de teste, a transcrição usa o reconhecimento de voz do teu browser, que ' + (VOZ.noDispositivo ? 'funciona no teu telemóvel.' : 'pode usar o serviço do fabricante do browser (Google ou Apple) para transcrever. O GetReal AI não guarda o áudio.') +
+      (S.saberMais ? '<p class="sec peq">Os dados são tratados de acordo com o RGPD e não são usados para outros fins nem vendidos. O texto das respostas é analisado por um modelo de IA a correr num computador do grupo, só para gerar o entrevistador e o relatório, sem o teu e-mail nem a tua identificação. ' +
+        'Para transcrever a voz, o browser envia o áudio ao serviço de reconhecimento de voz do fabricante (Google no Chrome, Apple no Safari), que devolve o texto; o GetReal AI nunca recebe nem guarda o áudio. O vídeo da câmara nunca sai do telemóvel.' +
         ' Podes retirar o consentimento quando quiseres, no ecrã Conta.</p>' : '') +
       '</div>' +
       '<div class="rodape">' +
@@ -829,7 +830,7 @@
           '<h2 id="dlgTitulo">Termos e política de privacidade</h2><div class="sec peq" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px">' +
           '<p style="margin:0">O GetReal AI é um projeto académico (MEI, ISEC) para treinar entrevistas de emprego. Os relatórios são feedback de treino e não avaliações de recrutamento.</p>' +
           '<p style="margin:0">Para usar a aplicação tens de ter pelo menos 16 anos.</p>' +
-          '<p style="margin:0">Guardamos o teu e-mail, as configurações, a transcrição das respostas e os relatórios. Não gravamos áudio nem vídeo. O texto das respostas é analisado por um modelo de IA aberto (Ollama) a correr num computador do grupo, só para gerar o entrevistador e o relatório, sem o teu e-mail nem a tua identificação. O texto não é enviado a empresas de IA.</p>' +
+          '<p style="margin:0">Guardamos o teu e-mail, as configurações, a transcrição das respostas e os relatórios. Não gravamos áudio nem vídeo. A voz é transcrita pelo reconhecimento de voz do browser (no Chrome, um serviço da Google, que recebe o áudio só para o transcrever). O texto das respostas é analisado por um modelo de IA aberto (Ollama) a correr num computador do grupo, só para gerar o entrevistador e o relatório, sem o teu e-mail nem a tua identificação. O texto não é enviado a empresas de IA.</p>' +
           '<p style="margin:0">Podes apagar a transcrição de cada sessão, retirar o consentimento e apagar a conta a qualquer momento. Apagar a conta remove todos os teus dados.</p></div>' +
           '<div class="acoes"><button class="btn prim" data-a="fecharDialogo">Fechar</button></div></div></div>';
       }

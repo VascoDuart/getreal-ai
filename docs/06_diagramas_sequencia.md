@@ -43,7 +43,7 @@ Os três casos de uso da Fase II mantêm-se. A Meta 2 (protótipo e estados) acr
 - O consentimento (RGPD) e as permissões de câmara e microfone são pré-condições do UC-001. Estão no DSS-00.
 
 **Pressupostos usados nos diagramas** (confirmados no modelo de domínio, Aula 10, e na decisão D2 sobre a gravação)
-- **Transcrição no dispositivo:** a voz do utilizador é transcrita pela aplicação (reconhecimento de voz do sistema operativo). Assim, o modo legendas continua a funcionar quando o Serviço de avatar e voz falha, e o áudio não sai do telemóvel para ser transcrito.
+- **Transcrição pela aplicação:** a voz do utilizador é transcrita pela aplicação com o reconhecimento de voz do browser (no Chrome, um serviço da Google que recebe o áudio só para transcrever; revisão da decisão D2 a 25 nov 2026). Assim, o modo legendas continua a funcionar quando o Serviço de avatar e voz falha, e o áudio nunca chega aos serviços do GetReal AI.
 - **Contacto visual medido no dispositivo:** a aplicação calcula a percentagem de tempo a olhar para a câmara. Só a métrica é enviada ao Serviço LLM, nunca o vídeo.
 - **Serviço de avatar e voz:** só sintetiza a voz e o vídeo do entrevistador a partir de texto.
 
@@ -187,7 +187,7 @@ sequenceDiagram
         S-->>U: avatar a falar + legendas (estado "a falar")
         S-->>U: abre a janela de resposta de 8 s (estado "a ouvir")
         U->>S: responder(voz e vídeo)
-        S->>S: transcrever a resposta e medir o olhar (no dispositivo)
+        S->>S: transcrever a resposta (voz do browser) e medir o olhar (no dispositivo)
         S->>S: guardar pergunta e resposta na transcrição da sessão
     end
     Note over U,S: com o tempo esgotado, o entrevistador passa ao fecho e à despedida
@@ -232,7 +232,7 @@ sequenceDiagram
         end
     else utilizador pede para reformular ("Pode reformular a pergunta?")
         U->>S: responder(voz com o pedido)
-        S->>S: transcrever (no dispositivo)
+        S->>S: transcrever (reconhecimento de voz do browser)
         S->>L: interpretarResposta(texto, pergunta atual)
         L-->>S: intenção: pedido de reformulação
         alt pergunta ainda não reformulada
@@ -311,7 +311,7 @@ sequenceDiagram
         A--xS: sem resposta
         S-->>U: faixa "O vídeo e a voz do entrevistador não estão disponíveis" (modo legendas)
         S-->>U: avatar estático, pergunta só nas legendas, estado "Modo legendas"
-        Note over U,S: o utilizador continua a responder por voz (a transcrição é feita no dispositivo)
+        Note over U,S: o utilizador continua a responder por voz (a transcrição é feita pela aplicação)
     else FE3: ligação à internet perdida
         S->>S: pausar temporizador e microfone
         S-->>U: faixa "Sem ligação. A entrevista está em pausa."
@@ -401,7 +401,7 @@ sequenceDiagram
         API-->>App: texto + endereço do vídeo
         App-->>U: avatar a falar + legendas, janela de resposta
         U->>App: resposta por voz e vídeo
-        App->>App: transcrever e medir o olhar (no dispositivo)
+        App->>App: transcrever (voz do browser) e medir o olhar (no dispositivo)
         App->>API: enviarResposta(idSessão, texto, duração, % olhar)
         API->>BD: inserir Resposta
     end
@@ -428,7 +428,7 @@ sequenceDiagram
 
 **Latência:** todas as chamadas da entrevista acontecem com o estado "a pensar" e a animação de espera, e o temporizador não conta nesse tempo. É a resposta ao compromisso central do modelo i\* (realismo do avatar contra latência).
 
-**Privacidade (RGPD):** o áudio e o vídeo do utilizador são processados só no telemóvel e não são guardados nem enviados aos serviços de IA (decisão D2, `docs/08_conta_e_gravacao.md`). Só o texto transcrito e a métrica de contacto visual chegam ao Serviço LLM. A transcrição fica na conta do utilizador e pode ser apagada (DSS-03).
+**Privacidade (RGPD):** o áudio e o vídeo do utilizador não são guardados nem enviados aos serviços de IA (decisão D2, `docs/08_conta_e_gravacao.md`). O vídeo é processado só no telemóvel; o áudio vai apenas ao reconhecimento de voz do browser para ser transcrito. Só o texto transcrito e a métrica de contacto visual chegam ao Serviço LLM. A transcrição fica na conta do utilizador e pode ser apagada (DSS-03).
 
 ---
 
@@ -443,7 +443,7 @@ sequenceDiagram
 | Dar voz e imagem ao entrevistador | | Pede e reproduz | | ✔ |
 | Responder por voz, pedir reformulação | ✔ | | | |
 | Contar o tempo, abrir a janela de resposta, detetar silêncio | | ✔ | | |
-| Transcrever a voz e medir o contacto visual | | ✔ (no dispositivo) | | |
+| Transcrever a voz e medir o contacto visual | | ✔ (voz: reconhecimento do browser; olhar: no dispositivo) | | |
 | Pausar, continuar, terminar | ✔ | Para e retoma o tempo e o microfone | | |
 | Mascarar a latência (animação de espera) | | ✔ | | |
 | Tratar falhas dos serviços (tentar de novo, perguntas base, modo legendas, pendente) | Escolhe a opção | ✔ | | |

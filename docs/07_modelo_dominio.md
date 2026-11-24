@@ -9,7 +9,7 @@
 
 **Decisões que o modelo segue** (detalhe em `docs/08_conta_e_gravacao.md`)
 - **D1 Identificação:** conta com e-mail e palavra-passe, gerida por um serviço de autenticação externo. O modelo guarda o identificador da conta e o e-mail, nunca a palavra-passe.
-- **D2 Gravação:** o áudio e o vídeo não se guardam. A voz é transcrita e o contacto visual é medido no telemóvel. Só texto e métricas vão para o servidor e para o Serviço LLM.
+- **D2 Gravação:** o áudio e o vídeo não se guardam. A voz é transcrita pelo reconhecimento de voz do browser e o contacto visual é medido no telemóvel. Só texto e métricas vão para o servidor e para o Serviço LLM.
 
 ---
 
@@ -35,7 +35,7 @@
 - **Próximo foco** (E03): calcula-se a partir do último relatório gerado, escolhendo o parâmetro com a nota mais baixa. Não se guarda.
 - **Permissões de câmara e microfone:** pertencem ao sistema operativo e leem-se sempre que a aplicação abre. Só a falta de câmara fica registada na sessão, porque muda o relatório.
 - **Exportação do relatório:** gera um ficheiro no momento. Não fica guardada.
-- **Áudio e vídeo da entrevista:** processados no telemóvel durante a entrevista e descartados (D2). Não são uma entidade do domínio.
+- **Áudio e vídeo da entrevista:** processados durante a entrevista e descartados (D2): o vídeo no telemóvel, o áudio pelo reconhecimento de voz do browser. Não são uma entidade do domínio.
 - **Palavra-passe:** pertence ao Serviço de autenticação (RN05).
 
 ---
@@ -390,7 +390,7 @@ stateDiagram-v2
 | Reação ao silêncio | Sim | Servidor | Com a sessão | Não | Relatório ("ficaste 9 segundos em silêncio") |
 | Resposta | Sim | Servidor | Texto: até apagar a transcrição. Duração e olhar: com a sessão | **Sim** (o que a pessoa disse) | Gerar o relatório e citar excertos |
 | Evento da sessão | Sim | Servidor | Com a sessão | Não | Explicar interrupções e medir a fiabilidade |
-| Áudio e vídeo da entrevista | **Não** (decisão D2) | Processados no telemóvel e descartados | Só durante a entrevista | **Sim** (voz e imagem) | Nenhuma funcionalidade os usa (minimização, RGPD) |
+| Áudio e vídeo da entrevista | **Não** (decisão D2) | Vídeo processado no telemóvel; áudio transcrito pelo reconhecimento de voz do browser; ambos descartados | Só durante a entrevista | **Sim** (voz e imagem) | Nenhuma funcionalidade os usa (minimização, RGPD) |
 | Relatório, Avaliação, Observação | Sim | Servidor | Até o utilizador apagar. Excertos: até apagar a transcrição | Os excertos, sim | Consultar no histórico, próximo foco |
 | Pergunta base | Sim | Servidor (dados de referência) e cópia na app | Permanente | Não | Funcionar quando o LLM falha |
 | Palavra-passe e sessão de autenticação | Não no GetReal AI | Serviço de autenticação (palavra-passe cifrada) e token no dispositivo | Até mudar a palavra-passe ou terminar sessão | Sim | RN05: o GetReal AI nunca a guarda

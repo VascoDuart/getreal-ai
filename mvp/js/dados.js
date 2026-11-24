@@ -11,7 +11,7 @@ window.DADOS = (function () {
   'use strict';
 
   const CFG = window.GETREAL_CONFIG || {};
-  const VERSAO_CONSENTIMENTO = 'v2-2026-11 (sem gravação, decisão D2)';
+  const VERSAO_CONSENTIMENTO = 'v3-2026-11 (sem gravação; voz transcrita pelo serviço do browser, decisão D2 revista)';
   const MAX_TENTATIVAS = 5;              // RNF-S03
   const BLOQUEIO_MS = 5 * 60 * 1000;
 

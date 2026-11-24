@@ -46,8 +46,10 @@
 ### 2.1 Decisão (escolhida pelo grupo)
 
 **Não se guarda a gravação.** O áudio e o vídeo da câmara são processados em tempo real no telemóvel, durante a entrevista, e descartados logo a seguir:
-- o áudio é transcrito no dispositivo, e fica só o texto (a transcrição);
+- o áudio é transcrito pelo reconhecimento de voz do browser (revisão de 25 nov 2026, abaixo), e fica só o texto (a transcrição);
 - o vídeo serve para medir o contacto visual no dispositivo, e fica só a percentagem de tempo a olhar para a câmara.
+
+**Revisão (25 nov 2026, decidida pelo grupo durante a construção do MVP):** a transcrição no próprio telemóvel só existe em alguns browsers. O grupo aceitou que a voz seja transcrita pelo reconhecimento de voz do browser, que no Chrome envia o áudio a um serviço da Google (no Safari, da Apple) só para o transcrever. A decisão central mantém-se: o GetReal AI não grava, não recebe e não guarda áudio nem vídeo; guarda só a transcrição. O vídeo continua a ser processado só no telemóvel. Quando o browser oferece reconhecimento no dispositivo, o MVP usa-o. O texto do consentimento (secção 4.3) diz-o ao utilizador, e o consentimento passou à versão v3.
 
 ### 2.2 Justificação
 
@@ -63,7 +65,7 @@
 | Artefacto | Antes | Depois |
 |---|---|---|
 | UC-003 Receber relatório (Fase II) | Alternativa "apagar gravação e transcrição" | "Apagar transcrição" (a transcrição e os excertos citados no relatório) |
-| Regra RN02 (UC-001, Fase II) | "A voz e o vídeo são dados sensíveis: exigem consentimento e podem ser apagados." | "A voz e o vídeo são processados só no telemóvel durante a entrevista e não são guardados. A transcrição exige consentimento e pode ser apagada." |
+| Regra RN02 (UC-001, Fase II) | "A voz e o vídeo são dados sensíveis: exigem consentimento e podem ser apagados." | "A voz e o vídeo não são guardados. A voz é transcrita pelo reconhecimento de voz do browser e o vídeo é processado só no telemóvel. A transcrição exige consentimento e pode ser apagada." |
 | E01 Consentimento | "a aplicação grava a tua voz e imagem" | Texto novo na secção 4.3 (não grava; transcreve e mede o olhar no telemóvel) |
 | E07, E08 e B10 (Meta 2) | "Apagar gravação e transcrição", "Gravação e transcrição apagadas" | "Apagar transcrição", "Transcrição apagada" |
 | Diagramas de sequência (Aula 09) | "iniciar gravação", "parar temporizador e gravação", "apagar gravação e transcrição" | Atualizados em `docs/06_diagramas_sequencia.md` |
@@ -139,7 +141,7 @@
 
 > **Antes de começar**
 > Para treinares com o entrevistador, a aplicação usa o microfone e a câmara durante a entrevista.
-> - **O que fazemos:** transcrevemos a tua voz e medimos o contacto visual, no teu telemóvel. Não gravamos áudio nem vídeo.
+> - **O que fazemos:** a tua voz é transcrita pelo reconhecimento de voz do teu browser (no Chrome, um serviço da Google). O contacto visual é medido no teu telemóvel. Não gravamos áudio nem vídeo.
 > - **O que guardamos:** a transcrição das tuas respostas e as notas do relatório, na tua conta.
 > - **Para quê:** gerar as legendas e o relatório de feedback. O texto das respostas é analisado por um serviço de IA.
 > - **Durante quanto tempo:** até apagares a transcrição de uma sessão ou a tua conta.
@@ -242,7 +244,7 @@ flowchart LR
 | RNF-S02 | Segurança | Toda a comunicação entre a app, a API e os serviços usa HTTPS. | Nenhum pedido HTTP sem cifra nos registos de rede. |
 | RNF-S03 | Segurança | Depois de 5 tentativas de entrada falhadas seguidas, a entrada bloqueia 5 minutos. | Teste com 6 tentativas erradas. |
 | RNF-S04 | Segurança | As mensagens de erro de entrada e de recuperação não revelam se um e-mail tem conta. | Mesma mensagem para e-mails registados e não registados. |
-| RNF-P01 | Privacidade | O áudio e o vídeo do utilizador nunca saem do telemóvel nem são guardados (D2). | Inspeção dos pedidos de rede e do armazenamento do telemóvel durante uma entrevista. |
+| RNF-P01 | Privacidade | O áudio e o vídeo do utilizador não são guardados nem enviados aos serviços do GetReal AI; o áudio só vai ao serviço de reconhecimento de voz do browser (D2 revista). | Inspeção dos pedidos de rede e do armazenamento do telemóvel durante uma entrevista. |
 | RNF-P02 | Privacidade | Apagar a conta remove todos os dados do utilizador de imediato. | Consulta à base de dados depois de apagar: 0 registos ligados ao utilizador. |
 | RNF-U01 | Usabilidade | Criar conta e chegar a E03 leva menos de 2 minutos a um utilizador novo. | Medido nos testes de usabilidade (Aula 12). |
 | RNF-A01 | Acessibilidade | Os campos têm rótulos visíveis, os erros aparecem por baixo do campo em texto (não só em cor) e há "Mostrar" na palavra-passe. | Revisão dos ecrãs E09 a E11 e leitor de ecrã. |

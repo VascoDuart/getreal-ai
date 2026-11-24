@@ -72,7 +72,7 @@ Prioridade MoSCoW: **M** (must, obrigatório no MVP), **S** (should). Os requisi
 | RF-10 | O sistema inicia uma sessão de 5 minutos com a configuração escolhida. | UC-001 | O1 | M |
 | RF-11 | O entrevistador faz cada pergunta com vídeo e voz do avatar e com legendas por baixo do avatar. | UC-001 | O1 | M |
 | RF-12 | Enquanto a IA prepara a pergunta, o avatar mostra uma animação de espera e o temporizador não conta. | UC-001 | O5 | M |
-| RF-13 | O utilizador responde por voz numa janela de resposta, e a resposta é transcrita no telemóvel. | UC-001 | O1, O4 | M |
+| RF-13 | O utilizador responde por voz numa janela de resposta, e a resposta é transcrita pela aplicação (reconhecimento de voz do browser). | UC-001 | O1, O4 | M |
 | RF-14 | Ao fim de 8 segundos de silêncio, o entrevistador reage conforme o nível (Baixa: dica fora da personagem; Média: simplifica; Alta: pressiona). No 2.º silêncio passa à pergunta seguinte. | UC-001 | O1 | M |
 | RF-15 | O utilizador pode pedir por voz para reformular a pergunta, uma vez por pergunta. | UC-001 | O3 | S |
 | RF-16 | O utilizador pausa e continua a entrevista; o tempo e o microfone param durante a pausa. | UC-001 | O3 | M |
@@ -115,7 +115,7 @@ Mesma estrutura da ficha UC-001 da Fase II. A ficha UC-001 é a versão revista 
 | Prioridade | Alta |
 | Frequência de utilização | Elevada (atividade central e repetida) |
 
-**2. Descrição.** O utilizador inicia uma entrevista com a configuração escolhida. O avatar coloca perguntas e reage em tempo real, mantendo uma pressão realista mesmo quando o utilizador hesita. A voz é transcrita e o contacto visual é medido no telemóvel, sem gravar áudio nem vídeo. No fim, a sessão fica guardada com a transcrição e segue para o relatório (UC-003).
+**2. Descrição.** O utilizador inicia uma entrevista com a configuração escolhida. O avatar coloca perguntas e reage em tempo real, mantendo uma pressão realista mesmo quando o utilizador hesita. A voz é transcrita pelo reconhecimento de voz do browser e o contacto visual é medido no telemóvel, sem gravar áudio nem vídeo. No fim, a sessão fica guardada com a transcrição e segue para o relatório (UC-003).
 
 **3. Pré-condições**
 - Utilizador com sessão iniciada (UC-004).
@@ -133,7 +133,7 @@ Mesma estrutura da ficha UC-001 da Fase II. A ficha UC-001 é a versão revista 
 4. O sistema obtém o vídeo e a voz através do Serviço de avatar e voz e apresenta o avatar a falar, com legendas.
 5. O sistema abre a janela de resposta (8 segundos para começar a falar).
 6. O utilizador responde por voz.
-7. O sistema transcreve a resposta e mede o olhar no telemóvel e guarda a pergunta e a resposta.
+7. O sistema transcreve a resposta (reconhecimento de voz do browser), mede o olhar no telemóvel e guarda a pergunta e a resposta.
 8. Repetem-se os passos 3 a 7 enquanto houver tempo e perguntas.
 9. Com o tempo esgotado, o entrevistador fecha a entrevista e despede-se.
 10. O sistema termina a sessão e segue para o relatório (UC-003).
@@ -152,7 +152,7 @@ Mesma estrutura da ficha UC-001 da Fase II. A ficha UC-001 é a versão revista 
 
 **8. Regras de negócio**
 - RN01: a latência real é mascarada com animações de espera, e o tempo "a pensar" não conta para os 5 minutos.
-- RN02 (revista): a voz e o vídeo são processados só no telemóvel durante a entrevista e não são guardados. A transcrição exige consentimento e pode ser apagada.
+- RN02 (revista): a voz e o vídeo não são guardados; a voz é transcrita pelo reconhecimento de voz do browser e o vídeo é processado só no telemóvel. A transcrição exige consentimento e pode ser apagada.
 - RN03: o comportamento perante o silêncio depende do nível de agressividade.
 - RN07: cada pergunta pode ser reformulada uma vez e ter no máximo dois silêncios (RI09, RI10).
 
@@ -163,7 +163,7 @@ Mesma estrutura da ficha UC-001 da Fase II. A ficha UC-001 é a versão revista 
 | Campo | Descrição | Obrigatório | Validação |
 |---|---|---|---|
 | Configuração | Cargo, nível, contexto e perfil do entrevistador | Sim | Configuração válida (RI01, RI02) |
-| Resposta do utilizador | Voz captada na janela de resposta, transcrita no telemóvel | Não | Começa dentro de 8 segundos; senão conta como silêncio |
+| Resposta do utilizador | Voz captada na janela de resposta, transcrita pelo reconhecimento de voz do browser | Não | Começa dentro de 8 segundos; senão conta como silêncio |
 | Olhar | Imagem da câmara, usada só para medir a percentagem de olhar | Não | Só se a câmara estiver autorizada |
 
 **11. Dados de saída:** perguntas e reações do avatar (vídeo, voz e legendas); sessão guardada com perguntas, respostas transcritas, reações, eventos e percentagem de olhar.

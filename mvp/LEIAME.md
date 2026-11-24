@@ -1,6 +1,6 @@
 # GetReal AI - MVP funcional (Meta 3, Aula 12)
 
-Evolução do protótipo da Meta 2 (`prototipo/`) para um MVP com conta, dados guardados, IA real e voz. Tudo gratuito: o modelo de IA é aberto e corre num computador do grupo com o [Ollama](https://ollama.com).
+Evolução do protótipo da Meta 2 (`prototipo/`) para um MVP com conta, dados guardados, IA real e voz. Tudo gratuito: o modelo de IA é aberto e corre no computador do João com o [Ollama](https://ollama.com).
 
 ## O que tem
 
@@ -10,10 +10,13 @@ Evolução do protótipo da Meta 2 (`prototipo/`) para um MVP com conta, dados g
 | Dados guardados | Supabase (PostgreSQL com regras de acesso por linha) ou, no modo local, o browser. As 13 tabelas do modelo lógico, com as regras RI01 a RI22. Fila no telemóvel quando não há ligação. | RF-34, RI01 a RI22, RNF-F01, RNF-S05, RNF-P02 |
 | IA | Perfil do entrevistador e guião, pergunta de seguimento adaptada à resposta à P3, relatório com notas, pontos fortes e excertos. Saída JSON com esquema, validada antes de guardar. | UC-001 a UC-003, RF-30, RF-31, RNF-Q01 a RNF-Q03, RNF-S07 |
 | Falhas da IA | 2 novas tentativas (1 s e 3 s); depois, perguntas base e relatório pendente, gerado mais tarde. | RF-20, RF-33, RNF-F02, RNF-F04, RNF-F05 |
-| Voz | O entrevistador fala com a voz do browser; a resposta é transcrita ao vivo (ou escrita). Silêncio de 8 s, reformulação por voz ou por botão. | RF-11, RNF-A03 |
+| Voz | O entrevistador fala com a voz do browser; a resposta é transcrita ao vivo pelo reconhecimento de voz do browser (no Chrome, um serviço da Google; decisão D2 revista) ou escrita. Silêncio de 8 s, reformulação por voz ou por botão. | RF-11, RF-13, RNF-A03, RNF-P01 |
 | Contacto visual | Medido no telemóvel com o MediaPipe Face Landmarker (orientação do rosto e íris). O vídeo não é mostrado, gravado nem enviado. | D2, RI11, RNF-P01 |
 
-## 1. Correr no portátil (modo local, sem Supabase)
+## 1. Correr no computador do João (servidor de IA)
+
+O computador do João é o servidor de IA do grupo: corre o Ollama, o `servidor-local.mjs` e, quando é preciso acesso de fora, o túnel. Os outros abrem a aplicação no browser (pelo endereço do túnel ou, na mesma rede, pelo endereço do computador do João).
+
 
 1. Instalar o Node.js 20 ou superior e o Ollama (https://ollama.com/download).
 2. Descarregar um modelo (uma vez):
@@ -28,11 +31,16 @@ Evolução do protótipo da Meta 2 (`prototipo/`) para um MVP com conta, dados g
    ```
 4. Abrir http://localhost:8080 no Chrome ou no Edge. As contas e os dados ficam neste browser.
 
+**Alternativa: Ollama no computador do João, aplicação noutro computador da mesma rede.** No computador do João, permitir ligações da rede (`$env:OLLAMA_HOST = "0.0.0.0"` antes de arrancar o Ollama, e abrir a porta 11434 na firewall do Windows). No outro computador:
+```powershell
+$env:OLLAMA_URL = "http://<endereço-IP-do-João>:11434"; node servidor-local.mjs
+```
+
 Se o Ollama não estiver a correr, a aplicação mostra os estados de IA indisponível e permite treinar com perguntas base (é o cenário de erro da apresentação).
 
 ### Testes de usabilidade com telemóveis
 
-O microfone e a câmara só funcionam em HTTPS. Para os participantes usarem o próprio telemóvel, criar um túnel gratuito para o portátil (Cloudflare, sem conta):
+O microfone e a câmara só funcionam em HTTPS. Para os participantes usarem o próprio telemóvel, criar um túnel gratuito no computador do João (Cloudflare, sem conta):
 
 ```powershell
 cloudflared tunnel --url http://localhost:8080
@@ -42,7 +50,7 @@ O comando mostra um endereço `https://...trycloudflare.com` para abrir no telem
 
 ## 2. Publicar (link aberto para o relatório final)
 
-Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Function `ia` do Supabase verifica a sessão e os limites de uso e reencaminha os pedidos para o servidor do grupo (portátil com Ollama, por um túnel). Com o portátil desligado, o site continua a funcionar com perguntas base e relatórios pendentes.
+Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Function `ia` do Supabase verifica a sessão e os limites de uso e reencaminha os pedidos para o servidor do grupo (computador do João com Ollama, por um túnel). Com o computador do João desligado, o site continua a funcionar com perguntas base e relatórios pendentes.
 
 ### 2.1 Supabase (plano gratuito)
 1. Criar o projeto numa região da União Europeia (RNF-P05).
@@ -57,9 +65,9 @@ Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Functi
    ```
 6. Segredos da função (Edge Functions > Secrets, ou `npx supabase secrets set ...`):
    - `GETREAL_IA` = `servidor`
-   - `IA_URL` = endereço do túnel do portátil (`https://...trycloudflare.com`)
+   - `IA_URL` = endereço do túnel do computador do João (`https://...trycloudflare.com`)
    - `IA_TOKEN` = uma palavra secreta escolhida pelo grupo
-7. No portátil, arrancar o servidor com a mesma palavra secreta e o túnel:
+7. No computador do João, arrancar o servidor com a mesma palavra secreta e o túnel:
    ```powershell
    $env:GETREAL_IA_TOKEN = "a-mesma-palavra-secreta"; node servidor-local.mjs
    ```
@@ -92,7 +100,7 @@ Abrir com `?painel=1`. Permite simular respostas, provocar falhas (IA, voz, micr
 - **Latência (RNF-D02).** Com um modelo local sem placa gráfica, o seguimento demora vários segundos e o perfil até um minuto: o RNF-D02 (mediana de 2,5 s) não é cumprido nesse caso. Mede-se com o campo `latenciaMs` guardado em cada pergunta.
 - **interpretarResposta** é feito no telemóvel, com uma lista de expressões ("pode repetir", "não percebi"...), e há também o botão "Reformular pergunta".
 - **Avatar simulado.** Desenho simples com animação da boca e voz do browser (o enunciado aceita IA simulada justificada; um avatar fotorrealista teria custo e latência incompatíveis com um MVP gratuito).
-- **Reconhecimento de voz.** Usa o reconhecimento do browser. No Chrome, o áudio pode ser enviado ao serviço da Google para transcrição (não é guardado pelo GetReal AI), o que contradiz em parte o "no teu telemóvel" da decisão D2. Opções em análise pelo grupo: ver `docs/registo_ia.md`.
-- **Contacto visual** é uma estimativa (orientação do rosto e posição das íris), não um medidor de olhar calibrado.
+- **Reconhecimento de voz (decisão D2 revista a 25 nov 2026).** Usa o reconhecimento do browser. No Chrome, o áudio é enviado a um serviço da Google só para ser transcrito; o GetReal AI não recebe nem guarda áudio. Quando o browser oferece reconhecimento no dispositivo, é usado. O consentimento (versão v3) indica-o, e quem aceitou a versão anterior aceita de novo.
+- **Contacto visual** é medido só no telemóvel, mas é uma estimativa (orientação do rosto e posição das íris), não um medidor de olhar calibrado.
 - **Modelos pequenos** podem escrever frases do português do Brasil ou falhar o formato; a validação recusa respostas fora do esquema e a aplicação usa então o modo de recurso.
 - **Alternativa paga (opcional):** `GETREAL_IA=anthropic` com `ANTHROPIC_API_KEY` usa o SDK da Anthropic (`npm install` na pasta `mvp`).

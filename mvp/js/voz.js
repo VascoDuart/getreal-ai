@@ -1,10 +1,10 @@
 /*
- * GetReal AI - voz no MVP (no telemóvel, sem enviar áudio para nenhum servidor: decisão D2, RNF-P01)
+ * GetReal AI - voz no MVP (decisão D2 revista a 25 nov 2026: o GetReal AI não recebe nem guarda áudio)
  *   - fala do entrevistador: síntese de voz do browser (speechSynthesis), em pt-PT quando existir;
  *   - resposta do candidato: reconhecimento de voz do browser (SpeechRecognition), em pt-PT.
  * Se o browser não tiver reconhecimento de voz (por exemplo Firefox), a entrevista aceita respostas escritas.
- * Nota: no Chrome, o reconhecimento de voz pode usar o serviço da Google para transcrever; no LEIAME do MVP
- * está documentado como limitação face à decisão D2.
+ * O reconhecimento de voz do browser envia o áudio ao serviço do fabricante (Google no Chrome, Apple no Safari) só para
+ * transcrever; o grupo aceitou esta opção (decisão D2 revista). Quando o browser oferece reconhecimento no dispositivo, usa-o.
  */
 window.VOZ = (function () {
   'use strict';

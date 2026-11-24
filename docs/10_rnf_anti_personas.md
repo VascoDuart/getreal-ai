@@ -38,7 +38,7 @@
 | RNF-F04 | As novas tentativas não sobrecarregam os serviços. | RF-20 | **2 novas tentativas**, com espera de 1 s e de 3 s. | Revisão e teste automático | M |
 | RNF-F05 | Um relatório pendente não fica esquecido. | RF-33 | É gerado automaticamente na primeira abertura da aplicação depois de o serviço voltar, ou ao tocar em "Tentar agora". | Teste automático | S |
 | RNF-F06 | O servidor está disponível durante o período de testes e de avaliação. | Aula 12 | Disponibilidade **≥ 99 %** entre 26 de novembro e 3 de dezembro de 2026. | Registo (monitorização do alojamento) | M |
-| RNF-F07 | A transcrição feita no telemóvel tem qualidade suficiente para o relatório. | O2, decisão D2 | Taxa de erro de palavras **≤ 15 %** em 20 respostas de teste em português de Portugal e **≤ 20 %** em inglês. | Teste com gravações de referência (só para o teste) | M |
+| RNF-F07 | A transcrição feita pelo reconhecimento de voz do browser tem qualidade suficiente para o relatório. | O2, decisão D2 | Taxa de erro de palavras **≤ 15 %** em 20 respostas de teste em português de Portugal e **≤ 20 %** em inglês. | Teste com gravações de referência (só para o teste) | M |
 
 ### 1.3 Usabilidade
 
@@ -81,7 +81,7 @@
 
 | ID | Requisito | Origem | Critério mensurável | Validação | Prioridade |
 |---|---|---|---|---|---|
-| RNF-P01 | O áudio e o vídeo nunca saem do telemóvel nem são guardados. | D2, O4 | **0** ficheiros de áudio ou vídeo no telemóvel e no servidor depois de uma entrevista; **0** envios de áudio ou vídeo nos registos de rede. | Teste automático e inspeção | M |
+| RNF-P01 | O áudio e o vídeo nunca são guardados nem enviados aos serviços do GetReal AI. | D2 (revista a 25 nov 2026), O4 | **0** ficheiros de áudio ou vídeo no telemóvel e no servidor depois de uma entrevista; **0** envios de áudio ou vídeo para o servidor e para o Serviço LLM nos registos de rede (o áudio só vai ao reconhecimento de voz do browser, indicado no consentimento). | Teste automático e inspeção | M |
 | RNF-P02 | Apagar a conta remove todos os dados de imediato. | RN06 | **0** registos ligados ao utilizador depois de apagar. | Teste automático | M |
 | RNF-P03 | Só se envia aos serviços de IA o que é preciso. | O4, minimização | Os pedidos ao Serviço LLM não têm e-mail, identificador do utilizador nem consentimento (secção 6 do modelo de domínio). | Revisão dos pedidos | M |
 | RNF-P04 | O fornecedor de IA não usa os dados para treinar modelos. | O4, stakeholder DPO | Opção de não retenção ou termos do fornecedor que excluem o uso para treino, documentados. | Revisão da configuração | M |
@@ -213,7 +213,7 @@ Anti-personas são perfis que **não** são o público-alvo, mas que podem chega
 | Avatar fotorrealista contra latência | RF-11 e RNF-D02 | Animação de espera e tempo "a pensar" fora dos 5 minutos (RF-12, RNF-D01); modo legendas se a síntese falhar ou demorar (RNF-F03). É o compromisso central do modelo i\*. |
 | Medir o contacto visual contra privacidade | RF-18 e RNF-P01 | A medição é feita no telemóvel e só a percentagem sai do dispositivo (decisão D2). |
 | Histórico do treino contra apagar dados | RF-34, RF-35 e RF-G02, RNF-P02 | Apagar a transcrição mantém as notas e as explicações; apagar a conta remove tudo (RI16, RI22). |
-| Transcrição no telemóvel contra qualidade do relatório | Decisão D2 e RNF-Q02 | Critério de qualidade da transcrição (RNF-F07); se não for cumprido em inglês, a transcrição em inglês passa a ser feita por um serviço externo de texto, sem guardar o áudio. |
+| Transcrição pelo browser contra privacidade e qualidade do relatório | Decisão D2 e RNF-Q02 | O grupo aceitou que o reconhecimento de voz do browser (Google no Chrome) transcreva o áudio, sem o guardar, porque a transcrição no dispositivo só existe em alguns browsers; o consentimento indica-o. A qualidade mede-se com o RNF-F07. |
 | Entrada sem confirmação de e-mail contra abuso | D1 (RF-C01) e AP6 | Limites e bloqueios no servidor (RNF-S03, RNF-S08); confirmação do e-mail como primeira melhoria depois do MVP. |
 | Entrevistas em inglês contra textos em português | Persona Mariana, RF-03 e RNF-U07 | A interface fica em português de Portugal; só o entrevistador, as legendas e o relatório seguem o idioma pedido no contexto. |
 

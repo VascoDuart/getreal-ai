@@ -4,8 +4,8 @@
 //
 // Modo do modelo (segredo GETREAL_IA):
 //   servidor (por omissão, gratuito): reencaminha para o servidor local do grupo (servidor-local.mjs com Ollama),
-//     exposto por um túnel HTTPS. Segredos: IA_URL (endereço do túnel) e IA_TOKEN (igual a GETREAL_IA_TOKEN no portátil).
-//     Com o portátil desligado, a aplicação usa as perguntas base e deixa o relatório pendente.
+//     exposto por um túnel HTTPS. Segredos: IA_URL (endereço do túnel) e IA_TOKEN (igual a GETREAL_IA_TOKEN no computador do João).
+//     Com esse computador desligado, a aplicação usa as perguntas base e deixa o relatório pendente.
 //   ollama: chama diretamente um Ollama acessível pela internet (segredos OLLAMA_URL e OLLAMA_MODELO).
 //   anthropic (opcional, pago): segredos ANTHROPIC_API_KEY e GETREAL_MODELO.
 import { CORS, clienteAnthropic, clienteOllama, tratarPedido } from "../_shared/ia_nucleo.js";
