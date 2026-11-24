@@ -524,7 +524,7 @@
         '<div class="perfil-top"><div class="mini-avatar"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="esq" style="width:60%"></div><div class="esq" style="width:85%"></div></div></div>' +
         '<div class="esq"></div><div class="esq" style="width:80%"></div>' +
         '<p class="sec" style="display:flex;gap:8px;align-items:center" role="status">' + ic('loader', 18, 'rodar') +
-        (S.perfilTentativa ? 'O serviço de IA não respondeu. A tentar de novo (' + S.perfilTentativa + ' de 2)...' : 'A preparar o teu entrevistador...') + '</p></div>';
+        (S.perfilTentativa ? 'O serviço de IA não respondeu. A tentar de novo (' + S.perfilTentativa + ' de 2)...' : 'A preparar o teu entrevistador... Pode demorar até um minuto.') + '</p></div>';
     } else if (S.perfilEstado === 'falha') {
       const limite = S.perfilErro === 'limite';
       h += '<div data-estado="perfil-indisponivel" style="display:flex;flex-direction:column;gap:10px">' +
@@ -674,7 +674,7 @@
     if (est === 'gerar') {
       const passos = ['Transcrição', 'Contacto visual', 'Respostas'];
       return h + estadoCheio({ id: 'relatorio-a-gerar', icone: 'loader', rodar: true, titulo: 'A analisar a tua entrevista...',
-        texto: 'Demora cerca de 20 segundos.',
+        texto: 'Pode demorar até um minuto.',
         extra: '<ul class="passos">' + passos.map(function (p, i) {
           return '<li class="' + (i < s.passo ? 'feito' : '') + '">' + (i < s.passo ? ic('check', 18) : (i === s.passo ? ic('loader', 18, 'rodar') : ic('circle', 18))) + p + '</li>';
         }).join('') + '</ul>' + (faixaSync ? '<div style="width:100%;text-align:left">' + faixaSync + '</div>' : ''),
@@ -829,7 +829,7 @@
           '<h2 id="dlgTitulo">Termos e política de privacidade</h2><div class="sec peq" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px">' +
           '<p style="margin:0">O GetReal AI é um projeto académico (MEI, ISEC) para treinar entrevistas de emprego. Os relatórios são feedback de treino e não avaliações de recrutamento.</p>' +
           '<p style="margin:0">Para usar a aplicação tens de ter pelo menos 16 anos.</p>' +
-          '<p style="margin:0">Guardamos o teu e-mail, as configurações, a transcrição das respostas e os relatórios. Não gravamos áudio nem vídeo. O texto das respostas é enviado a um serviço de IA (Anthropic) só para gerar o entrevistador e o relatório, sem o teu e-mail nem a tua identificação.</p>' +
+          '<p style="margin:0">Guardamos o teu e-mail, as configurações, a transcrição das respostas e os relatórios. Não gravamos áudio nem vídeo. O texto das respostas é analisado por um modelo de IA aberto (Ollama) a correr num computador do grupo, só para gerar o entrevistador e o relatório, sem o teu e-mail nem a tua identificação. O texto não é enviado a empresas de IA.</p>' +
           '<p style="margin:0">Podes apagar a transcrição de cada sessão, retirar o consentimento e apagar a conta a qualquer momento. Apagar a conta remove todos os teus dados.</p></div>' +
           '<div class="acoes"><button class="btn prim" data-a="fecharDialogo">Fechar</button></div></div></div>';
       }
@@ -1360,7 +1360,7 @@
       const alt = prox;
       const promessa = IA.gerarSeguimento({
         nivel: S.config.nivel, estilo: S.perfil.estilo, pergunta: e.guiao.itens.P3.texto, resposta: e.ultimaResposta
-      }, { tentativas: 1, timeout: 12000 }).then(function (r) {
+      }, { tentativas: 1, timeout: 25000 }).then(function (r) {
         e.guiao.itens['P3.1'] = { texto: r.texto, reform: r.reform, tipo: 'seguimento', origem: 'gerado por IA' };
         return { tipo: 'pergunta', chave: 'P3.1', texto: r.texto, rotulo: 'LEGENDAS', origem: 'gerado por IA', latenciaMs: Date.now() - t0 };
       });

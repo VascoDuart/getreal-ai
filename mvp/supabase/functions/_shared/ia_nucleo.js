@@ -5,11 +5,12 @@
  *   perfil     -> gerarPerfilEntrevistador + guião (abertura, perguntas, reformulações, fecho, reações ao silêncio)
  *   seguimento -> gerarPergunta de seguimento a partir da resposta do candidato
  *   relatorio  -> analisarSessão (contrato JSON da secção 6 do modelo de domínio)
- * O cliente Anthropic é criado por quem chama (Deno ou Node) e passado a tratarPedido.
+ * O modelo é gratuito por omissão: Ollama a correr no computador do grupo (clienteOllama). A Anthropic fica como
+ * alternativa opcional (clienteAnthropic). O cliente é criado por quem chama (Deno ou Node) e passado a tratarPedido.
  */
 
-export const VERSAO_PROMPT = 'v1-2026-11-24';
-export const MODELO_PADRAO = 'claude-opus-5-5';
+export const VERSAO_PROMPT = 'v2-2026-11-25';
+export const MODELO_PADRAO = 'claude-opus-5-5';   // só usado com GETREAL_IA=anthropic
 
 export const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -265,25 +266,69 @@ function temFallback(modelo) {
   return /^claude-(opus-5-5|sonnet-5-5|fable-5-[12])$/.test(modelo);
 }
 
-async function chamarModelo(cliente, modelo, operacao, conteudo) {
-  const params = {
-    model: modelo,
-    max_tokens: 16000,
-    system: SISTEMA,
-    messages: [{ role: 'user', content: conteudo }],
-    output_config: { effort: 'low', format: { type: 'json_schema', schema: ESQUEMAS[operacao] } }
+/*
+ * Fornecedores do modelo. Cada cliente tem gerarJSON({ sistema, conteudo, esquema }) -> { texto, modelo }.
+ *   - Ollama (por omissão, gratuito): modelo aberto a correr no computador do grupo (http://localhost:11434).
+ *   - Anthropic (opcional, pago): recebe uma instância do SDK oficial (@anthropic-ai/sdk).
+ */
+export const OLLAMA_URL_PADRAO = 'http://localhost:11434';
+export const OLLAMA_MODELO_PADRAO = 'qwen2.5:3b';
+
+export function clienteOllama(url, modelo) {
+  const base = (url || OLLAMA_URL_PADRAO).replace(/\/+$/, '');
+  const nome = modelo || OLLAMA_MODELO_PADRAO;
+  return {
+    fornecedor: 'ollama',
+    async gerarJSON(p) {
+      const r = await fetch(base + '/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: nome, stream: false,
+          format: p.esquema,                                    // saída estruturada com o esquema JSON (Ollama 0.5 ou superior)
+          messages: [{ role: 'system', content: p.sistema }, { role: 'user', content: p.conteudo }],
+          options: { temperature: 0.4, num_ctx: 8192 }
+        }),
+        signal: AbortSignal.timeout(170000)
+      });
+      if (!r.ok) { const e = new Error('Ollama respondeu ' + r.status); e.status = r.status; throw e; }
+      const j = await r.json();
+      if (!j.message || typeof j.message.content !== 'string') throw new ErroIA('resposta sem texto');
+      if (j.done_reason === 'length') throw new ErroIA('resposta incompleta');
+      return { texto: j.message.content, modelo: 'ollama/' + (j.model || nome) };
+    }
   };
-  if (temFallback(modelo)) {
-    params.betas = ['server-side-fallback-2026-07-01'];
-    params.fallbacks = 'default';
-  }
-  const resp = await cliente.beta.messages.create(params);
-  if (resp.stop_reason === 'refusal') throw new ErroIA('pedido recusado pelo modelo');
-  if (resp.stop_reason === 'max_tokens') throw new ErroIA('resposta incompleta');
-  const bloco = resp.content.find(function (b) { return b.type === 'text'; });
-  if (!bloco) throw new ErroIA('resposta sem texto');
+}
+
+export function clienteAnthropic(sdk, modelo) {
+  const nome = modelo || MODELO_PADRAO;
+  return {
+    fornecedor: 'anthropic',
+    async gerarJSON(p) {
+      const params = {
+        model: nome, max_tokens: 16000, system: p.sistema,
+        messages: [{ role: 'user', content: p.conteudo }],
+        output_config: { effort: 'low', format: { type: 'json_schema', schema: p.esquema } }
+      };
+      if (temFallback(nome)) { params.betas = ['server-side-fallback-2026-07-01']; params.fallbacks = 'default'; }
+      const resp = await sdk.beta.messages.create(params);
+      if (resp.stop_reason === 'refusal') throw new ErroIA('pedido recusado pelo modelo');
+      if (resp.stop_reason === 'max_tokens') throw new ErroIA('resposta incompleta');
+      const bloco = resp.content.find(function (b) { return b.type === 'text'; });
+      if (!bloco) throw new ErroIA('resposta sem texto');
+      return { texto: bloco.text, modelo: resp.model };
+    }
+  };
+}
+
+async function chamarModelo(cliente, operacao, conteudo) {
+  const r = await cliente.gerarJSON({
+    sistema: SISTEMA,
+    conteudo: conteudo + '\n\nResponde só com um objeto JSON que siga o esquema pedido, sem texto antes nem depois.',
+    esquema: ESQUEMAS[operacao]
+  });
   try {
-    return { json: JSON.parse(bloco.text), modelo: resp.model };
+    return { json: JSON.parse(r.texto), modelo: r.modelo };
   } catch (e) {
     throw new ErroIA('resposta não é JSON válido');
   }
@@ -291,10 +336,9 @@ async function chamarModelo(cliente, modelo, operacao, conteudo) {
 
 /**
  * Trata um pedido { operacao, dados } e devolve { estado, corpo } (estado HTTP e JSON de resposta).
- * opcoes.modelo substitui o modelo por omissão (variável de ambiente GETREAL_MODELO).
+ * cliente: clienteOllama(...) ou clienteAnthropic(...).
  */
-export async function tratarPedido(cliente, pedido, opcoes) {
-  const modelo = (opcoes && opcoes.modelo) || MODELO_PADRAO;
+export async function tratarPedido(cliente, pedido) {
   const inicio = Date.now();
   try {
     if (!pedido || typeof pedido !== 'object' || !pedido.dados || typeof pedido.dados !== 'object') throw new ErroPedido('pedido inválido');
@@ -305,7 +349,7 @@ export async function tratarPedido(cliente, pedido, opcoes) {
     else if (pedido.operacao === 'relatorio') conteudo = pedidoRelatorio(d);
     else throw new ErroPedido('operação desconhecida');
 
-    const r = await chamarModelo(cliente, modelo, pedido.operacao, conteudo);
+    const r = await chamarModelo(cliente, pedido.operacao, conteudo);
     let resultado;
     if (pedido.operacao === 'perfil') resultado = validarPerfil(r.json);
     else if (pedido.operacao === 'seguimento') resultado = { texto: fala(r.json.texto), reformulacao: fala(r.json.reformulacao) };

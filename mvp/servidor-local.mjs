@@ -1,32 +1,50 @@
-// GetReal AI - servidor local para desenvolvimento e testes de usabilidade sem Supabase.
-// Serve a aplicação e responde em /api/ia com o mesmo núcleo da Edge Function.
-// Uso (PowerShell):  $env:ANTHROPIC_API_KEY = "..."; node servidor-local.mjs
-// Sem ANTHROPIC_API_KEY, /api/ia responde 503 e a aplicação mostra os estados de IA indisponível.
+// GetReal AI - servidor local: serve a aplicação e responde em /api/ia com o mesmo núcleo da Edge Function.
+// O modelo é gratuito: Ollama a correr neste computador (https://ollama.com).
+//
+// Uso (PowerShell):
+//   ollama pull qwen2.5:3b
+//   node servidor-local.mjs                      (abre http://localhost:8080)
+// Variáveis opcionais:
+//   OLLAMA_URL (por omissão http://localhost:11434), OLLAMA_MODELO (por omissão qwen2.5:3b)
+//   GETREAL_IA_TOKEN: se definida, /api/ia só aceita pedidos com o cabeçalho x-getreal-token igual
+//     (usado quando a Edge Function do Supabase reencaminha os pedidos para este computador por um túnel)
+//   GETREAL_IA=anthropic com ANTHROPIC_API_KEY e GETREAL_MODELO: alternativa paga, com o SDK da Anthropic
+// Se o Ollama não estiver a correr, /api/ia responde 502 e a aplicação mostra os estados de IA indisponível.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Anthropic from '@anthropic-ai/sdk';
-import { tratarPedido } from './supabase/functions/_shared/ia_nucleo.js';
+import { tratarPedido, clienteOllama, clienteAnthropic, CORS, OLLAMA_URL_PADRAO, OLLAMA_MODELO_PADRAO } from './supabase/functions/_shared/ia_nucleo.js';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
-// --ia-teste: responde com o núcleo verdadeiro e um cliente Anthropic falso (testes automáticos, sem chave nem custos)
+// --ia-teste: responde com o núcleo verdadeiro e um cliente falso (testes automáticos, sem modelo)
 const IA_TESTE = process.argv.includes('--ia-teste');
 const iPorta = process.argv.indexOf('--porta');
 const PORTA = Number(iPorta > 0 ? process.argv[iPorta + 1] : (process.env.PORT || 8080));
+const TOKEN = process.env.GETREAL_IA_TOKEN || '';
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon'
 };
 const PUBLICO = IA_TESTE ? ['index.html', 'css', 'js', 'testes'] : ['index.html', 'css', 'js'];
 
-const cliente = IA_TESTE
-  ? (await import('./testes/cliente_falso.mjs')).clienteFalso()
-  : (process.env.ANTHROPIC_API_KEY ? new Anthropic({ maxRetries: 0, timeout: 60_000 }) : null);
+let cliente;
+let descricao;
+if (IA_TESTE) {
+  cliente = (await import('./testes/cliente_falso.mjs')).clienteFalso();
+  descricao = 'IA de teste: cliente falso';
+} else if (process.env.GETREAL_IA === 'anthropic') {
+  const Anthropic = (await import('@anthropic-ai/sdk')).default;
+  cliente = clienteAnthropic(new Anthropic({ maxRetries: 0, timeout: 60_000 }), process.env.GETREAL_MODELO);
+  descricao = 'IA: Anthropic (pago)';
+} else {
+  cliente = clienteOllama(process.env.OLLAMA_URL, process.env.OLLAMA_MODELO);
+  descricao = 'IA: Ollama ' + (process.env.OLLAMA_MODELO || OLLAMA_MODELO_PADRAO) + ' em ' + (process.env.OLLAMA_URL || OLLAMA_URL_PADRAO);
+}
 let falhaTeste = false;   // no modo de teste, POST /api/teste/falha liga e desliga a falha da IA
 
 function responder(res, estado, corpo, tipo) {
-  res.writeHead(estado, { 'Content-Type': tipo || 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.writeHead(estado, { ...CORS, 'Content-Type': tipo || 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(typeof corpo === 'string' || Buffer.isBuffer(corpo) ? corpo : JSON.stringify(corpo));
 }
 
@@ -37,8 +55,9 @@ http.createServer(async (req, res) => {
     return responder(res, 200, { ok: true, falha: falhaTeste });
   }
   if (url.pathname === '/api/ia') {
+    if (req.method === 'OPTIONS') return responder(res, 204, '');
     if (req.method !== 'POST') return responder(res, 405, { ok: false, erro: 'metodo' });
-    if (!cliente) return responder(res, 503, { ok: false, erro: 'ia-nao-configurada' });
+    if (TOKEN && req.headers['x-getreal-token'] !== TOKEN) return responder(res, 401, { ok: false, erro: 'sem-autorizacao' });
     if (falhaTeste) return responder(res, 502, { ok: false, erro: 'ia-indisponivel', detalhe: 'falha de teste' });
     let txt = '';
     for await (const parte of req) {
@@ -47,7 +66,7 @@ http.createServer(async (req, res) => {
     }
     let pedido;
     try { pedido = JSON.parse(txt); } catch { return responder(res, 400, { ok: false, erro: 'pedido-invalido' }); }
-    const r = await tratarPedido(cliente, pedido, { modelo: process.env.GETREAL_MODELO });
+    const r = await tratarPedido(cliente, pedido);
     console.log(new Date().toLocaleTimeString('pt-PT'), pedido.operacao, r.estado, r.corpo.latenciaMs ? r.corpo.latenciaMs + ' ms' : (r.corpo.detalhe || ''));
     return responder(res, r.estado, r.corpo);
   }
@@ -61,5 +80,5 @@ http.createServer(async (req, res) => {
     responder(res, 200, conteudo, TIPOS[path.extname(ficheiro)] || 'application/octet-stream');
   });
 }).listen(PORTA, () => {
-  console.log('GetReal AI em http://localhost:' + PORTA + (IA_TESTE ? ' (IA de teste: cliente falso)' : (cliente ? ' (IA ligada)' : ' (sem ANTHROPIC_API_KEY: IA indisponível)')));
+  console.log('GetReal AI em http://localhost:' + PORTA + ' (' + descricao + ')');
 });

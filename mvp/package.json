@@ -5,9 +5,13 @@
   "description": "GetReal AI - MVP funcional (Meta 3, Aula 12)",
   "type": "module",
   "scripts": {
-    "local": "node servidor-local.mjs"
+    "local": "node servidor-local.mjs",
+    "testes": "node testes/teste_ia_nucleo.mjs && node testes/teste_schema.mjs"
   },
-  "dependencies": {
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  },
+  "optionalDependencies": {
     "@anthropic-ai/sdk": "^1.13.0"
   }
 }

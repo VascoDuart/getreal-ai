@@ -1,14 +1,16 @@
-// GetReal AI - Edge Function "ia" (Supabase). Recebe { operacao, dados } da aplicação e chama o Serviço LLM.
-// A chave da API fica só aqui, como segredo do Supabase (RNF-S06). Só aceita pedidos com sessão iniciada:
-// o Supabase verifica o token antes de executar a função, e registar_uso_ia aplica os limites por conta (RNF-S08).
-import Anthropic from "npm:@anthropic-ai/sdk";
-import { CORS, tratarPedido } from "../_shared/ia_nucleo.js";
+// GetReal AI - Edge Function "ia" (Supabase). Recebe { operacao, dados } da aplicação e chama o modelo.
+// Só aceita pedidos com sessão iniciada (o Supabase verifica o token antes de executar a função) e
+// registar_uso_ia aplica os limites por conta (RNF-S08).
+//
+// Modo do modelo (segredo GETREAL_IA):
+//   servidor (por omissão, gratuito): reencaminha para o servidor local do grupo (servidor-local.mjs com Ollama),
+//     exposto por um túnel HTTPS. Segredos: IA_URL (endereço do túnel) e IA_TOKEN (igual a GETREAL_IA_TOKEN no portátil).
+//     Com o portátil desligado, a aplicação usa as perguntas base e deixa o relatório pendente.
+//   ollama: chama diretamente um Ollama acessível pela internet (segredos OLLAMA_URL e OLLAMA_MODELO).
+//   anthropic (opcional, pago): segredos ANTHROPIC_API_KEY e GETREAL_MODELO.
+import { CORS, clienteAnthropic, clienteOllama, tratarPedido } from "../_shared/ia_nucleo.js";
 
-const cliente = new Anthropic({
-  apiKey: Deno.env.get("ANTHROPIC_API_KEY"),
-  maxRetries: 0, // as novas tentativas são feitas pela aplicação (RNF-F04: 2 tentativas, com 1 s e 3 s)
-  timeout: 60_000,
-});
+const modo = Deno.env.get("GETREAL_IA") ?? "servidor";
 
 function json(estado: number, corpo: unknown): Response {
   return new Response(JSON.stringify(corpo), {
@@ -17,13 +19,47 @@ function json(estado: number, corpo: unknown): Response {
   });
 }
 
+// deno-lint-ignore no-explicit-any
+let cliente: any = null;
+async function obterCliente() {
+  if (cliente) return cliente;
+  if (modo === "anthropic") {
+    const Anthropic = (await import("npm:@anthropic-ai/sdk")).default;
+    cliente = clienteAnthropic(
+      new Anthropic({ apiKey: Deno.env.get("ANTHROPIC_API_KEY"), maxRetries: 0, timeout: 60_000 }),
+      Deno.env.get("GETREAL_MODELO"),
+    );
+  } else {
+    cliente = clienteOllama(Deno.env.get("OLLAMA_URL"), Deno.env.get("OLLAMA_MODELO"));
+  }
+  return cliente;
+}
+
+// Modo "servidor": reencaminha o pedido para o servidor local do grupo
+async function reencaminhar(corpo: string): Promise<Response> {
+  const base = (Deno.env.get("IA_URL") ?? "").replace(/\/+$/, "");
+  if (!base) return json(503, { ok: false, erro: "ia-nao-configurada" });
+  try {
+    const r = await fetch(base + "/api/ia", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-getreal-token": Deno.env.get("IA_TOKEN") ?? "" },
+      body: corpo,
+      signal: AbortSignal.timeout(140_000),
+    });
+    return json(r.status, await r.json());
+  } catch {
+    return json(502, { ok: false, erro: "ia-indisponivel", detalhe: "servidor de IA do grupo desligado" });
+  }
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json(405, { ok: false, erro: "metodo" });
 
+  const texto = await req.text();
   let pedido: { operacao?: string; dados?: unknown };
   try {
-    pedido = await req.json();
+    pedido = JSON.parse(texto);
   } catch {
     return json(400, { ok: false, erro: "pedido-invalido" });
   }
@@ -41,6 +77,7 @@ Deno.serve(async (req: Request) => {
   if (!uso.ok) return json(401, { ok: false, erro: "sem-sessao" });
   if ((await uso.json()) !== true) return json(429, { ok: false, erro: "limite" });
 
-  const r = await tratarPedido(cliente, pedido, { modelo: Deno.env.get("GETREAL_MODELO") });
+  if (modo === "servidor") return await reencaminhar(texto);
+  const r = await tratarPedido(await obterCliente(), pedido);
   return json(r.estado, r.corpo);
 });

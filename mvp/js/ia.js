@@ -1,6 +1,6 @@
 /*
  * GetReal AI - cliente do Serviço LLM no MVP
- * Chama a função de IA (Edge Function "ia" no Supabase, ou /api/ia no servidor local) e converte as respostas
+ * Chama a função de IA (Edge Function "ia" no Supabase, ou /api/ia no servidor local com Ollama) e converte as respostas
  * no formato que o motor da entrevista usa. Com ia: 'simulada' (js/config.js), usa o conteúdo pré-definido.
  * Novas tentativas (RNF-F04): 2, com espera de 1 s e de 3 s. Depois disso, a aplicação usa o modo de recurso.
  */
@@ -65,7 +65,7 @@ window.IA = (function () {
         await esperar(ESPERAS[i - 1] || 3000);
       }
       try {
-        return await umPedido(operacao, dados, opcoes.timeout || 60000);
+        return await umPedido(operacao, dados, opcoes.timeout || 150000);
       } catch (e) {
         ultimo = e;
         if (e.codigo === 'limite' || e.codigo === 'pedido-invalido') break;
