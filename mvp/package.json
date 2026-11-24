@@ -1,0 +1,13 @@
+{
+  "name": "getreal-ai-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GetReal AI - MVP funcional (Meta 3, Aula 12)",
+  "type": "module",
+  "scripts": {
+    "local": "node servidor-local.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.13.0"
+  }
+}

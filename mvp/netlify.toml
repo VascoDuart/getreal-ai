@@ -1,0 +1,23 @@
+# GetReal AI - MVP: publicação no Netlify (site estático; a IA corre na Edge Function do Supabase)
+# No Netlify: Base directory = mvp, Build command vazio, Publish directory = mvp
+[build]
+  publish = "."
+  command = "echo 'Site estático: nada a compilar'"
+
+# O servidor local, os testes e o código da função não fazem parte do site publicado
+[[redirects]]
+  from = "/testes/*"
+  to = "/index.html"
+  status = 404
+[[redirects]]
+  from = "/supabase/*"
+  to = "/index.html"
+  status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Permissions-Policy = "microphone=(self), camera=(self), geolocation=()"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

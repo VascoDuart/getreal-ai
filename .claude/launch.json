@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "prototipo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "prototipo"],
+      "port": 8765
+    },
+    {
+      "name": "mvp",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["mvp/servidor-local.mjs"],
+      "port": 8080
+    }
+  ]
+}

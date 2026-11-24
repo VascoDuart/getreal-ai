@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Entrevista - a meio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#7FE3D6}a:hover{color:#B6F0E8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0E1116; font-family: 'Figtree', 'Segoe UI', sans-serif; color: #EEF1F6; display: flex; flex-direction: column">
+
+  <div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: radial-gradient(ellipse 70% 50% at 50% 50%, #1E2A3A 0%, #0E1116 72%)" aria-hidden="true"></div>
+
+  <div style="position: relative; display: flex; align-items: flex-start; justify-content: space-between; padding: 56px 20px 0 20px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9B3C2; font-weight: 600">Tempo restante</span>
+        <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 34px; font-weight: 600; color: {{timerColor}}; font-variant-numeric: tabular-nums">03:01</span>
+      </div>
+      <button aria-label="Menu da entrevista" aria-expanded="false" style="width: 48px; height: 48px; border-radius: 16px; border: 1px solid #3A4556; background: #1F2733; color: #EEF1F6; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="1.4"></circle><circle cx="12" cy="12" r="1.4"></circle><circle cx="12" cy="19" r="1.4"></circle></svg>
+      </button>
+    </div>
+
+    <div style="position: relative; width: 108px; height: 148px; border-radius: 18px; overflow: hidden; background: #26303E; border: 2px solid {{accent}}; box-shadow: 0 10px 28px rgba(0,0,0,0.45)">
+      <svg width="108" height="148" viewBox="0 0 108 148" role="img" aria-label="A tua câmara">
+        <rect width="108" height="148" fill="#2F3B4C"></rect>
+        <path d="M14 148 C 16 116, 34 104, 54 102 C 74 104, 92 116, 94 148 Z" fill="#48607E"></path>
+        <rect x="46" y="84" width="16" height="22" rx="7" fill="#B98868"></rect>
+        <ellipse cx="54" cy="66" rx="24" ry="29" fill="#C99878"></ellipse>
+        <path d="M30 62 C 29 38, 44 32, 55 32 C 70 33, 80 42, 78 62 C 74 50, 66 45, 55 45 C 43 45, 34 50, 30 62 Z" fill="#3B2B22"></path>
+      </svg>
+      <div style="position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; align-items: center; justify-content: space-between; padding: 3px 8px; border-radius: 999px; background: rgba(14,17,22,0.78)">
+        <span style="font-size: 12px; font-weight: 700">Tu</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Microfone ligado"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><line x1="12" y1="18" x2="12" y2="21"></line></svg>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: relative; flex: 1; display: flex; align-items: center; justify-content: center">
+    <svg width="230" height="420" viewBox="0 0 230 420" role="img" aria-label="Avatar de IA do entrevistador, de corpo inteiro">
+      <ellipse cx="115" cy="408" rx="78" ry="9" fill="#0A0D11"></ellipse>
+      <path d="M86 248 L 80 400 L 104 400 L 113 280 L 117 280 L 126 400 L 150 400 L 144 248 Z" fill="#1E2838"></path>
+      <path d="M70 402 h 36 v 6 h -40 z" fill="#14181F"></path>
+      <path d="M124 402 h 36 l 4 6 h -40 z" fill="#14181F"></path>
+      <path d="M62 126 C 66 108, 88 100, 115 99 C 142 100, 164 108, 168 126 L 172 252 L 58 252 Z" fill="#2B3A52"></path>
+      <path d="M100 100 L 115 124 L 130 100 Z" fill="#E9EEF5"></path>
+      <path d="M111 112 L 115 118 L 119 112 L 118 156 L 115 160 L 112 156 Z" fill="#2E8F86"></path>
+      <path d="M62 130 C 50 170, 46 210, 52 246 L 64 246 C 62 214, 66 178, 74 150 Z" fill="#2B3A52"></path>
+      <path d="M168 130 C 180 170, 184 210, 178 246 L 166 246 C 168 214, 164 178, 156 150 Z" fill="#2B3A52"></path>
+      <circle cx="58" cy="252" r="9" fill="#C99A7A"></circle>
+      <circle cx="172" cy="252" r="9" fill="#C99A7A"></circle>
+      <rect x="105" y="82" width="20" height="24" rx="8" fill="#C99A7A"></rect>
+      <ellipse cx="115" cy="56" rx="31" ry="38" fill="#D9AC8A"></ellipse>
+      <path d="M84 52 C 83 22, 102 14, 116 15 C 135 16, 148 28, 146 52 C 142 38, 132 31, 116 31 C 99 31, 89 38, 84 52 Z" fill="#2C2420"></path>
+      <ellipse cx="104" cy="58" rx="3" ry="3.5" fill="#2C2420"></ellipse>
+      <ellipse cx="126" cy="58" rx="3" ry="3.5" fill="#2C2420"></ellipse>
+      <path d="M108 76 q 7 3 14 0" stroke="#8E5A48" stroke-width="2.4" fill="none" stroke-linecap="round"></path>
+    </svg>
+  </div>
+
+  <div style="position: relative; padding: 0 16px 34px 16px">
+    <div style="border-radius: 20px; background: rgba(23,29,38,0.94); border: 1px solid #3A4556; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: {{accent}}">Legendas</span>
+      <p style="margin: 0; font-size: 17px; line-height: 1.45; font-weight: 500">Percebo. E se o seu colega não tivesse aceitado essa solução, como teria reagido?</p>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2EC4B6","options":["#2EC4B6","#7FA7FF","#F2A65A"]},"timerColor":{"editor":"color","default":"#F2A65A"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#2EC4B6',
+      timerColor: this.props.timerColor ?? '#F2A65A'
+    };
+  }
+}
+</script>
+</body>
+</html>

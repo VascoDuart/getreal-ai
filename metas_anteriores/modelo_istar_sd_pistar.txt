@@ -1,0 +1,234 @@
+{
+    "actors": [
+        {
+            "id": "284c8443-1432-420a-bd5b-3913e44343a5",
+            "text": "Utilizador",
+            "type": "istar.Actor",
+            "x": 70,
+            "y": 330,
+            "customProperties": {
+                "Description": ""
+            },
+            "nodes": []
+        },
+        {
+            "id": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496",
+            "text": "GetReal AI",
+            "type": "istar.Actor",
+            "x": 620,
+            "y": 340,
+            "customProperties": {
+                "Description": ""
+            },
+            "nodes": []
+        },
+        {
+            "id": "d1ca4034-8dd2-4fa9-b8d9-2a795313c3cb",
+            "text": "Serviço LLM",
+            "type": "istar.Actor",
+            "x": 1250,
+            "y": 110,
+            "customProperties": {
+                "Description": ""
+            },
+            "nodes": []
+        },
+        {
+            "id": "6a247309-d3ad-41bb-be53-fcc9a2c73dfa",
+            "text": "Serviço de avatar e voz",
+            "type": "istar.Actor",
+            "x": 1230,
+            "y": 620,
+            "customProperties": {
+                "Description": ""
+            },
+            "nodes": []
+        }
+    ],
+    "orphans": [],
+    "dependencies": [
+        {
+            "id": "d725beb4-a308-48ba-bf40-66bad254768a",
+            "text": "Simulação concluída com feedback personalizado",
+            "type": "istar.Goal",
+            "x": 320,
+            "y": 218,
+            "customProperties": {
+                "Description": ""
+            },
+            "source": "284c8443-1432-420a-bd5b-3913e44343a5",
+            "target": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496"
+        },
+        {
+            "id": "d92897ee-ad9b-49ca-b70b-cf51ca9783d5",
+            "text": "Confiança para a entrevista real",
+            "type": "istar.Quality",
+            "x": 328,
+            "y": 335,
+            "customProperties": {
+                "Description": ""
+            },
+            "source": "284c8443-1432-420a-bd5b-3913e44343a5",
+            "target": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496"
+        },
+        {
+            "id": "88bd34c9-9e09-4c78-87b2-029a373be343",
+            "text": "Respostas do utilizador (voz/vídeo)",
+            "type": "istar.Resource",
+            "x": 318,
+            "y": 450,
+            "customProperties": {
+                "Description": ""
+            },
+            "source": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496",
+            "target": "284c8443-1432-420a-bd5b-3913e44343a5"
+        },
+        {
+            "id": "69117563-a50e-4b5e-ad33-3e6f54660548",
+            "text": "Gerar perguntas e reações",
+            "type": "istar.Task",
+            "x": 878,
+            "y": 215,
+            "customProperties": {
+                "Description": ""
+            },
+            "source": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496",
+            "target": "d1ca4034-8dd2-4fa9-b8d9-2a795313c3cb"
+        },
+        {
+            "id": "e97730f2-93fa-4668-8ea0-3a246aea2b91",
+            "text": "Análise da transcrição",
+            "type": "istar.Resource",
+            "x": 925,
+            "y": 335,
+            "customProperties": {
+                "Description": ""
+            },
+            "source": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496",
+            "target": "d1ca4034-8dd2-4fa9-b8d9-2a795313c3cb"
+        },
+        {
+            "id": "55d05a1d-a779-496c-9753-cb8bbc1e71e5",
+            "text": "Vídeo fotorrealista + voz sintetizada",
+            "type": "istar.Resource",
+            "x": 880,
+            "y": 485,
+            "customProperties": {
+                "Description": ""
+            },
+            "source": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496",
+            "target": "6a247309-d3ad-41bb-be53-fcc9a2c73dfa"
+        }
+    ],
+    "links": [
+        {
+            "id": "dd9a3625-fd7a-410f-8b26-f0dbd213c07f",
+            "type": "istar.DependencyLink",
+            "source": "284c8443-1432-420a-bd5b-3913e44343a5",
+            "target": "d725beb4-a308-48ba-bf40-66bad254768a"
+        },
+        {
+            "id": "69d33fd5-2fca-4c3d-bc2d-42f602b7bff0",
+            "type": "istar.DependencyLink",
+            "source": "d725beb4-a308-48ba-bf40-66bad254768a",
+            "target": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496"
+        },
+        {
+            "id": "c5c52c7a-cb53-4e07-9df3-2590e0e68e40",
+            "type": "istar.DependencyLink",
+            "source": "284c8443-1432-420a-bd5b-3913e44343a5",
+            "target": "d92897ee-ad9b-49ca-b70b-cf51ca9783d5"
+        },
+        {
+            "id": "b650bd97-5895-48d3-9015-94ca19885013",
+            "type": "istar.DependencyLink",
+            "source": "d92897ee-ad9b-49ca-b70b-cf51ca9783d5",
+            "target": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496"
+        },
+        {
+            "id": "51bca9a2-8499-4c63-84fb-4c5a29d5cf4c",
+            "type": "istar.DependencyLink",
+            "source": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496",
+            "target": "88bd34c9-9e09-4c78-87b2-029a373be343"
+        },
+        {
+            "id": "e4758339-9a41-4bf3-b2a9-5a3efb3b84b8",
+            "type": "istar.DependencyLink",
+            "source": "88bd34c9-9e09-4c78-87b2-029a373be343",
+            "target": "284c8443-1432-420a-bd5b-3913e44343a5"
+        },
+        {
+            "id": "dac3ef45-cd4f-4fcf-9ee1-576f5c9fe0be",
+            "type": "istar.DependencyLink",
+            "source": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496",
+            "target": "69117563-a50e-4b5e-ad33-3e6f54660548"
+        },
+        {
+            "id": "db8bed98-dcdb-4aaa-ae48-b938e0e8b760",
+            "type": "istar.DependencyLink",
+            "source": "69117563-a50e-4b5e-ad33-3e6f54660548",
+            "target": "d1ca4034-8dd2-4fa9-b8d9-2a795313c3cb"
+        },
+        {
+            "id": "f94a0aa0-f7dc-47ed-8411-4761e3eea6ea",
+            "type": "istar.DependencyLink",
+            "source": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496",
+            "target": "e97730f2-93fa-4668-8ea0-3a246aea2b91"
+        },
+        {
+            "id": "406eb843-8ddf-463e-bcad-8a178bd0aa58",
+            "type": "istar.DependencyLink",
+            "source": "e97730f2-93fa-4668-8ea0-3a246aea2b91",
+            "target": "d1ca4034-8dd2-4fa9-b8d9-2a795313c3cb"
+        },
+        {
+            "id": "b17ac85c-b401-4484-a06e-4f1c69fe5721",
+            "type": "istar.DependencyLink",
+            "source": "3e556b7e-eb4b-4ca6-9b85-b8cb9139a496",
+            "target": "55d05a1d-a779-496c-9753-cb8bbc1e71e5"
+        },
+        {
+            "id": "2ba745a6-11dc-4283-b7ea-0d08855bfc22",
+            "type": "istar.DependencyLink",
+            "source": "55d05a1d-a779-496c-9753-cb8bbc1e71e5",
+            "target": "6a247309-d3ad-41bb-be53-fcc9a2c73dfa"
+        }
+    ],
+    "display": {
+        "d725beb4-a308-48ba-bf40-66bad254768a": {
+            "width": 160,
+            "height": 95
+        },
+        "d92897ee-ad9b-49ca-b70b-cf51ca9783d5": {
+            "width": 165,
+            "height": 100
+        },
+        "88bd34c9-9e09-4c78-87b2-029a373be343": {
+            "width": 165,
+            "height": 70
+        },
+        "69117563-a50e-4b5e-ad33-3e6f54660548": {
+            "width": 165,
+            "height": 70
+        },
+        "e97730f2-93fa-4668-8ea0-3a246aea2b91": {
+            "width": 150,
+            "height": 60
+        },
+        "55d05a1d-a779-496c-9753-cb8bbc1e71e5": {
+            "width": 160,
+            "height": 80
+        }
+    },
+    "tool": "pistar.2.1.0",
+    "istar": "2.0",
+    "saveDate": "Thu, 24 Sep 2026 18:23:01 GMT",
+    "diagram": {
+        "width": 1550,
+        "height": 850,
+        "name": "GetReal AI - Modelo i* SD (Dependencias Estrategicas)",
+        "customProperties": {
+            "Description": "Modelo de dependencias estrategicas do GetReal AI (Aula 02 - Analise de Requisitos)."
+        }
+    }
+}

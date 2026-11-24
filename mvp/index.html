@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1116">
+<title>GetReal AI - Treina entrevistas com um entrevistador de IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1116'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%232EC4B6'/%3E%3Cpath d='M6 28c1-6 5-9 10-9s9 3 10 9z' fill='%232EC4B6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div class="pagina">
+
+  <div class="palco">
+    <div class="moldura-ext" id="molduraExt">
+      <div class="moldura" id="moldura">
+        <main class="telefone" id="telefone" aria-live="polite"></main>
+      </div>
+    </div>
+    <p class="legenda-palco">GetReal AI · MVP da Meta 3 · projeto académico (MEI, ISEC)</p>
+  </div>
+
+  <aside class="painel" id="painel" aria-label="Painel do facilitador">
+    <header>
+      <h2>Painel do facilitador</h2>
+      <p>Só aparece com <code>?painel=1</code>. Não faz parte da aplicação: serve para demonstrar falhas e simular respostas nos testes.</p>
+    </header>
+
+    <section>
+      <h3>Estado atual</h3>
+      <div class="estado-atual" id="pEstado">-</div>
+    </section>
+
+    <section>
+      <h3>Respostas simuladas (E06)</h3>
+      <div class="grupo">
+        <button class="voz" data-p="responder">Responder <kbd>R</kbd></button>
+        <button class="voz" data-p="silencio">Silêncio <kbd>S</kbd></button>
+        <button class="voz" data-p="reformular">Reformular <kbd>F</kbd></button>
+        <button class="voz" data-p="tempoZero">Tempo para 00:00</button>
+      </div>
+      <button data-p="simularCompleta">Simular o resto da entrevista</button>
+      <label><input type="checkbox" data-p="respostasAuto"> Respostas automáticas (2,5 s depois de cada pergunta)</label>
+      <label><input type="checkbox" data-p="vozLigada"> Voz do browser (fala e reconhecimento)</label>
+      <label><input type="checkbox" data-p="medirOlhar"> Medir o olhar com a câmara</label>
+    </section>
+
+    <section>
+      <h3>Serviço LLM (cenário de erro)</h3>
+      <div class="grupo" id="pLlm">
+        <button data-p="llm" data-arg="normal">Normal</button>
+        <button data-p="llm" data-arg="uma">Falha uma vez</button>
+        <button data-p="llm" data-arg="persistente">Falha persistente</button>
+      </div>
+      <p class="nota">Aplica-se ao gerar o entrevistador (E05), às perguntas durante a entrevista (E06) e ao relatório (E07).</p>
+    </section>
+
+    <section>
+      <h3>Outras falhas</h3>
+      <div class="grupo">
+        <button data-p="falhaAvatar">Falha da voz do entrevistador (E06)</button>
+        <button data-p="revogarMic">Revogar microfone (E06)</button>
+      </div>
+      <label><input type="checkbox" data-p="semLigacao"> Sem ligação à internet</label>
+      <label><input type="checkbox" data-p="falhaGuardar"> Falha ao guardar na base de dados</label>
+      <label><input type="checkbox" data-p="falhaCarregar"> Falha ao carregar dados</label>
+      <label><input type="checkbox" data-p="rapido"> Modo rápido (esperas curtas)</label>
+    </section>
+
+    <section>
+      <h3>Registo de eventos (testes de usabilidade)</h3>
+      <div class="linha">
+        <button data-p="copiarRegisto">Copiar registo</button>
+        <button data-p="limparRegisto">Limpar</button>
+      </div>
+      <div class="registo" id="pRegisto"></div>
+    </section>
+  </aside>
+
+</div>
+<script src="js/config.js"></script>
+<script src="js/conteudo.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/ia.js"></script>
+<script src="js/voz.js"></script>
+<script src="js/olhar.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Entrevista v2 - olhar junto à câmara</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#7FE3D6}a:hover{color:#B6F0E8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0E1116; font-family: 'Figtree', 'Segoe UI', sans-serif; color: #EEF1F6; display: flex; flex-direction: column; gap: 14px; padding: 10px 12px 34px 12px">
+
+  <div style="position: relative; height: 470px; border-radius: 34px; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 50% 40%, #233249 0%, #121822 75%); border: 1px solid #263142; display: flex; align-items: flex-end; justify-content: center">
+    <svg width="366" height="420" viewBox="0 0 366 420" role="img" aria-label="Avatar de IA do entrevistador, do peito para cima, junto à câmara">
+      <path d="M28 420 C 36 330, 96 292, 183 286 C 270 292, 330 330, 338 420 Z" fill="#2B3A52"></path>
+      <path d="M140 286 L 183 340 L 226 286 Z" fill="#E9EEF5"></path>
+      <path d="M173 306 L 183 322 L 193 306 L 189 384 L 183 392 L 177 384 Z" fill="#2E8F86"></path>
+      <rect x="158" y="230" width="50" height="66" rx="20" fill="#C99A7A"></rect>
+      <ellipse cx="183" cy="150" rx="84" ry="102" fill="#D9AC8A"></ellipse>
+      <path d="M99 140 C 95 58, 146 36, 186 38 C 236 40, 272 72, 267 140 C 257 100, 235 80, 186 78 C 140 78, 111 98, 99 140 Z" fill="#2C2420"></path>
+      <ellipse cx="153" cy="156" rx="8" ry="9" fill="#2C2420"></ellipse>
+      <ellipse cx="213" cy="156" rx="8" ry="9" fill="#2C2420"></ellipse>
+      <path d="M137 136 q 16 -9 32 0" stroke="#2C2420" stroke-width="4.5" fill="none" stroke-linecap="round"></path>
+      <path d="M197 136 q 16 -9 32 0" stroke="#2C2420" stroke-width="4.5" fill="none" stroke-linecap="round"></path>
+      <path d="M164 208 q 19 10 38 0" stroke="#8E5A48" stroke-width="4.5" fill="none" stroke-linecap="round"></path>
+    </svg>
+
+    <div style="position: absolute; left: 14px; top: 46px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(14,17,22,0.78); border: 1px solid #3A4556">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{timerColor}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><line x1="12" y1="13" x2="12" y2="9"></line><line x1="10" y1="2" x2="14" y2="2"></line></svg>
+      <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 600; color: {{timerColor}}; font-variant-numeric: tabular-nums">05:00</span>
+    </div>
+
+    <div style="position: absolute; right: 14px; top: 46px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(14,17,22,0.78); border: 1px solid #3A4556">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: {{statusDot}}" aria-hidden="true"></span>
+      <span style="font-size: 13px; font-weight: 600">{{statusText}}</span>
+    </div>
+
+    <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(14,17,22,0.62); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#EEF1F6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>
+        <span style="font-size: 20px; font-weight: 700">Entrevista em pausa</span>
+        <span style="font-size: 14px; color: #A9B3C2">O tempo e a gravação estão parados</span>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="border-radius: 20px; background: #171D26; border: 1px solid #3A4556; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: {{accent}}">Legendas</span>
+    <p style="margin: 0; font-size: 17px; line-height: 1.45; font-weight: 500">Fale-me de uma situação em que teve de resolver um conflito numa equipa. O que fez e qual foi o resultado?</p>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px; padding: 0 6px; color: #A9B3C2">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+    <span style="font-size: 14px; line-height: 1.4">Mantém o olhar no entrevistador: o contacto visual conta para o relatório final.</span>
+  </div>
+
+  <div style="flex: 1" aria-hidden="true"></div>
+
+  <div style="display: flex; gap: 10px">
+    <button onClick="{{togglePause}}" aria-pressed="{{pausedAttr}}" style="flex: 1; min-height: 56px; border-radius: 18px; border: 0; background: {{accent}}; color: #0E1116; font: 700 17px 'Figtree', sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer">
+      <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+      </sc-if>
+      <sc-if value="{{running}}" hint-placeholder-val="{{ true }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>
+      </sc-if>
+      {{pauseLabel}}
+    </button>
+    <button style="min-height: 56px; padding: 0 18px; border-radius: 18px; border: 1px solid #6B3A36; background: #2A1A1A; color: #FF9A8A; font: 700 16px 'Figtree', sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path><path d="M10 16l-4-4 4-4"></path><line x1="6" y1="12" x2="15" y2="12"></line></svg>
+      Terminar
+    </button>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2EC4B6","options":["#2EC4B6","#7FA7FF","#F2A65A"]},"timerColor":{"editor":"color","default":"#F2A65A"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { paused: false };
+  }
+  renderVals() {
+    const paused = this.state.paused;
+    const accent = this.props.accent ?? '#2EC4B6';
+    return {
+      accent: accent,
+      timerColor: this.props.timerColor ?? '#F2A65A',
+      paused: paused,
+      running: !paused,
+      pausedAttr: paused ? 'true' : 'false',
+      pauseLabel: paused ? 'Continuar' : 'Pausar',
+      statusText: paused ? 'Em pausa' : 'Entrevistador · a falar',
+      statusDot: paused ? '#A9B3C2' : accent,
+      togglePause: () => this.setState({ paused: !this.state.paused })
+    };
+  }
+}
+</script>
+</body>
+</html>

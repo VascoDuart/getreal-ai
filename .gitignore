@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.log
+mvp/testes/capturas/
+mvp/supabase/.temp/
+.claude/settings.local.json

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Entrevista - pergunta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#7FE3D6}a:hover{color:#B6F0E8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0E1116; font-family: 'Figtree', 'Segoe UI', sans-serif; color: #EEF1F6; display: flex; flex-direction: column">
+
+  <div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: radial-gradient(ellipse 70% 45% at 50% 42%, #1E2A3A 0%, #0E1116 70%)" aria-hidden="true"></div>
+
+  <div style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 56px 20px 0 20px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9B3C2; font-weight: 600">Tempo restante</span>
+      <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 34px; font-weight: 600; color: {{timerColor}}; font-variant-numeric: tabular-nums">05:00</span>
+    </div>
+    <button aria-label="Menu da entrevista" aria-expanded="true" style="width: 48px; height: 48px; border-radius: 16px; border: 1px solid #3A4556; background: #1F2733; color: #EEF1F6; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="1.4"></circle><circle cx="12" cy="12" r="1.4"></circle><circle cx="12" cy="19" r="1.4"></circle></svg>
+    </button>
+  </div>
+
+  <sc-if value="{{showMenu}}" hint-placeholder-val="{{ true }}">
+    <div role="menu" aria-label="Opções da entrevista" style="position: absolute; top: 116px; right: 20px; z-index: 3; width: 220px; padding: 6px; border-radius: 16px; background: #1F2733; border: 1px solid #3A4556; box-shadow: 0 16px 40px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 2px">
+      <button role="menuitem" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px; background: #2A3443; color: #EEF1F6; font: 600 15px 'Figtree', sans-serif; text-align: left; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>
+        Pausar
+      </button>
+      <button role="menuitem" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: #EEF1F6; font: 500 15px 'Figtree', sans-serif; text-align: left; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+        Continuar
+      </button>
+      <div style="height: 1px; background: #3A4556; margin: 4px 8px" aria-hidden="true"></div>
+      <button role="menuitem" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: #FF9A8A; font: 600 15px 'Figtree', sans-serif; text-align: left; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path><path d="M10 16l-4-4 4-4"></path><line x1="6" y1="12" x2="15" y2="12"></line></svg>
+        Terminar entrevista
+      </button>
+    </div>
+  </sc-if>
+
+  <div style="position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-top: 24px">
+    <svg width="330" height="430" viewBox="0 0 330 430" role="img" aria-label="Avatar de IA do entrevistador, em plano aproximado">
+      <path d="M38 430 C 44 352, 92 318, 165 312 C 238 318, 286 352, 292 430 Z" fill="#2B3A52"></path>
+      <path d="M128 312 L 165 360 L 202 312 Z" fill="#E9EEF5"></path>
+      <path d="M156 330 L 165 345 L 174 330 L 170 395 L 165 402 L 160 395 Z" fill="#2E8F86"></path>
+      <rect x="143" y="262" width="44" height="58" rx="18" fill="#C99A7A"></rect>
+      <ellipse cx="165" cy="196" rx="76" ry="92" fill="#D9AC8A"></ellipse>
+      <path d="M89 186 C 86 112, 132 92, 168 94 C 214 96, 246 124, 241 186 C 232 150, 212 132, 168 130 C 126 130, 100 148, 89 186 Z" fill="#2C2420"></path>
+      <ellipse cx="138" cy="200" rx="7" ry="8" fill="#2C2420"></ellipse>
+      <ellipse cx="192" cy="200" rx="7" ry="8" fill="#2C2420"></ellipse>
+      <path d="M124 182 q 14 -8 28 0" stroke="#2C2420" stroke-width="4" fill="none" stroke-linecap="round"></path>
+      <path d="M178 182 q 14 -8 28 0" stroke="#2C2420" stroke-width="4" fill="none" stroke-linecap="round"></path>
+      <path d="M148 246 q 17 9 34 0" stroke="#8E5A48" stroke-width="4" fill="none" stroke-linecap="round"></path>
+    </svg>
+    <div style="position: absolute; left: 20px; top: 34px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(14,17,22,0.72); border: 1px solid #3A4556">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: {{accent}}" aria-hidden="true"></span>
+      <span style="font-size: 13px; font-weight: 600">Entrevistador · a falar</span>
+    </div>
+  </div>
+
+  <div style="position: relative; padding: 0 16px 34px 16px">
+    <div style="border-radius: 20px; background: rgba(23,29,38,0.94); border: 1px solid #3A4556; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: {{accent}}">Legendas</span>
+      <p style="margin: 0; font-size: 17px; line-height: 1.45; font-weight: 500">Fale-me de uma situação em que teve de resolver um conflito numa equipa. O que fez e qual foi o resultado?</p>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2EC4B6","options":["#2EC4B6","#7FA7FF","#F2A65A"]},"timerColor":{"editor":"color","default":"#F2A65A"},"showMenu":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#2EC4B6',
+      timerColor: this.props.timerColor ?? '#F2A65A',
+      showMenu: this.props.showMenu ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>
