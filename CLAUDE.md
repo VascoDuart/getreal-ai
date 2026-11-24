@@ -85,3 +85,4 @@ Fluxos: F1 primeira utilização até ao fim da entrevista; F2 pausa, retoma e t
 - O servidor de IA (Ollama, `servidor-local.mjs` e o túnel) corre no computador do João.
 - Repositório: GitHub `VascoDuart/getreal-ai` (privado). Nunca usar a conta com "Haupper" no nome; commits sem a IA como coautora.
 - Testes de usabilidade da Aula 12 (5 participantes, tarefas T1 a T7, SUS, folhas de registo): `docs/11_testes_usabilidade.md`.
+- Verificação do MVP (arquitetura DS-C2, desvios, cobertura dos RF e estado dos 45 RNF, o que falta medir): `docs/12_verificacao_mvp.md`. Entrevista em inglês com "Entrevista em inglês" no contexto (RF-03); filtro de conteúdo no núcleo da IA (RNF-Q01).

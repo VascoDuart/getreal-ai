@@ -517,6 +517,7 @@
       '<div class="linha-dado"><dt>Agressividade</dt><dd>' + c.nivel + '</dd></div>' +
       '<div class="linha-dado"><dt>Contexto</dt><dd>' + (c.contexto ? esc(c.contexto) : '<span class="sec">Sem contexto</span>') + '</dd></div>' +
       (c.foco ? '<div class="linha-dado" data-estado="foco-da-sessao"><dt>Foco</dt><dd>' + esc(c.foco) + '</dd></div>' : '') +
+      (C.emIngles(c) ? '<div class="linha-dado" data-estado="entrevista-em-ingles"><dt>Idioma</dt><dd>Inglês (entrevistador, legendas e relatório)</dd></div>' : '') +
       '<div class="linha-dado"><dt>Duração</dt><dd>5 minutos</dd></div></dl></div>';
 
     h += '<div class="cartao"><span class="rotulo">O teu entrevistador</span>';
@@ -760,8 +761,9 @@
       if (s.porSincronizar) etiqueta += '<span class="etiqueta">' + ic('upload-cloud', 15) + 'Por enviar</span>';
       if (s.transcricaoApagadaEm) etiqueta += '<span class="etiqueta">' + ic('trash-2', 15) + 'Transcrição apagada</span>';
       else if (est !== 'gerar' && !s.porSincronizar) acoes += '<button class="btn-peq perigo" data-a="pedirApagar" data-arg="' + s.id + '">Apagar transcrição</button>';
-      h += '<div class="cartao item-sessao" data-a="abrirSessao" data-arg="' + s.id + '" role="button" tabindex="0">' +
-        '<div class="cartao-top"><strong>' + sData(s) + '</strong>' + direita + '</div>' +
+      // O cartão abre a sessão ao toque; para teclado e leitor de ecrã, o botão é o título (sem botões dentro de botões)
+      h += '<div class="cartao item-sessao" data-a="abrirSessao" data-arg="' + s.id + '">' +
+        '<div class="cartao-top"><button class="abrir-sessao" data-a="abrirSessao" data-arg="' + s.id + '" aria-label="Abrir a sessão de ' + sData(s) + '"><strong>' + sData(s) + '</strong></button>' + direita + '</div>' +
         '<span class="meta">' + esc(sCargo(s)) + ' · ' + sNivel(s) + ' · ' + sDuracao(s) + '</span>' + etiqueta +
         (acoes ? '<div class="acoes">' + acoes + '</div>' : '') + '</div>';
     });
@@ -925,6 +927,7 @@
     if (!S.consentimento) { S.consentMarcado = false; S.e01 = 'normal'; ir('E01', 'substituir'); }            // T38, T39
     else if (S.perm.mic === 'pedir' || S.perm.cam === 'pedir') { S.e02 = 'normal'; ir('E02', 'substituir'); }   // T40
     else ir('E03', 'substituir');
+    if (window.GETREAL && !window.GETREAL.arranqueMs) window.GETREAL.arranqueMs = Math.round(performance.now());   // RNF-D05
     gerarPendentes();
   }
   /* RNF-F05: os relatórios pendentes são gerados ao abrir a aplicação */
@@ -1072,7 +1075,7 @@
       // transcrição da sessão (formato da base de dados)
       inicio: agora(), perguntas: [], eventos: [], atual: -1,
       escuta: null, parcial: '', textoAntes: '', escrever: !VOZ.stt, semVoz: !VOZ.stt, textoEscrito: '',
-      inicioResposta: null, tts: false, olhar: false
+      inicioResposta: null, tts: false, olhar: false, idioma: guiao.idioma === 'en' ? 'en' : 'pt'
     };
   }
   function evento(tipo, detalhe) {
@@ -1141,7 +1144,7 @@
           return;
         }
         if (!erro) fimFala();
-      });
+      }, e.idioma);
       if (e.tts) e.faseDur = e.faseEst * 2.5 + 4000;                  // limite de segurança se o fim da fala não chegar
     }
     log('Entrevistador: ' + it.texto);
@@ -1277,6 +1280,7 @@
     const e = S.ent;
     if (!e || e.fase !== 'ouvir' || e.escrever || e.auto || e.escuta || parada(e)) return;
     e.escuta = VOZ.ouvir({
+      idioma: e.idioma,
       aoParcial: function (t) {
         if (S.ent !== e || e.fase !== 'ouvir') return;
         const novo = (e.textoAntes ? e.textoAntes + ' ' : '') + t;
@@ -1318,7 +1322,7 @@
       e.textoAntes = e.parcial;
     }
   }
-  const PEDE_REFORMULAR = /(pode|podia|poderia|consegue|importa-se de) (repetir|reformular|explicar)|n[aã]o (percebi|entendi|compreendi)|outra forma|repita|reformul/i;
+  const PEDE_REFORMULAR = /(pode|podia|poderia|consegue|importa-se de) (repetir|reformular|explicar)|n[aã]o (percebi|entendi|compreendi)|outra forma|repita|reformul|(can|could) you (repeat|rephrase|explain)|i (did not|didn't|don't|do not) (understand|get)|another way|pardon/i;
   function concluirResposta() {
     const e = S.ent;
     if (!e || e.fase !== 'ouvir') return;
@@ -1360,7 +1364,7 @@
       const t0 = Date.now();
       const alt = prox;
       const promessa = IA.gerarSeguimento({
-        nivel: S.config.nivel, estilo: S.perfil.estilo, pergunta: e.guiao.itens.P3.texto, resposta: e.ultimaResposta
+        nivel: S.config.nivel, estilo: S.perfil.estilo, pergunta: e.guiao.itens.P3.texto, resposta: e.ultimaResposta, idioma: e.idioma
       }, { tentativas: 1, timeout: 25000 }).then(function (r) {
         e.guiao.itens['P3.1'] = { texto: r.texto, reform: r.reform, tipo: 'seguimento', origem: 'gerado por IA' };
         return { tipo: 'pergunta', chave: 'P3.1', texto: r.texto, rotulo: 'LEGENDAS', origem: 'gerado por IA', latenciaMs: Date.now() - t0 };
@@ -1402,7 +1406,7 @@
     e.silencios[e.chave] = n;
     const r = e.guiao.silencio || C.silencio[S.config.nivel];
     if (e.modoBase) {
-      pensarEntao({ tipo: 'reacao', numero: n, texto: C.silencioBase, rotulo: 'LEGENDAS', depois: 'avancar' });
+      pensarEntao({ tipo: 'reacao', numero: n, texto: e.idioma === 'en' ? C.silencioBaseIngles : C.silencioBase, rotulo: 'LEGENDAS', depois: 'avancar' });
       return;
     }
     const nivel = S.config.nivel;
@@ -1415,7 +1419,7 @@
     pararOuvir();
     log('Pedido de reformulação');
     if (!k || e.reformuladas[k] || !e.guiao.itens[k] || !e.guiao.itens[k].reform) {
-      pensarEntao({ tipo: 'reacao', texto: C.recusaReformular, rotulo: 'LEGENDAS' });
+      pensarEntao({ tipo: 'reacao', texto: e.idioma === 'en' ? C.recusaReformularIngles : C.recusaReformular, rotulo: 'LEGENDAS' });
       return;
     }
     e.reformuladas[k] = true;
@@ -1496,7 +1500,7 @@
     let rel;
     try {
       const r = await IA.gerarRelatorio({
-        cargo: sCargo(s), nivel: sNivel(s), olharMedido: olhar,
+        cargo: sCargo(s), nivel: sNivel(s), olharMedido: olhar, idioma: s.perfil && s.perfil.guiao && s.perfil.guiao.idioma === 'en' ? 'en' : 'pt',
         perguntas: s.perguntas.map(function (p) {
           return {
             codigo: p.codigo, tipo: p.tipo, texto: p.texto, reformulada: !!p.textoReformulado, silencios: p.reacoes.length,

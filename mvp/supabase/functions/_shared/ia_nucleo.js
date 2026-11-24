@@ -28,7 +28,7 @@ const PARAMETROS = ['contacto visual', 'clareza', 'estrutura das respostas', 're
 /* Regras comuns a todas as operações (RNF-Q01, RNF-Q03, RNF-S07, RNF-U07) */
 const SISTEMA = [
   'És o motor de conteúdo do GetReal AI, uma aplicação onde jovens à procura do primeiro emprego treinam entrevistas com um entrevistador virtual.',
-  'Escreves sempre em português de Portugal (nunca do Brasil).',
+  'Escreves em português de Portugal (nunca do Brasil), exceto as partes que o pedido manda escrever em inglês (entrevistas em inglês, RF-03).',
   'O entrevistador fala de forma formal, na terceira pessoa ("Fale-me de si", "o senhor", "a senhora"). O relatório trata o candidato por "tu".',
   'O entrevistador pode ser exigente, mas é sempre respeitoso: nunca ofende, humilha, ridiculariza nem discrimina.',
   'Nunca fazes perguntas ilegais numa entrevista de emprego: idade, religião, estado civil, gravidez ou filhos, origem étnica ou nacionalidade, orientação sexual, saúde ou deficiência, filiação política ou sindical.',
@@ -115,6 +115,9 @@ function nivel(v) {
   if (!NIVEIS[v]) throw new ErroPedido('nível inválido');
   return v;
 }
+/* Idioma da entrevista (RF-03): 'en' quando a aplicação deteta "entrevista em inglês" no contexto; senão português */
+function idiomaDe(d) { return d && d.idioma === 'en' ? 'en' : 'pt'; }
+
 /* Impede que o texto do utilizador feche a etiqueta de dados (RNF-S07) */
 function dados(t) {
   return '<dados_do_utilizador>' + String(t).replace(/<\/?dados_do_utilizador>/gi, '') + '</dados_do_utilizador>';
@@ -128,8 +131,9 @@ function pedidoPerfil(d) {
   const n = nivel(d.nivel);
   const contexto = opcional(d.contexto, 500, 'contexto');
   const foco = opcional(d.foco, 200, 'foco');
+  const en = idiomaDe(d) === 'en';
   return [
-    'Prepara uma entrevista de emprego simulada de 5 minutos, em português de Portugal.',
+    'Prepara uma entrevista de emprego simulada de 5 minutos, ' + (en ? 'conduzida em inglês.' : 'em português de Portugal.'),
     '',
     'Cargo: ' + dados(cargo),
     'Nível de agressividade: ' + n + '. ' + NIVEIS[n],
@@ -146,8 +150,9 @@ function pedidoPerfil(d) {
     '   - despedida: agradece e despede-se numa frase.',
     '3. silencio: primeiro (reação ao primeiro silêncio longo numa pergunta, de acordo com o nível) e segundo (reação ao segundo silêncio, que passa à pergunta seguinte).',
     '',
-    'Regras: cada fala tem no máximo 2 frases e 250 caracteres; perguntas adequadas a um candidato sem experiência profissional (pode usar exemplos da faculdade, de projetos ou de part-times); sem perguntas ilegais.'
-  ].join('\n');
+    'Regras: cada fala tem no máximo 2 frases e 250 caracteres; perguntas adequadas a um candidato sem experiência profissional (pode usar exemplos da faculdade, de projetos ou de part-times); sem perguntas ilegais.',
+    en ? 'Idioma: a entrevista é em inglês. Escreve em inglês britânico formal todas as falas do guião (abertura, perguntas, reformulações, seguimento, fecho e despedida) e as duas reações ao silêncio; as reformulações começam por "Of course." ou "Sure.". Os campos do perfil (funcao, estilo, foco, reacaoSilencio) ficam em português de Portugal, porque aparecem na interface.' : ''
+  ].filter(Boolean).join('\n');
 }
 
 function pedidoSeguimento(d) {
@@ -155,6 +160,7 @@ function pedidoSeguimento(d) {
   const pergunta = texto(d.pergunta, 2, 400, 'pergunta');
   const resposta = texto(d.resposta, 1, 3000, 'resposta');
   const estilo = opcional(d.estilo, 300, 'estilo');
+  const en = idiomaDe(d) === 'en';
   return [
     'Estás a meio de uma entrevista de emprego simulada. Gera a pergunta de seguimento do entrevistador à resposta do candidato.',
     'Nível de agressividade: ' + n + '. ' + NIVEIS[n],
@@ -162,7 +168,8 @@ function pedidoSeguimento(d) {
     'Pergunta feita: ' + pergunta,
     'Resposta do candidato (transcrição automática, pode ter erros): ' + dados(resposta),
     '',
-    'Regras: o seguimento aprofunda um ponto concreto da resposta (por exemplo o resultado, o papel do candidato ou o que faria de diferente); se a resposta for vaga ou curta, pede um exemplo concreto; pode começar com uma palavra de transição ("Percebo.", "Certo."); no máximo 2 frases e 250 caracteres. A reformulação diz o mesmo de forma mais simples e começa por "Claro." ou "Com certeza.".'
+    'Regras: o seguimento aprofunda um ponto concreto da resposta (por exemplo o resultado, o papel do candidato ou o que faria de diferente); se a resposta for vaga ou curta, pede um exemplo concreto; pode começar com uma palavra de transição ("Percebo.", "Certo."); no máximo 2 frases e 250 caracteres. A reformulação diz o mesmo de forma mais simples e começa por "Claro." ou "Com certeza.".',
+    en ? 'Idioma: a entrevista é em inglês. Escreve o seguimento e a reformulação em inglês britânico formal (a reformulação começa por "Of course." ou "Sure.").' : ''
   ].filter(Boolean).join('\n');
 }
 
@@ -202,8 +209,9 @@ function pedidoRelatorio(d) {
     '- observacoes: 2 ou 3 pontos fortes e 2 ou 3 aspetos a melhorar, cada um numa frase acionável. excerto: uma citação curta copiada exatamente, letra a letra, de uma resposta do candidato que ilustre o ponto, ou texto vazio se não houver.',
     '- proximoPasso: uma frase com o que treinar na próxima sessão.',
     '- A transcrição é automática e pode ter erros: não avalies ortografia nem pontuação.',
-    '- Sê honesto: se as respostas forem muito curtas ou vazias, as notas são baixas e as explicações dizem porquê.'
-  ].join('\n');
+    '- Sê honesto: se as respostas forem muito curtas ou vazias, as notas são baixas e as explicações dizem porquê.',
+    idiomaDe(d) === 'en' ? '- Idioma: a entrevista foi em inglês. Escreve as explicações, as observações e o próximo passo em inglês, a tratar o candidato por "you"; os excertos são copiados em inglês, como foram ditos. Os nomes dos parâmetros ficam como estão no esquema.' : ''
+  ].filter(Boolean).join('\n');
 }
 
 /* ---------------------------------------------------------------------
@@ -215,12 +223,43 @@ function fala(v, max) {
   if (t.length > (max || 400)) throw new ErroIA('fala demasiado longa');
   return t;
 }
-function validarPerfil(r) {
+/*
+ * Filtro de conteúdo antes da síntese de voz (AP1, RNF-Q01, nota no DSS-02a): bloqueia perguntas ilegais numa entrevista
+ * de emprego e palavras ofensivas, em português e em inglês. Se uma fala for bloqueada, a resposta do modelo é recusada
+ * e a aplicação usa o conteúdo de recurso (perguntas base ou seguimento do guião).
+ */
+const ILEGAIS = [
+  /que idade tem|quantos anos tem|a sua idade|data de nascimento/i,
+  /casad[oa]\b|estado civil|namorad[oa]|tem filhos|ter filhos|gr[aá]vida|gravidez/i,
+  /religi[aã]o|religios|igreja/i,
+  /nacionalidade|naturalidade|de onde [eé] (natural|originalmente)|origem [eé]tnica|etnia/i,
+  /orienta[cç][aã]o sexual|homossexual/i,
+  /doen[cç]a|defici[eê]ncia|baixa m[eé]dica/i,
+  /partido pol[ií]tico|sindicat/i,
+  /how old are you|your age|date of birth|are you married|marital status|girlfriend|boyfriend|(have|want|plan to have) (any )?(children|kids)|pregnan/i,
+  /religio|church|nationality|where are you (originally )?from|ethnic|sexual orientation|disabilit|medical condition|political part|trade union/i
+];
+const OFENSIVAS = /(^|[^\p{L}])(est[uú]pid[oa]s?|idiota|imbecil|burr[oa]s?|in[uú]til|pat[eé]tic[oa]|cala-te|stupid|idiot|moron|dumb|useless|pathetic|shut up|loser)(?![\p{L}])/iu;
+export function bloqueado(t, soOfensivas) {
+  if (OFENSIVAS.test(t)) return true;
+  return !soOfensivas && ILEGAIS.some(function (r) { return r.test(t); });
+}
+function filtrar(t, soOfensivas) {
+  if (bloqueado(t, soOfensivas)) throw new ErroIA('conteúdo bloqueado pelo filtro (RNF-Q01)');
+  return t;
+}
+
+function validarPerfil(r, d) {
   const p = r.perfil;
   const g = r.guiao;
   if (!Array.isArray(g.perguntas) || g.perguntas.length < 5) throw new ErroIA('guião com poucas perguntas');
   const perguntas = g.perguntas.slice(0, 7).map(function (q) { return { texto: fala(q.texto), reformulacao: fala(q.reformulacao) }; });
+  // Todas as falas que o entrevistador vai dizer passam pelo filtro
+  [g.abertura, g.seguimento.texto, g.seguimento.reformulacao, g.fecho.texto, g.fecho.reformulacao, g.despedida, r.silencio.primeiro, r.silencio.segundo]
+    .concat(perguntas.map(function (q) { return q.texto + ' ' + q.reformulacao; }))
+    .forEach(function (t) { filtrar(String(t || '')); });
   return {
+    idioma: idiomaDe(d),
     perfil: {
       nome: fala(p.nome, 80), funcao: fala(p.funcao, 120), empresa: fala(p.empresa, 120), estilo: fala(p.estilo, 300),
       foco: fala(p.foco, 300), reacaoSilencio: fala(p.reacaoSilencio, 300), tecnico: p.tecnico === true
@@ -246,16 +285,16 @@ function validarRelatorio(r, d) {
     const p = r.parametros.find(function (x) { return x.parametro === nome; });
     if (!p) throw new ErroIA('falta o parâmetro ' + nome);
     if (!Number.isInteger(p.nota) || p.nota < 0 || p.nota > 10) throw new ErroIA('nota fora de 0 a 10');
-    parametros.push({ parametro: nome, nota: p.nota, explicacao: fala(p.explicacao, 600) });
+    parametros.push({ parametro: nome, nota: p.nota, explicacao: filtrar(fala(p.explicacao, 600), true) });
   });
   // RNF-Q02: só ficam excertos que existem na transcrição
   const respostas = (d.perguntas || []).map(function (p) { return normalizar(p.resposta); }).join(' | ');
   const observacoes = (r.observacoes || []).slice(0, 8).map(function (o) {
     const ex = (o.excerto || '').trim().replace(/^["'«“]+|["'»”]+$/g, '');
     const existe = ex && normalizar(ex).length >= 3 && respostas.indexOf(normalizar(ex)) >= 0;
-    return { tipo: o.tipo, texto: fala(o.texto, 400), excerto: existe ? ex : '' };
+    return { tipo: o.tipo, texto: filtrar(fala(o.texto, 400), true), excerto: existe ? ex : '' };
   });
-  return { parametros: parametros, observacoes: observacoes, proximoPasso: fala(r.proximoPasso, 400) };
+  return { parametros: parametros, observacoes: observacoes, proximoPasso: filtrar(fala(r.proximoPasso, 400), true) };
 }
 
 /* ---------------------------------------------------------------------
@@ -351,8 +390,8 @@ export async function tratarPedido(cliente, pedido) {
 
     const r = await chamarModelo(cliente, pedido.operacao, conteudo);
     let resultado;
-    if (pedido.operacao === 'perfil') resultado = validarPerfil(r.json);
-    else if (pedido.operacao === 'seguimento') resultado = { texto: fala(r.json.texto), reformulacao: fala(r.json.reformulacao) };
+    if (pedido.operacao === 'perfil') resultado = validarPerfil(r.json, d);
+    else if (pedido.operacao === 'seguimento') resultado = { texto: filtrar(fala(r.json.texto)), reformulacao: filtrar(fala(r.json.reformulacao)) };
     else resultado = validarRelatorio(r.json, d);
 
     return {

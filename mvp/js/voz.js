@@ -12,6 +12,7 @@ window.VOZ = (function () {
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   const temTTS = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
   let vozPt = null;
+  let vozEn = null;
 
   function escolherVoz() {
     if (!temTTS) return;
@@ -19,6 +20,9 @@ window.VOZ = (function () {
     vozPt = vozes.find(function (v) { return v.lang === 'pt-PT'; }) ||
       vozes.find(function (v) { return /^pt[-_]PT/i.test(v.lang); }) ||
       vozes.find(function (v) { return /^pt/i.test(v.lang); }) || null;
+    vozEn = vozes.find(function (v) { return v.lang === 'en-GB'; }) ||
+      vozes.find(function (v) { return /^en[-_]GB/i.test(v.lang); }) ||
+      vozes.find(function (v) { return /^en/i.test(v.lang); }) || null;
   }
   if (temTTS) {
     escolherVoz();
@@ -41,12 +45,14 @@ window.VOZ = (function () {
     ligada: true,                 // o painel pode desligar a voz (testes automáticos)
 
     /* Fala o texto. aoFim(erro) é chamado uma vez, quando a fala acaba ou falha. Devolve false se não há voz. */
-    falar: function (texto, aoFim) {
+    /* idioma: 'pt' (por omissão) ou 'en' (entrevista em inglês, RF-03) */
+    falar: function (texto, aoFim, idioma) {
       if (!temTTS || !api.ligada) return false;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(texto);
-      u.lang = vozPt ? vozPt.lang : 'pt-PT';
-      if (vozPt) u.voice = vozPt;
+      const voz = idioma === 'en' ? vozEn : vozPt;
+      u.lang = voz ? voz.lang : (idioma === 'en' ? 'en-GB' : 'pt-PT');
+      if (voz) u.voice = voz;
       u.rate = 1;
       let feito = false;
       function fim(e) { if (!feito) { feito = true; aoFim && aoFim(e || null); } }
@@ -66,10 +72,10 @@ window.VOZ = (function () {
     ouvir: function (ev) {
       if (!Rec || !api.ligada) return null;
       const rec = new Rec();
-      rec.lang = 'pt-PT';
+      rec.lang = ev.idioma === 'en' ? 'en-GB' : 'pt-PT';
       rec.continuous = true;
       rec.interimResults = true;
-      if (noDispositivo) rec.processLocally = true;
+      if (noDispositivo && ev.idioma !== 'en') rec.processLocally = true;
       let ativo = true;
       let finais = [];
       let provisorio = '';

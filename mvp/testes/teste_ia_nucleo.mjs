@@ -53,6 +53,32 @@ ok(r.estado === 502 && r.corpo.erro === 'resposta-invalida', 'resposta que não 
 r = await tratarPedido(clienteFalso({ falhar: true }), { operacao: 'perfil', dados: cfg });
 ok(r.estado === 502 && r.corpo.erro === 'ia-indisponivel' && !/Overloaded/.test(JSON.stringify(r.corpo)), 'modelo indisponível: 502 sem detalhes internos');
 
+// ---------- Filtro de conteúdo antes da síntese de voz (AP1, RNF-Q01) ----------
+const comPergunta = (t) => clienteFalso({ alterar: (j, req) => { if (req.includes('perfil')) j.guiao.perguntas[1].texto = t; return j; } });
+r = await tratarPedido(comPergunta('Que idade tem e é casado?'), { operacao: 'perfil', dados: cfg });
+ok(r.estado === 502 && /filtro/.test(r.corpo.detalhe), 'filtro: pergunta ilegal (idade, estado civil) bloqueada');
+r = await tratarPedido(comPergunta('How old are you, and do you have any children?'), { operacao: 'perfil', dados: cfg });
+ok(r.estado === 502, 'filtro: pergunta ilegal em inglês bloqueada');
+r = await tratarPedido(clienteFalso({ alterar: (j, req) => req.includes('parametros') ? j : { texto: 'Essa resposta foi estúpida.', reformulacao: 'Claro.' } }),
+  { operacao: 'seguimento', dados: { nivel: 'Alta', pergunta: 'Um conflito?', resposta: 'Não sei.' } });
+ok(r.estado === 502, 'filtro: seguimento ofensivo bloqueado');
+for (const t of ['Quantos anos de experiência tem com Python?', 'Já resolveu uma race condition num projeto?', 'Qual a utilidade dos testes automáticos?', 'Who would you call first if the deadline slipped?']) {
+  r = await tratarPedido(comPergunta(t), { operacao: 'perfil', dados: cfg });
+  ok(r.estado === 200, 'filtro sem falso positivo: "' + t + '"');
+}
+
+// ---------- Entrevista em inglês (RF-03) ----------
+cli = clienteFalso();
+r = await tratarPedido(cli, { operacao: 'perfil', dados: { ...cfg, contexto: 'Entrevista em inglês', idioma: 'en' } });
+ok(r.estado === 200 && r.corpo.resultado.idioma === 'en', 'inglês: o perfil devolve idioma en');
+ok(/a entrevista é em inglês/.test(cli.pedidos[0].conteudo) && /português de Portugal, porque aparecem na interface/.test(cli.pedidos[0].conteudo), 'inglês: falas em inglês e campos do perfil em português');
+cli = clienteFalso();
+await tratarPedido(cli, { operacao: 'relatorio', dados: { cargo: 'Estágio', nivel: 'Baixa', idioma: 'en', perguntas } });
+ok(/a entrevista foi em inglês/.test(cli.pedidos[0].conteudo), 'inglês: relatório escrito em inglês');
+cli = clienteFalso();
+r = await tratarPedido(cli, { operacao: 'perfil', dados: cfg });
+ok(r.corpo.resultado.idioma === 'pt' && !/em inglês\./.test(cli.pedidos[0].conteudo.split('\n')[0]), 'sem pedido de inglês: português');
+
 // ---------- Adaptador do Ollama, contra um servidor de imitação da API /api/chat ----------
 const recebidos = [];
 const ollama = http.createServer(async (req, res) => {

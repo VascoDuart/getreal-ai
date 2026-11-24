@@ -376,6 +376,8 @@ sequenceDiagram
 ### DS-C1 - Realizar simulação de entrevista: vista de componentes
 Mesmo cenário do DSS-02a, mas com o sistema aberto nos componentes que vão ter persistência na Fase III. Mostra que pedidos passam pelo servidor e o que fica gravado.
 
+> **Nota (Aula 12):** este é o desenho. O MVP foi construído de forma diferente nalguns pontos (guião gerado no início, funções do Supabase em vez de uma API própria, modelo local, voz do browser). O diagrama do que foi construído é o DS-C2, em `docs/12_verificacao_mvp.md`.
+
 ```mermaid
 sequenceDiagram
     autonumber

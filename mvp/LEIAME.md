@@ -8,7 +8,8 @@ Evolução do protótipo da Meta 2 (`prototipo/`) para um MVP com conta, dados g
 |---|---|---|
 | Conta | E09 Entrar, E10 Criar conta (idade mínima de 16 anos), E11 Recuperar palavra-passe, E12 Conta (retirar consentimento, terminar sessão, apagar conta). Bloqueio de 5 minutos depois de 5 tentativas falhadas. | UC-004, RF-C01 a RF-C09, RNF-S03, RNF-S04, RNF-P07 |
 | Dados guardados | Supabase (PostgreSQL com regras de acesso por linha) ou, no modo local, o browser. As 13 tabelas do modelo lógico, com as regras RI01 a RI22. Fila no telemóvel quando não há ligação. | RF-34, RI01 a RI22, RNF-F01, RNF-S05, RNF-P02 |
-| IA | Perfil do entrevistador e guião, pergunta de seguimento adaptada à resposta à P3, relatório com notas, pontos fortes e excertos. Saída JSON com esquema, validada antes de guardar. | UC-001 a UC-003, RF-30, RF-31, RNF-Q01 a RNF-Q03, RNF-S07 |
+| IA | Perfil do entrevistador e guião, pergunta de seguimento adaptada à resposta à P3, relatório com notas, pontos fortes e excertos. Saída JSON com esquema, validada e filtrada (perguntas ilegais e palavras ofensivas) antes de chegar ao entrevistador. | UC-001 a UC-003, RF-30, RF-31, RNF-Q01 a RNF-Q03, RNF-S07 |
+| Entrevista em inglês | Com "Entrevista em inglês" no contexto (há um atalho em E04), o entrevistador, as legendas, a voz, o reconhecimento de voz e o relatório passam a inglês; a interface fica em português. | RF-03 |
 | Falhas da IA | 2 novas tentativas (1 s e 3 s); depois, perguntas base e relatório pendente, gerado mais tarde. | RF-20, RF-33, RNF-F02, RNF-F04, RNF-F05 |
 | Voz | O entrevistador fala com a voz do browser; a resposta é transcrita ao vivo pelo reconhecimento de voz do browser (no Chrome, um serviço da Google; decisão D2 revista) ou escrita. Silêncio de 8 s, reformulação por voz ou por botão. | RF-11, RF-13, RNF-A03, RNF-P01 |
 | Contacto visual | Medido no telemóvel com o MediaPipe Face Landmarker (orientação do rosto e íris). O vídeo não é mostrado, gravado nem enviado. | D2, RI11, RNF-P01 |
@@ -56,18 +57,19 @@ Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Functi
 1. Criar o projeto numa região da União Europeia (RNF-P05).
 2. SQL Editor: colar e correr `supabase/schema.sql`.
 3. Authentication > Sign In / Providers > Email: ativo. "Confirm email" pode ficar ligado (a aplicação mostra "Confirma o teu e-mail") ou desligado para os testes.
-4. Authentication > URL Configuration: em "Site URL", o endereço do Netlify (necessário para a ligação de recuperação da palavra-passe).
-5. Publicar a função (com a CLI do Supabase, a partir da pasta `mvp`):
+4. Authentication > Rate Limits: limitar a criação de contas por endereço IP (RNF-S08: no máximo 3 por hora).
+5. Authentication > URL Configuration: em "Site URL", o endereço do Netlify (necessário para a ligação de recuperação da palavra-passe).
+6. Publicar a função (com a CLI do Supabase, a partir da pasta `mvp`):
    ```powershell
    npx supabase login
    npx supabase link --project-ref <ref-do-projeto>
    npx supabase functions deploy ia
    ```
-6. Segredos da função (Edge Functions > Secrets, ou `npx supabase secrets set ...`):
+7. Segredos da função (Edge Functions > Secrets, ou `npx supabase secrets set ...`):
    - `GETREAL_IA` = `servidor`
    - `IA_URL` = endereço do túnel do computador do João (`https://...trycloudflare.com`)
    - `IA_TOKEN` = uma palavra secreta escolhida pelo grupo
-7. No computador do João, arrancar o servidor com a mesma palavra secreta e o túnel:
+8. No computador do João, arrancar o servidor com a mesma palavra secreta e o túnel:
    ```powershell
    $env:GETREAL_IA_TOKEN = "a-mesma-palavra-secreta"; node servidor-local.mjs
    ```
@@ -86,11 +88,14 @@ Abrir com `?painel=1`. Permite simular respostas, provocar falhas (IA, voz, micr
 
 ## 4. Testes
 
+A verificação de todos os requisitos (funcionais e não funcionais) está em `docs/12_verificacao_mvp.md`.
+
+
 | Teste | Comando | Resultado (25 nov 2026) |
 |---|---|---|
 | Esquema da base de dados (PostgreSQL em memória, PGlite) | `npm install` e `node testes/teste_schema.mjs` | 25 de 25 |
-| Núcleo da IA (cliente falso e Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 27 de 27 |
-| Ponta a ponta no browser (4 fases) | `node servidor-local.mjs --ia-teste --porta 8081`, abrir `http://localhost:8081/?rapido=1&semvoz=1` e correr `testes/e2e_browser.js` na consola (instruções no ficheiro) | 56 de 56 |
+| Núcleo da IA (filtro, inglês, cliente falso e Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 38 de 38 |
+| Ponta a ponta no browser (5 fases, mais a medição dos RNF) | `node servidor-local.mjs --ia-teste --porta 8081`, abrir `http://localhost:8081/?rapido=1&semvoz=1` e correr `testes/e2e_browser.js` na consola (instruções no ficheiro) | 65 de 65; 10 ecrãs sem violações de acessibilidade |
 
 `testes/e2e.mjs` faz o mesmo com Playwright, mas neste computador o Chrome lançado pela linha de comandos não abre ligações; correr noutro computador.
 

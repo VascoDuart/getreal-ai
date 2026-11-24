@@ -94,13 +94,14 @@ window.IA = (function () {
     return {
       nome: r.perfil.nome, funcao: r.perfil.funcao, empresa: r.perfil.empresa, estilo: r.perfil.estilo,
       foco: r.perfil.foco, reacaoSilencio: r.perfil.reacaoSilencio, origem: 'gerado por IA',
-      guiao: { tecnico: !!r.perfil.tecnico, base: false, itens: itens, ordem: ordem, silencio: [r.silencio.primeiro, r.silencio.segundo] }
+      guiao: { tecnico: !!r.perfil.tecnico, base: false, idioma: r.idioma === 'en' ? 'en' : 'pt', itens: itens, ordem: ordem, silencio: [r.silencio.primeiro, r.silencio.segundo] }
     };
   }
 
   function perfilPreDefinido(cfg, base) {
     const p = base ? C.perfilBase(cfg) : C.gerarPerfil(cfg);
-    const g = C.guiao(cfg, p);
+    const en = C.emIngles(cfg);
+    const g = en ? C.guiaoIngles(cfg, p) : C.guiao(cfg, p);
     Object.keys(g.itens).forEach(function (k) { g.itens[k].origem = 'pré-definido'; });
     g.itens['P3.1'].tipo = 'seguimento';
     const partes = p.papel.split(', ');
@@ -109,7 +110,8 @@ window.IA = (function () {
       reacaoSilencio: p.silencio, origem: 'pré-definido',
       guiao: {
         tecnico: p.tecnico, base: !!base, itens: g.itens, ordem: g.ordem,
-        silencio: base ? [C.silencioBase, C.silencioBase] : C.silencio[cfg.nivel].slice()
+        idioma: en ? 'en' : 'pt',
+        silencio: base ? (en ? [C.silencioBaseIngles, C.silencioBaseIngles] : [C.silencioBase, C.silencioBase]) : (en ? C.silencioIngles : C.silencio)[cfg.nivel].slice()
       }
     };
   }
@@ -137,7 +139,7 @@ window.IA = (function () {
       if (estado.falha !== 'normal') { if (estado.falha === 'uma') estado.falha = 'normal'; throw erro('ia-indisponivel', 'falha simulada'); }
       return { perfil: perfilPreDefinido(cfg, false), latenciaMs: 900 };
     }
-    const r = await pedir('perfil', { cargo: cfg.cargo, nivel: cfg.nivel, contexto: cfg.contexto || '', foco: cfg.foco || '' }, opcoes);
+    const r = await pedir('perfil', { cargo: cfg.cargo, nivel: cfg.nivel, contexto: cfg.contexto || '', foco: cfg.foco || '', idioma: C.emIngles(cfg) ? 'en' : 'pt' }, opcoes);
     return { perfil: perfilDeIA(r.resultado), latenciaMs: r.latenciaMs, modelo: r.modelo };
   }
 

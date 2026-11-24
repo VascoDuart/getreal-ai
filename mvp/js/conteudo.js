@@ -14,7 +14,7 @@ window.CONTEUDO = (function () {
     'Técnico de apoio ao cliente'
   ];
 
-  const chipsContexto = ['Foco em perguntas comportamentais', 'Primeira entrevista'];
+  const chipsContexto = ['Foco em perguntas comportamentais', 'Primeira entrevista', 'Entrevista em inglês'];
 
   const niveis = {
     'Baixa': {
@@ -247,7 +247,45 @@ window.CONTEUDO = (function () {
     { id: 'ligacao', nome: 'Copiar ligação', aviso: 'Ligação copiada.' }
   ];
 
+  /* Entrevista em inglês (RF-03): o entrevistador, as legendas e o relatório seguem o idioma; a interface fica em português */
+  function emIngles(c) { return /ingl[eê]s|english/i.test(((c && c.contexto) || '') + ' ' + ((c && c.foco) || '')); }
+  const aberturaIngles = {
+    'Baixa': 'We have five minutes. Take your time: you can think before you answer.',
+    'Média': 'We have five minutes to get to know each other.',
+    'Alta': 'We have five minutes, so I will be direct.'
+  };
+  function guiaoIngles(c, perfil) {
+    const t = perfil.tecnico;
+    let abertura;
+    if (perfil.base) abertura = 'Good morning. Thank you for coming. We have five minutes.';
+    else abertura = 'Good morning. I am ' + perfil.nome + '. Thank you for coming. ' + aberturaIngles[c.nivel];
+    const itens = {
+      abertura: { texto: abertura },
+      'P1': { texto: 'Tell me about yourself and your background, in less than a minute.', reform: 'Of course. Tell me what you studied, the most relevant thing you have done, and what you are looking for now.' },
+      'P2': { texto: 'Why did you apply for this position and not for another company?', reform: 'Sure. What attracted you to this role and to this company in particular?' },
+      'P3': { texto: 'Tell me about a time you had to solve a conflict in a team. What did you do and what was the result?', reform: 'Of course. Think of a time you disagreed with a colleague about how to do a task. What happened, what did you do and how did it end?' },
+      'P3.1': { texto: 'I see. And if your colleague had not accepted that solution, how would you have reacted?', reform: 'Sure. Imagine your colleague rejected your proposal. What would you do next?' },
+      'P4': { texto: 'Describe a mistake you made in a project. How did you notice it and what did you change afterwards?', reform: 'Of course. Think of something that went wrong because of a decision you made. What did you learn?' },
+      'P5': { texto: 'Imagine you get a task with a deadline you think is unrealistic. What do you do?', reform: 'Sure. Your manager asks for a feature by Friday, but you estimate it needs two weeks. What is your first step?' },
+      'P6': { texto: t ? 'Which technology have you recently learned on your own initiative, and how did you use it?' : 'Which skill have you recently developed on your own initiative, and how did you use it?',
+        reform: t ? 'Of course. Which tool or language did you learn by yourself in the last year? Where did you use it?' : 'Of course. Which new skill did you learn by yourself in the last year? Where did you use it?' },
+      'P7': { texto: 'What do you think is your main area for improvement?', reform: 'Sure. If you could improve one thing about the way you work right now, what would it be?' },
+      '8': { texto: 'To finish: do you have any questions for me?', reform: 'Of course. Is there anything about the role or the team you would like to know?' },
+      '9': { texto: 'Thank you for your time. We will be in touch soon.' }
+    };
+    return { itens: itens, ordem: ['P1', 'P2', 'P3', 'P3.1', 'P4', 'P5', 'P6', 'P7'] };
+  }
+  const silencioIngles = {
+    'Baixa': ['Let me step out of the interview for a moment to give you a tip: you can use a university group project as an example. Start with the situation, then say what you did, and finish with the result.',
+      'No problem. Let us move on to the next question; you can come back to this one at the end.'],
+    'Média': ['Let me put it another way: do you remember ever disagreeing with a colleague? Start there.', 'Very well, let us move on.'],
+    'Alta': ['I need a concrete example. A real situation, not a general answer.', 'In a real interview, silence is also an answer. Let us move on.']
+  };
+  const silencioBaseIngles = 'Let us move on to the next question.';
+  const recusaReformularIngles = 'I will keep the question as it is. Take the time you need.';
+
   return {
+    emIngles, guiaoIngles, silencioIngles, silencioBaseIngles, recusaReformularIngles,
     sugestoesCargo, chipsContexto, niveis, eTecnico, gerarPerfil, perfilBase, guiao, respostas, rotuloResposta, focos, ordemFocos,
     recusaReformular, silencioBase, silencio, novoRelatorio, relatorioSoNotas,
     motivosContestacao, contestacoes, opcoesPartilha

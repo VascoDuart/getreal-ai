@@ -312,9 +312,10 @@ begin
 
   if v_perfil is not null and jsonb_typeof(v_perfil) = 'object' then
     delete from perfil_entrevistador where configuracao_id = v_id;     -- editar substitui o perfil (MD-01)
-    insert into perfil_entrevistador (configuracao_id, nome, funcao, empresa, estilo, foco, reacao_silencio, origem, guiao)
+    insert into perfil_entrevistador (configuracao_id, nome, funcao, empresa, estilo, foco, reacao_silencio, idioma, origem, guiao)
     values (v_id, v_perfil->>'nome', v_perfil->>'funcao', v_perfil->>'empresa', v_perfil->>'estilo',
-            v_perfil->>'foco', v_perfil->>'reacaoSilencio', coalesce(v_perfil->>'origem', 'pré-definido'), v_perfil->'guiao');
+            v_perfil->>'foco', v_perfil->>'reacaoSilencio', case when v_perfil->'guiao'->>'idioma' = 'en' then 'en-GB' else 'pt-PT' end,
+            coalesce(v_perfil->>'origem', 'pré-definido'), v_perfil->'guiao');
   end if;
   return v_id;
 end $$;
@@ -399,9 +400,10 @@ begin
 
   -- RI07: cópia do perfil usado
   if v_perfil is not null and jsonb_typeof(v_perfil) = 'object' then
-    insert into perfil_entrevistador (sessao_id, nome, funcao, empresa, estilo, foco, reacao_silencio, origem, guiao)
+    insert into perfil_entrevistador (sessao_id, nome, funcao, empresa, estilo, foco, reacao_silencio, idioma, origem, guiao)
     values (v_sessao, v_perfil->>'nome', v_perfil->>'funcao', v_perfil->>'empresa', v_perfil->>'estilo',
-            v_perfil->>'foco', v_perfil->>'reacaoSilencio', coalesce(v_perfil->>'origem', 'pré-definido'), v_perfil->'guiao');
+            v_perfil->>'foco', v_perfil->>'reacaoSilencio', case when v_perfil->'guiao'->>'idioma' = 'en' then 'en-GB' else 'pt-PT' end,
+            coalesce(v_perfil->>'origem', 'pré-definido'), v_perfil->'guiao');
   end if;
 
   for v_perg in select * from jsonb_array_elements(coalesce(dados->'perguntas', '[]'::jsonb)) loop

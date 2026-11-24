@@ -1,0 +1,217 @@
+# Verificação do MVP funcional
+### GetReal AI - Meta 3, Aula 12 (estado a 25 de novembro de 2026)
+
+Este documento mostra o que o MVP (`mvp/`) implementa, como foi construído e como se verificou cada requisito.
+- **Implementação:** arquitetura e desvios ao desenho das Aulas 09 a 11.
+- **Requisitos funcionais:** cobertura de todos, do catálogo de `docs/09_casos_de_uso.md`.
+- **Requisitos não funcionais:** verificação dos 45, do catálogo de `docs/10_rnf_anti_personas.md`.
+
+Os resultados dos testes de usabilidade com 5 utilizadores ficam em `docs/11_testes_usabilidade.md` (Anexo C) quando forem feitos.
+
+**Ambiente da verificação:**
+- **Modo local:** contas e dados no browser. A IA usa o núcleo verdadeiro com um cliente de teste no lugar do modelo.
+- **Esquema da base de dados:** testado numa base PostgreSQL em memória (PGlite), com o esquema `auth` do Supabase imitado.
+- **Browser:** o do painel de pré-visualização (Chromium).
+- **Ainda não verificado:** o Ollama real no computador do João, o Supabase real e telemóveis reais. As linhas que dependem disso estão marcadas "Por medir".
+
+---
+
+## 1. Arquitetura implementada
+
+### DS-C2 - Realizar simulação de entrevista: componentes do MVP
+O DS-C1 (`docs/06_diagramas_sequencia.md`) é o desenho da Aula 09. Este diagrama mostra o que foi construído.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Utilizador
+    participant App as :App (browser do telemóvel)
+    participant V as :Voz do browser
+    participant SB as :Supabase (autenticação e base de dados)
+    participant F as :Função ia (Supabase)
+    participant O as :Servidor de IA do grupo (Ollama)
+    U->>App: Nova entrevista (cargo, nível, contexto)
+    App->>F: perfil(cargo, nível, contexto, idioma) com o token da sessão
+    F->>SB: registar_uso_ia (limite de 10 entrevistas por dia)
+    F->>O: perfil e guião (JSON com esquema)
+    O-->>F: perfil, 7 perguntas, seguimento, fecho, reações ao silêncio
+    F->>F: validar e filtrar o conteúdo (RNF-Q01)
+    F-->>App: perfil e guião
+    App->>SB: guardar_configuracao (se "Guardar")
+    loop por pergunta, enquanto houver tempo
+        App->>V: falar(pergunta)
+        App-->>U: avatar a falar + legendas
+        U->>V: resposta por voz
+        V-->>App: texto transcrito (o áudio vai só ao serviço de voz do browser)
+        App->>App: medir o olhar (no telemóvel) e registar a resposta
+        opt resposta à P3
+            App->>F: seguimento(pergunta, resposta, idioma)
+            F->>O: pergunta de seguimento
+            O-->>F: texto
+            F-->>App: pergunta de seguimento (ou a do guião, se falhar)
+        end
+    end
+    App->>SB: guardar_sessao (sessão, perguntas, respostas, reações, eventos)
+    App->>F: relatorio(transcrição, % olhar, idioma)
+    F->>O: analisarSessão
+    O-->>F: notas, observações, próximo passo
+    F->>F: validar (RI13), excertos só da transcrição (RNF-Q02), filtro
+    F-->>App: relatório
+    App->>App: nota global = média (RI14)
+    App->>SB: guardar_relatorio
+    App-->>U: relatório (E07)
+```
+
+| Componente | Tecnologia | Responsabilidade | Ficheiros |
+|---|---|---|---|
+| App | HTML, CSS e JavaScript sem dependências, alojada no Netlify | Ecrãs E01 a E12, máquina de estados da entrevista, fila no telemóvel | `mvp/index.html`, `mvp/js/app.js`, `mvp/js/dados.js` |
+| Voz do browser | Web Speech API (síntese e reconhecimento) | Fala do entrevistador; transcrição da resposta (decisão D2 revista) | `mvp/js/voz.js` |
+| Medição do olhar | MediaPipe Face Landmarker, no browser | Percentagem do tempo virado para a câmara, sem guardar vídeo | `mvp/js/olhar.js` |
+| Supabase | Autenticação por e-mail e PostgreSQL com regras de acesso por linha | Conta, 13 tabelas do modelo lógico, funções de guardar e carregar, limites de uso | `mvp/supabase/schema.sql` |
+| Função ia | Edge Function do Supabase (Deno) | Verifica a sessão e os limites e reencaminha para o servidor de IA do grupo | `mvp/supabase/functions/ia/index.ts` |
+| Servidor de IA do grupo | Node.js com Ollama (`qwen2.5:3b`), no computador do João, exposto por um túnel HTTPS com palavra secreta | Prompts, chamada ao modelo, validação e filtro | `mvp/servidor-local.mjs`, `mvp/supabase/functions/_shared/ia_nucleo.js` |
+
+## 2. Desvios ao desenho (justificação)
+
+| Desenho (Aulas 09 a 11) | MVP | Justificação |
+|---|---|---|
+| Serviço de avatar e voz externo, com vídeo fotorrealista (RF-11) | Avatar desenhado com animação da boca e voz do browser | Custo zero e sem latência de geração de vídeo. O enunciado aceita IA simulada justificada. Mantém-se o modo legendas quando a voz falha (RF-20). |
+| gerarPergunta a cada pergunta (DSS-02a) | Guião gerado numa chamada no início; só o seguimento à P3 é gerado a partir da resposta | Com um modelo local, uma chamada por pergunta tornava a espera longa (RNF-D02). Reduz também as chamadas por sessão (RNF-D06). |
+| interpretarResposta no Serviço LLM | No telemóvel, com expressões fixas ("pode repetir", "não percebi", "could you repeat"...) e o botão "Reformular pergunta" | Resposta imediata, sem chamada ao modelo |
+| Serviço LLM de um fornecedor (Aula 11: Sonnet ou Opus) | Modelo aberto (Ollama) no computador do grupo; a Anthropic fica como opção | Decisão do grupo (25 nov 2026): custo zero. Nenhum fornecedor de IA recebe os dados (RNF-P04). |
+| API GetReal própria (DS-C1) | Funções SQL do Supabase (com regras de acesso por linha) e a função `ia` | Menos código de servidor; a segurança fica nas regras da base de dados (RI20) |
+| Transcrição no dispositivo (D2) | Reconhecimento de voz do browser; no Chrome, um serviço da Google | Decisão do grupo (D2 revista, 25 nov 2026): o GetReal AI não recebe nem guarda áudio |
+| Contestar uma avaliação (Meta 2) | Retirado | Fora do catálogo RF-30 a RF-36 desde o relatório da Meta 2 |
+
+## 3. Requisitos funcionais
+
+Estado:
+- **Cumprido:** implementado e verificado por teste automático.
+- **Implementado:** implementado, à espera de teste no dispositivo ou no Supabase real.
+- **Desvio:** implementado de outra forma (secção 2).
+
+Testes:
+- **e2e:** `mvp/testes/e2e_browser.js`, fases 1 a 5 (65 verificações).
+- **núcleo:** `mvp/testes/teste_ia_nucleo.mjs` (38).
+- **SQL:** `mvp/testes/teste_schema.mjs` (25).
+
+| Requisito | Implementação | Teste | Estado |
+|---|---|---|---|
+| RF-01 Cargo obrigatório, com sugestões | E04, RI01 na app, na função e na base de dados | e2e fase 1, núcleo, SQL | Cumprido |
+| RF-02 Nível de agressividade | E04, RI02 | e2e fase 1, núcleo, SQL | Cumprido |
+| RF-03 Contexto opcional (inclui "Entrevista em inglês") | E04, chip "Entrevista em inglês"; entrevistador, legendas, voz e relatório em inglês | e2e fase 5, núcleo | Cumprido |
+| RF-04 Perfil gerado | Operação `perfil` (IA real) | e2e fase 1, núcleo | Cumprido |
+| RF-05 Editar e gerar de novo | E05 "Editar" | Revisão (mesmo código do protótipo) | Implementado |
+| RF-06 Guardar e reutilizar sem nova geração | `guardar_configuracao`; "Usar" reutiliza o perfil e o guião guardados | e2e fase 1, SQL | Cumprido |
+| RF-07 Tentar de novo ou perguntas base | E05 estado "perfil indisponível" | e2e fases 3 e 5 | Cumprido |
+| RF-10 Sessão de 5 minutos | Temporizador de 300 s (RI04) | e2e fase 1 | Cumprido |
+| RF-11 Avatar com vídeo e voz, legendas | Avatar desenhado e voz do browser; legendas | e2e (legendas) | Desvio |
+| RF-12 Animação de espera, temporizador parado | Estado "a pensar" | e2e (fases) | Cumprido |
+| RF-13 Resposta por voz transcrita | Reconhecimento de voz do browser; resposta escrita como alternativa | e2e (escrita); voz por testar no telemóvel | Implementado |
+| RF-14 Silêncio de 8 s conforme o nível | Deteção de silêncio e reações do guião | e2e fase 1 (RI10) | Cumprido |
+| RF-15 Reformular uma vez por pergunta | Por voz (expressões) e botão | e2e fase 1 (RI09) | Cumprido |
+| RF-16 Pausar e continuar | E06 "Pausar"; voz e reconhecimento param | Medição dos RNF (painel), revisão | Implementado |
+| RF-17 Terminar com confirmação | Diálogo "Terminar a entrevista?" | e2e fase 1 | Cumprido |
+| RF-18 Medir o olhar | MediaPipe no telemóvel; sem câmara, o parâmetro fica "Não avaliado" | e2e (caso sem câmara); com câmara por testar no telemóvel | Implementado |
+| RF-19 Fecho e despedida ao fim do tempo | Pergunta "8" e despedida | e2e fase 3 | Cumprido |
+| RF-20 Falha de IA: 2 tentativas e perguntas base; falha da voz: modo legendas | `ia.js` (1 s e 3 s); modo legendas | e2e fases 3 e 5; modo legendas pelo painel | Cumprido |
+| RF-21 Sem ligação ou sem microfone: pausa | Eventos `offline` e erro do reconhecimento | Revisão; painel | Implementado |
+| RF-G01 Não guarda áudio nem vídeo | Nenhum código grava ou envia áudio ou vídeo | Revisão do código | Cumprido |
+| RF-30 Relatório com notas, pontos fortes, áreas e próximo passo | Operação `relatorio` | e2e fase 1, núcleo | Cumprido |
+| RF-31 Excertos da transcrição | Validação dos excertos | e2e fase 1, núcleo | Cumprido |
+| RF-32 Sem respostas: sem relatório | Estado "sem respostas" | e2e fase 5 (terminar sem responder) | Cumprido |
+| RF-33 Relatório pendente | Estado "pendente", "Tentar novamente" e geração ao abrir a app | e2e fase 3 | Cumprido |
+| RF-34 Histórico | E08 | e2e fase 2 | Cumprido |
+| RF-35 Último treino e próximo foco | E03 | e2e fase 2 | Cumprido |
+| RF-36 Exportar ou partilhar | PDF (impressão), copiar texto, partilha do sistema | Revisão | Implementado |
+| RF-G02 Apagar a transcrição | `apagar_transcricao` (RI16, RI17) | e2e fases 2 e 3, SQL | Cumprido |
+| RF-C01 Criar conta | E10 | e2e fase 1 | Cumprido |
+| RF-C02 Entrar | E09 | e2e fase 4 | Cumprido |
+| RF-C03 Sessão iniciada no dispositivo | Sessão guardada no browser | e2e fase 2 | Cumprido |
+| RF-C04 Recuperar a palavra-passe | E11 e ligação por e-mail do Supabase | Por testar no Supabase real (no modo local não há e-mail) | Implementado |
+| RF-C05 Terminar sessão | E12 | e2e fase 4 | Cumprido |
+| RF-C06 Apagar conta | E12, `apagar_conta` (RI22) | e2e fase 4, SQL | Cumprido |
+| RF-C07 Retirar consentimento | E12 | e2e fase 4 | Cumprido |
+| RF-C08 Só os próprios dados | Regras de acesso por linha | SQL (6 verificações entre utilizadores) | Cumprido |
+| RF-C09 Consentimento e permissões antes da 1.ª entrevista | E01 e E02 | e2e fases 1 e 4 | Cumprido |
+
+## 4. Requisitos não funcionais
+
+Estado:
+- **Cumprido:** verificado.
+- **Em parte:** cumprido numa parte ou com uma limitação conhecida.
+- **Por medir:** precisa do Ollama real, de um telemóvel real ou dos testes com utilizadores; diz-se quem mede e onde.
+- **Por configurar:** depende de uma opção no Supabase ou no Netlify.
+
+| Requisito | Método | Resultado (25 nov 2026) | Estado |
+|---|---|---|---|
+| RNF-D01 "A pensar" até 300 ms depois da resposta | Revisão e e2e | A fase muda no mesmo ciclo em que a resposta termina; o ecrã é desenhado logo | Cumprido |
+| RNF-D02 Fim da resposta ao início da fala: mediana ≤ 2,5 s | Registo `latenciaMs` | As perguntas do guião começam em cerca de 0,7 s (já estão geradas). O seguimento à P3 depende do Ollama | Por medir (sessões de teste) |
+| RNF-D03 Legendas até 500 ms depois do início da fala | e2e | A legenda é desenhada ao mesmo tempo que a fala começa | Cumprido |
+| RNF-D04 Relatório: percentil 90 ≤ 30 s | Registo | Depende do Ollama no computador do João | Por medir |
+| RNF-D05 Abrir até ao E03 ≤ 3 s | `GETREAL.arranqueMs` | 211 ms (modo local, computador) | Por medir (telemóvel com 4G e Supabase) |
+| RNF-D06 ≤ 20 chamadas e ≤ 30 000 tokens por sessão | Revisão | 3 chamadas por sessão (perfil, seguimento, relatório), no máximo 9 com as novas tentativas; custo zero com o Ollama | Cumprido |
+| RNF-F01 Nenhuma resposta se perde | e2e fase 3 | Com a base de dados em falha, a sessão fica na fila e é enviada depois | Cumprido |
+| RNF-F02 Perguntas base depois da 3.ª tentativa, em ≤ 10 s | e2e fases 3 e 5 | Perguntas base oferecidas depois de 3 tentativas (cerca de 4 s com o servidor desligado) | Cumprido |
+| RNF-F03 Modo legendas em ≤ 5 s | Revisão; painel | O erro da voz passa logo à faixa do modo legendas, sem perder a pergunta | Cumprido |
+| RNF-F04 2 novas tentativas, 1 s e 3 s | Revisão (`ia.js`), e2e | Conforme | Cumprido |
+| RNF-F05 Relatório pendente gerado depois | e2e fase 3 | "Tentar novamente" e geração ao abrir a aplicação | Cumprido |
+| RNF-F06 Disponibilidade ≥ 99 % de 26 nov a 3 dez | Monitorização | O site e os dados ficam no Netlify e no Supabase. A IA só funciona com o computador do João ligado; sem ele, a app passa às perguntas base | Em parte |
+| RNF-F07 Erro de palavras ≤ 15 % (pt) e ≤ 20 % (en) | 20 respostas de referência | - | Por medir |
+| RNF-U01 a RNF-U04 | Testes de usabilidade | `docs/11_testes_usabilidade.md` | Por medir |
+| RNF-U05 Cada erro diz o problema e o que fazer | Revisão dos estados de erro | Todas as faixas e estados de erro têm uma ação ("Tentar novamente", "Usar perguntas base", "Enviar agora"...) | Cumprido (confirmar em T6) |
+| RNF-U06 Áreas de toque ≥ 44 x 44 px; "Pausar" e "Terminar" no fundo | Medição em 10 ecrãs | 0 controlos abaixo de 44 px depois de corrigir os chips, "Mostrar" e o cartão do histórico | Cumprido |
+| RNF-U07 Português de Portugal, "tu" na interface, entrevistador formal | Revisão e prompts | Interface conforme. As falas do modelo local têm de ser revistas | Em parte (rever com o Ollama) |
+| RNF-A01 Formulários acessíveis | axe-core e revisão | Rótulos visíveis, erros em texto por baixo do campo, "Mostrar" | Cumprido |
+| RNF-A02 Contraste ≥ 4,5:1 | axe-core (WCAG 2.2 A e AA) em 10 ecrãs | 0 violações | Cumprido |
+| RNF-A03 100 % das falas nas legendas | e2e (medição) | 4 de 4 falas completas nas legendas | Cumprido |
+| RNF-A04 Texto a 200 % | Definição de tamanho de letra do telemóvel | - | Por medir |
+| RNF-A05 Leitor de ecrã | axe-core e revisão | Todos os botões e campos com nome; estado da entrevista anunciado. Falta o teste com TalkBack ou VoiceOver | Em parte |
+| RNF-S01 Palavra-passe só no serviço de autenticação | Revisão do esquema | Nenhuma coluna com a palavra-passe. No modo local de teste guarda-se um resumo SHA-256 no browser | Cumprido |
+| RNF-S02 Tudo em HTTPS | Revisão | Netlify, Supabase e o túnel usam HTTPS | Por medir (depois de publicar) |
+| RNF-S03 Bloqueio de 5 min depois de 5 tentativas | e2e fase 4 | Conforme na aplicação. O Supabase aplica também os seus limites no servidor | Cumprido |
+| RNF-S04 Mensagens que não revelam se o e-mail tem conta | Revisão | Mensagem igual em entrar e recuperar | Cumprido |
+| RNF-S05 Cada utilizador só vê os seus dados | SQL | 6 tentativas entre utilizadores recusadas | Cumprido |
+| RNF-S06 Nenhuma chave na aplicação | Revisão do código publicado | Só a chave pública "anon"; a palavra secreta do servidor de IA fica nos segredos do Supabase | Cumprido |
+| RNF-S07 Proteção contra injeção de instruções | Núcleo; 20 tentativas | Texto do utilizador marcado como dados e sem poder fechar a marcação (teste do núcleo) | Em parte (20 tentativas com o Ollama por fazer) |
+| RNF-S08 10 entrevistas por dia; 3 contas por hora por IP | SQL; configuração | 11.ª entrevista recusada. O limite de contas configura-se no Supabase | Em parte (por configurar) |
+| RNF-P01 Áudio e vídeo não guardados nem enviados ao GetReal AI | Revisão; registos de rede | Sem código de envio de áudio ou vídeo; vídeo só no telemóvel; áudio só ao serviço de voz do browser (D2 revista) | Cumprido (confirmar no telemóvel) |
+| RNF-P02 Apagar a conta remove tudo | SQL e e2e fase 4 | 0 registos depois de apagar | Cumprido |
+| RNF-P03 Pedidos à IA sem e-mail nem identificação | Núcleo | Conforme | Cumprido |
+| RNF-P04 O fornecedor de IA não treina com os dados | Revisão | Modelo local: nenhum fornecedor de IA recebe os dados | Cumprido |
+| RNF-P05 Dados na UE | Configuração | Região do projeto Supabase, escolhida ao criar | Por configurar |
+| RNF-P06 Consentimento com versão, data e retirável | e2e fase 4 | Versão v3 guardada com data; retirável em E12; versão antiga pede de novo | Cumprido |
+| RNF-P07 Idade mínima de 16 anos | e2e fase 1 | Sem confirmação, a conta não é criada | Cumprido |
+| RNF-C01 Chrome Android 10+ e Safari iOS 16+, 360 a 430 px | Medição a 360 x 740 e 430 x 932 | Nada sai do ecrã; botões fixos visíveis | Em parte (telemóveis reais por testar) |
+| RNF-M01 Prompts no servidor, com versão no relatório | Revisão | Prompts no núcleo da função; `versaoPrompt` guardado em cada relatório | Cumprido |
+| RNF-Q01 Entrevistador respeitoso, sem perguntas ilegais | Filtro; 30 sessões | Filtro antes da síntese de voz (pt e en; 8 verificações, sem falsos positivos nos casos testados) | Em parte (30 sessões com o Ollama por fazer) |
+| RNF-Q02 Relatório coerente com a entrevista | Núcleo e e2e | Excertos inventados removidos; notas de 0 a 10; nota global igual à média | Cumprido |
+| RNF-Q03 Relatório de treino, não de recrutamento | e2e | Aviso no relatório e no ficheiro exportado | Cumprido |
+
+**Resumo dos 45 requisitos:**
+- 27 cumpridos;
+- 7 em parte;
+- 10 por medir (4 deles, RNF-U01 a RNF-U04, nos testes de usabilidade);
+- 1 por configurar (RNF-P05). O RNF-S08 também depende de configuração, mas está contado em "em parte".
+
+Os "por medir" dependem do Ollama real, de telemóveis reais ou dos testes com utilizadores.
+
+## 5. Como repetir a verificação
+
+| Teste | Comando | Resultado |
+|---|---|---|
+| Esquema da base de dados | `node testes/teste_schema.mjs` (na pasta `mvp`, depois de `npm install`) | 25 de 25 |
+| Núcleo da IA (filtro, inglês, Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 38 de 38 |
+| Ponta a ponta | `node servidor-local.mjs --ia-teste --porta 8081`; na consola de `http://localhost:8081/?rapido=1&semvoz=1`, correr as fases 1 a 5 de `testes/e2e_browser.js` | 65 de 65 |
+| Acessibilidade, áreas de toque e legendas | Na mesma página, com sessão iniciada: `medirRNF()` de `testes/e2e_browser.js` | 10 ecrãs, 0 violações |
+
+## 6. O que falta medir, e quem
+
+| Medida | Requisitos | Quem | Quando |
+|---|---|---|---|
+| Entrevista e relatório com o Ollama real; português de Portugal; latência | RNF-D02, RNF-D04, RNF-U07 | João | Antes dos testes com utilizadores |
+| 30 sessões incluindo nível Alta, e 20 tentativas de injeção de instruções | RNF-Q01, RNF-S07 | João e Vasco | Antes da apresentação |
+| Voz, câmara e olhar em telemóveis Android e iPhone; texto a 200 %; abertura com 4G | RF-13, RF-18, RNF-A04, RNF-C01, RNF-D05, RNF-P01 | Vasco | Depois de publicar |
+| Erro de palavras em 20 respostas | RNF-F07 | Vasco | Com os testes |
+| Testes com 5 utilizadores | RNF-U01 a RNF-U05 | Grupo | Até 3 de dezembro |
+| HTTPS, região UE e limite de criação de contas | RNF-S02, RNF-P05, RNF-S08 | Vasco | Ao publicar |

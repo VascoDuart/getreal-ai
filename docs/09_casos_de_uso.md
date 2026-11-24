@@ -381,13 +381,13 @@ Mesma estrutura da ficha UC-001 da Fase II. A ficha UC-001 é a versão revista 
 
 ## 6. Rastreabilidade de ponta a ponta
 
-Liga cada objetivo aos requisitos, casos de uso, diagramas de sequência, entidades do modelo de domínio e funcionalidades. A coluna "Protótipo da Meta 2" indica o que já existe no protótipo de baixa fidelidade; o protótipo funcional da Fase III deve cobrir todas as linhas.
+Liga cada objetivo aos requisitos, casos de uso, diagramas de sequência, entidades do modelo de domínio e funcionalidades. A coluna "Protótipo da Meta 2" indica o que existia no protótipo de baixa fidelidade. A coluna "MVP (Meta 3)" indica o que o protótipo funcional cobre; o detalhe por requisito, com o teste que o verifica, está em `docs/12_verificacao_mvp.md`.
 
-| Objetivo | Requisitos | Caso de uso | Diagramas de sequência | Entidades | Ecrãs | Protótipo da Meta 2 |
-|---|---|---|---|---|---|---|
-| O1 Treino realista | RF-02, RF-04, RF-10 a RF-14, RF-19, RF-20 | UC-001, UC-002 | DSS-01, DSS-02a, DSS-02b, DSS-02d | Sessão, Pergunta, ReaçãoSilêncio, Resposta, PerfilEntrevistador | E04 a E06 | Sim (IA simulada) |
-| O2 Feedback personalizado | RF-18, RF-30 a RF-36 | UC-003 | DSS-03 | Relatório, AvaliaçãoParâmetro, Observação | E03, E07 | Sim (relatório simulado) |
-| O3 Controlo do utilizador | RF-01 a RF-03, RF-05, RF-06, RF-15 a RF-17 | UC-001, UC-002 | DSS-01, DSS-02b, DSS-02c | Configuração | E04, E05, E06 | Sim |
-| O4 Privacidade e RGPD | RF-13, RF-G01, RF-G02, RF-C06, RF-C07, RF-C09 | UC-001, UC-003, UC-004 | DSS-00, DSS-03, DSS-06 | Utilizador, Consentimento, Resposta | E01, E02, E07, E08, E12 | Parcial (sem conta; texto ainda fala de gravação) |
-| O5 Latência percebida baixa | RF-12, RF-20 | UC-001 | DSS-02a, DS-C1 | Pergunta (latênciaMs) | E06 | Sim (animação "a pensar") |
-| O6 Continuidade do treino | RF-06, RF-34, RF-35, RF-C01 a RF-C03 | UC-002, UC-003, UC-004 | DSS-01, DSS-03, DSS-04 | Utilizador, Configuração, Sessão, Relatório | E03, E08, E09, E10 | Parcial (histórico em memória, sem conta) |
+| Objetivo | Requisitos | Caso de uso | Diagramas de sequência | Entidades | Ecrãs | Protótipo da Meta 2 | MVP (Meta 3) |
+|---|---|---|---|---|---|---|---|
+| O1 Treino realista | RF-02, RF-04, RF-10 a RF-14, RF-19, RF-20 | UC-001, UC-002 | DSS-01, DSS-02a, DSS-02b, DSS-02d | Sessão, Pergunta, ReaçãoSilêncio, Resposta, PerfilEntrevistador | E04 a E06 | Sim (IA simulada) | Sim: IA real (Ollama), voz do browser; avatar desenhado (desvio justificado) |
+| O2 Feedback personalizado | RF-18, RF-30 a RF-36 | UC-003 | DSS-03 | Relatório, AvaliaçãoParâmetro, Observação | E03, E07 | Sim (relatório simulado) | Sim: relatório gerado e validado; olhar medido no telemóvel |
+| O3 Controlo do utilizador | RF-01 a RF-03, RF-05, RF-06, RF-15 a RF-17 | UC-001, UC-002 | DSS-01, DSS-02b, DSS-02c | Configuração | E04, E05, E06 | Sim | Sim, incluindo entrevista em inglês (RF-03) |
+| O4 Privacidade e RGPD | RF-13, RF-G01, RF-G02, RF-C06, RF-C07, RF-C09 | UC-001, UC-003, UC-004 | DSS-00, DSS-03, DSS-06 | Utilizador, Consentimento, Resposta | E01, E02, E07, E08, E12 | Parcial (sem conta; texto ainda fala de gravação) | Sim: conta, consentimento v3, apagar transcrição e conta, regras de acesso por linha |
+| O5 Latência percebida baixa | RF-12, RF-20 | UC-001 | DSS-02a, DS-C1 | Pergunta (latênciaMs) | E06 | Sim (animação "a pensar") | Sim: guião gerado no início; latência do seguimento por medir |
+| O6 Continuidade do treino | RF-06, RF-34, RF-35, RF-C01 a RF-C03 | UC-002, UC-003, UC-004 | DSS-01, DSS-03, DSS-04 | Utilizador, Configuração, Sessão, Relatório | E03, E08, E09, E10 | Parcial (histórico em memória, sem conta) | Sim: dados no Supabase, sessão iniciada no dispositivo |

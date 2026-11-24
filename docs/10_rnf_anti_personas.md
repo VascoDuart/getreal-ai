@@ -226,3 +226,19 @@ Anti-personas são perfis que **não** são o público-alvo, mas que podem chega
 | `docs/06_diagramas_sequencia.md` | Nota no DSS-02a: o texto gerado passa pelo filtro de conteúdo antes da síntese (AP1, RNF-Q01). |
 | `docs/09_casos_de_uso.md` | Os campos "Requisitos especiais e não funcionais" das fichas remetem para este catálogo. |
 | Protótipo funcional (Fase III) | Frase "Relatório de treino. Não é uma avaliação de recrutamento." no relatório e na exportação (RNF-Q03); sugestão de começar por Baixa em E04 (AP5). |
+
+---
+
+## Revisão depois da construção do MVP (Aula 12, 25 nov 2026)
+
+Decisões do grupo durante a construção do MVP que mudam a leitura de alguns requisitos. A verificação de todos os requisitos está em `docs/12_verificacao_mvp.md`.
+
+| Requisito | Alteração | Motivo |
+|---|---|---|
+| RNF-D06 Custo controlado | Custo da IA zero: modelo aberto (Ollama) no computador do grupo. O MVP faz 3 chamadas por sessão (no máximo 9 com as novas tentativas). | Decisão do grupo: modelo gratuito |
+| RNF-D02 Latência | Só o seguimento à P3 é gerado durante a entrevista; as outras perguntas são geradas no início. A latência do seguimento depende do computador do grupo. | Modelo local mais lento do que um serviço na nuvem |
+| RNF-F06 Disponibilidade | O site e os dados estão sempre disponíveis; a IA depende do computador do grupo estar ligado. Sem ele, perguntas base e relatório pendente. | Modelo local |
+| RNF-P01 Privacidade | O áudio vai só ao reconhecimento de voz do browser para ser transcrito (D2 revista). | Decisão do grupo |
+| RNF-P04 Fornecedor de IA | Cumprido por construção: nenhum fornecedor de IA recebe os dados. | Modelo local |
+| RNF-Q01 Respeito | Implementado o filtro de conteúdo antes da síntese de voz (perguntas ilegais e palavras ofensivas, em português e em inglês). | Decisão da Aula 11 (AP1) |
+

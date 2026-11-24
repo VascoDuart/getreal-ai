@@ -195,6 +195,48 @@ export async function fase3() {
   return linhas;
 }
 
+/* ---------- Fase 5 (conta nova): entrevista em inglês (RF-03), com IA e com perguntas base ---------- */
+export async function fase5() {
+  const { ok, linhas } = novoRegisto();
+  localStorage.clear();
+  await fetch('/api/teste/falha?ligar=0', { method: 'POST' });
+  await G().dados.criarConta('mariana@exemplo.pt', 'palavra123');
+  await G().dados.aceitarConsentimento();
+  location.reload();
+  return ['recarregou: correr fase5b'];
+}
+export async function fase5b() {
+  const { ok, linhas } = novoRegisto();
+  await fetch('/api/teste/falha?ligar=0', { method: 'POST' });
+  await ecra('E03');
+  await permissoesConcedidas();
+  G().painel.medirOlhar = false;
+  await clicar('button[data-a="novaEntrevista"]');
+  await preencher('campoCargo', 'Estágio em marketing');
+  await clicar('button[data-a="nivel"][data-arg="Baixa"]');
+  const chip = $$('button[data-a="chipContexto"]').find((b) => b.textContent.includes('Entrevista em inglês'));
+  ok(!!chip, 'E04 tem o atalho "Entrevista em inglês"');
+  await clicar(chip);
+  await clicar('button[data-a="continuarConfig"]');
+  ok(await ate(() => S().perfilEstado === 'ok'), 'perfil gerado');
+  ok(!!$('[data-estado="entrevista-em-ingles"]'), 'E05 indica o idioma da entrevista');
+  ok(S().perfil.guiao.idioma === 'en', 'guião gerado com idioma en');
+  // IA indisponível: as perguntas base também ficam em inglês
+  await fetch('/api/teste/falha?ligar=1', { method: 'POST' });
+  G().acoes.tentarPerfil();
+  ok(await ate(() => !!$('[data-estado="perfil-indisponivel"]'), 20000), 'IA indisponível > oferece perguntas base');
+  await clicar('button[data-a="usarPerguntasBase"]');
+  ok(S().perfil.guiao.idioma === 'en' && /^Tell me about yourself/.test(S().perfil.guiao.itens.P1.texto), 'perguntas base em inglês');
+  await clicar('button[data-a="iniciarEntrevista"]');
+  ok(await ate(() => S().ent && S().ent.fase === 'ouvir' && S().ent.chave === 'P1', 20000), 'entrevista a ouvir na P1');
+  ok(S().ent.idioma === 'en' && $('#legenda').textContent.startsWith('Tell me about yourself'), 'legendas em inglês e reconhecimento de voz em inglês');
+  ok(document.querySelector('.ent-legendas .rotulo').textContent === 'Legendas', 'a interface continua em português');
+  await clicar('button[data-a="pedirTerminar"]');
+  await clicar('button[data-a="confirmarTerminar"]');
+  await fetch('/api/teste/falha?ligar=0', { method: 'POST' });
+  return linhas;
+}
+
 /* ---------- Fase 4 (depois de recarregar): conta, bloqueio e apagar ---------- */
 export async function fase4() {
   const { ok, linhas } = novoRegisto();
@@ -238,4 +280,59 @@ export async function fase4() {
   ok(await ecra('E09'), 'T46: conta apagada > E09');
   ok(Object.keys(localStorage).filter((k) => k.startsWith('getreal.dados') || k.startsWith('getreal.fila')).length === 0, 'RNF-P02: nenhum dado do utilizador fica guardado');
   return linhas;
+}
+
+/* ---------- Medição dos requisitos não funcionais no browser (docs/12_verificacao_mvp.md) ----------
+ * Corre com uma conta com sessão iniciada e consentimento (por exemplo depois da fase 5b).
+ * RNF-A02 e RNF-A05: axe-core (regras WCAG 2.2 A e AA) em cada ecrã; RNF-U06: áreas de toque de pelo menos 44 x 44 px;
+ * RNF-A03: todas as falas do entrevistador aparecem nas legendas. */
+async function carregarAxe() {
+  if (window.axe) return;
+  await new Promise((ok, falha) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/axe-core@4.10.2/axe.min.js';
+    s.onload = ok; s.onerror = falha;
+    document.head.appendChild(s);
+  });
+}
+async function analisarEcra(nome, resultado) {
+  await espera(400);
+  const r = await window.axe.run(document.getElementById('telefone'), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] });
+  const pequenos = $$('#telefone button, #telefone input, #telefone textarea, #telefone [role="button"]')
+    .filter((el) => el.offsetParent !== null && !el.classList.contains('ligacao') && el.type !== 'checkbox')
+    .map((el) => ({ el, w: el.offsetWidth, h: el.offsetHeight }))   // tamanho sem a escala da moldura do telefone
+    .filter((x) => x.w < 44 || x.h < 44)
+    .map((x) => (x.el.getAttribute('data-a') || x.el.id || x.el.textContent.trim().slice(0, 20)) + ' ' + x.w + 'x' + x.h);
+  resultado[nome] = { violacoes: r.violations.map((v) => v.id + ' (' + v.impact + ', ' + v.nodes.length + ')'), toquePequeno: pequenos };
+}
+export async function medirRNF() {
+  const resultado = {};
+  await carregarAxe();
+  await permissoesConcedidas();
+  G().painel.medirOlhar = false;
+  G().acoes.irInicio(); await analisarEcra('E03 Início', resultado);
+  await clicar('button[data-a="novaEntrevista"]'); await analisarEcra('E04 Configurar', resultado);
+  await preencher('campoCargo', 'Programador júnior');
+  await clicar('button[data-a="continuarConfig"]');
+  await ate(() => S().perfilEstado === 'ok', 20000); await analisarEcra('E05 Resumo', resultado);
+  await clicar('button[data-a="iniciarEntrevista"]');
+  await ate(() => S().ent && S().ent.fase === 'ouvir', 20000); await analisarEcra('E06 Entrevista (a ouvir)', resultado);
+  const ditas = [];
+  for (let i = 0; i < 200 && S().ecra === 'E06'; i++) {
+    const e = S().ent;
+    if (e.fase === 'ouvir' && $('#campoResposta')) {
+      ditas.push({ esperado: e.item.texto, legenda: $('#legenda').textContent });
+      if (ditas.length >= 4) { await clicar('button[data-a="pedirTerminar"]'); await clicar('button[data-a="confirmarTerminar"]'); break; }
+      await preencher('campoResposta', 'Resposta de teste com algum detalhe concreto sobre o projeto.');
+      await clicar('button[data-a="enviarEscrita"]');
+    }
+    await espera(100);
+  }
+  resultado['RNF-A03 legendas'] = ditas.every((d) => d.legenda === d.esperado) ? ditas.length + ' de ' + ditas.length + ' falas completas nas legendas' : 'FALHA';
+  await ate(() => S().sessoes[0].relatorio && S().sessoes[0].relatorio.estado === 'gerado', 20000); await analisarEcra('E07 Relatório', resultado);
+  G().acoes.verHistorico(); await analisarEcra('E08 Histórico', resultado);
+  G().acoes.irInicio(); await clicar('button[data-a="abrirConta"]'); await analisarEcra('E12 Conta', resultado);
+  await clicar('button[data-a="terminarSessao"]'); await ecra('E09'); await analisarEcra('E09 Entrar', resultado);
+  await clicar('button[data-a="irCriarConta"]'); await analisarEcra('E10 Criar conta', resultado);
+  return resultado;
 }
