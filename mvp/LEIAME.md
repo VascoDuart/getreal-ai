@@ -16,34 +16,73 @@ Evolução do protótipo da Meta 2 (`prototipo/`) para um MVP com conta, dados g
 
 ## 1. Correr no computador do João (servidor de IA)
 
+Há comandos para **Windows (PowerShell)** e para **Mac (Terminal)**. Os blocos sem indicação de sistema são iguais nos dois.
+
 O computador do João é o servidor de IA do grupo: corre o Ollama, o `servidor-local.mjs` e, quando é preciso acesso de fora, o túnel. Os outros abrem a aplicação no browser (pelo endereço do túnel ou, na mesma rede, pelo endereço do computador do João).
 
 
-1. Instalar o Node.js 20 ou superior e o Ollama (https://ollama.com/download).
+1. Instalar o Node.js 20 ou superior e o Ollama (https://ollama.com/download). No Mac, o Node.js também se instala com o Homebrew (`brew install node`).
 2. Descarregar um modelo (uma vez):
-   ```powershell
+   ```bash
    ollama pull qwen2.5:3b
    ```
-   Sem placa gráfica, o `qwen2.5:3b` gera o entrevistador em cerca de 30 a 60 segundos. Com placa gráfica, o `qwen2.5:7b` ou o `gemma3:4b` escrevem melhor português (escolher com `$env:OLLAMA_MODELO = "qwen2.5:7b"`).
-3. Arrancar o servidor:
+   Sem placa gráfica, o `qwen2.5:3b` gera o entrevistador em cerca de 30 a 60 segundos. Com placa gráfica (nos Mac com Apple Silicon, o Ollama usa a GPU integrada), o `qwen2.5:7b` ou o `gemma3:4b` escrevem melhor português. Para escolher outro modelo, descarregá-lo com `ollama pull` e arrancar o servidor assim, dentro da pasta `mvp`:
+
+   Windows (PowerShell):
    ```powershell
+   $env:OLLAMA_MODELO = "qwen2.5:7b"; node servidor-local.mjs
+   ```
+   Mac (Terminal):
+   ```bash
+   OLLAMA_MODELO="qwen2.5:7b" node servidor-local.mjs
+   ```
+3. Arrancar o servidor (com o modelo por omissão):
+   ```bash
    cd mvp
    node servidor-local.mjs
    ```
 4. Abrir http://localhost:8080 no Chrome ou no Edge. As contas e os dados ficam neste browser.
 
-**Alternativa: Ollama no computador do João, aplicação noutro computador da mesma rede.** No computador do João, permitir ligações da rede (`$env:OLLAMA_HOST = "0.0.0.0"` antes de arrancar o Ollama, e abrir a porta 11434 na firewall do Windows). No outro computador:
+**Alternativa: Ollama no computador do João, aplicação noutro computador da mesma rede.** No computador do João, permitir ligações da rede antes de arrancar o Ollama.
+
+- **Windows:** definir `$env:OLLAMA_HOST = "0.0.0.0"` e abrir a porta 11434 na firewall do Windows.
+- **Mac:** com a aplicação Ollama, correr o comando abaixo e depois sair da aplicação e abri-la de novo. Se o macOS perguntar, permitir as ligações de entrada (ou em Definições do Sistema > Rede > Firewall).
+  ```bash
+  launchctl setenv OLLAMA_HOST "0.0.0.0"
+  ```
+  No fim, repor com `launchctl unsetenv OLLAMA_HOST` e voltar a abrir o Ollama. Em alternativa, sem a aplicação aberta, arrancar o Ollama no Terminal com `OLLAMA_HOST=0.0.0.0 ollama serve`.
+
+No outro computador, na pasta `mvp`:
+
+Windows (PowerShell):
 ```powershell
 $env:OLLAMA_URL = "http://<endereço-IP-do-João>:11434"; node servidor-local.mjs
+```
+Mac (Terminal):
+```bash
+OLLAMA_URL="http://<endereço-IP-do-João>:11434" node servidor-local.mjs
 ```
 
 Se o Ollama não estiver a correr, a aplicação mostra os estados de IA indisponível e permite treinar com perguntas base (é o cenário de erro da apresentação).
 
 ### Testes de usabilidade com telemóveis
 
-O microfone e a câmara só funcionam em HTTPS. Para os participantes usarem o próprio telemóvel, criar um túnel gratuito no computador do João (Cloudflare, sem conta):
+O microfone e a câmara só funcionam em HTTPS. Para os participantes usarem o próprio telemóvel, criar um túnel gratuito no computador do João (Cloudflare, sem conta).
 
+Instalar o `cloudflared` (uma vez):
+
+Windows (PowerShell):
 ```powershell
+winget install --id Cloudflare.cloudflared
+```
+Mac (Terminal, com o Homebrew):
+```bash
+brew install cloudflared
+```
+
+Criar o túnel, com o servidor já a correr:
+
+```bash
 cloudflared tunnel --url http://localhost:8080
 ```
 
@@ -60,7 +99,7 @@ Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Functi
 4. Authentication > Rate Limits: limitar a criação de contas por endereço IP (RNF-S08: no máximo 3 por hora).
 5. Authentication > URL Configuration: em "Site URL", o endereço do Netlify (necessário para a ligação de recuperação da palavra-passe).
 6. Publicar a função (com a CLI do Supabase, a partir da pasta `mvp`):
-   ```powershell
+   ```bash
    npx supabase login
    npx supabase link --project-ref <ref-do-projeto>
    npx supabase functions deploy ia
@@ -69,11 +108,18 @@ Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Functi
    - `GETREAL_IA` = `servidor`
    - `IA_URL` = endereço do túnel do computador do João (`https://...trycloudflare.com`)
    - `IA_TOKEN` = uma palavra secreta escolhida pelo grupo
-8. No computador do João, arrancar o servidor com a mesma palavra secreta e o túnel:
+8. No computador do João, arrancar o servidor (na pasta `mvp`) com a mesma palavra secreta e, noutra janela, o túnel:
+
+   Windows (PowerShell):
    ```powershell
    $env:GETREAL_IA_TOKEN = "a-mesma-palavra-secreta"; node servidor-local.mjs
    ```
-   ```powershell
+   Mac (Terminal):
+   ```bash
+   GETREAL_IA_TOKEN="a-mesma-palavra-secreta" node servidor-local.mjs
+   ```
+   Túnel:
+   ```bash
    cloudflared tunnel --url http://localhost:8080
    ```
    Como o endereço do túnel muda, atualizar o segredo `IA_URL` antes de cada sessão (ou criar um túnel com nome fixo numa conta Cloudflare gratuita).
