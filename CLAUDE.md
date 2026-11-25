@@ -58,7 +58,7 @@ Fluxos: F1 primeira utilização até ao fim da entrevista; F2 pausa, retoma e t
 - O utilizador pede a reformulação da pergunta por voz (no MVP também há o botão "Reformular pergunta"). O "Contestar avaliação" da Meta 2 foi retirado.
 
 ## Protótipo (P4, `prototipo/`)
-- HTML, CSS e JS sem dependências; abre com duplo clique em `index.html` ou com `python -m http.server 8765 --directory prototipo` (configuração "prototipo" em `.claude/launch.json`).
+- HTML, CSS e JS sem dependências; abre com duplo clique em `index.html` ou com `python -m http.server 8765 --directory prototipo` (configuração "prototipo" em `.claude/launch.json`). No Mac, usar `python3` em vez de `python` (configuração "prototipo-mac").
 - Conteúdo simulado da IA só em `js/conteudo.js`; lógica em `js/app.js`. Qualquer alteração de texto deve ficar igual em `docs/03_interacoes_estados.md`.
 - Painel de controlo para o facilitador; parâmetros `?fluxo=F1..F4`, `?ecra=E01..E08`, `?rapido=1`, `?demo=1` (entrevista completa automática), `?manual=1` (desliga as respostas automáticas); por omissão as respostas simuladas são automáticas (2,5 s depois de cada pergunta) e aparecem nas legendas; o relógio da entrevista usa o tempo real decorrido; ganchos de teste `window.GETREAL`, `data-ecra`, `data-estado`.
 
