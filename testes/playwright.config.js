@@ -17,7 +17,8 @@ module.exports = defineConfig({
     trace: 'retain-on-failure'
   },
   webServer: {
-    command: 'python -m http.server 8766 --directory ../prototipo',
+    // No Windows o comando é "python"; no Mac (e no Linux) é "python3"
+    command: (process.platform === 'win32' ? 'python' : 'python3') + ' -m http.server 8766 --directory ../prototipo',
     url: 'http://localhost:8766',
     reuseExistingServer: true,
     timeout: 20000
