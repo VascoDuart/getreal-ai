@@ -85,14 +85,18 @@ http.createServer(async (req, res) => {
     if (TOKEN && req.headers['x-getreal-token'] !== TOKEN) return responder(res, 401, { ok: false, erro: 'sem-autorizacao' });
     if (falhaTeste) return responder(res, 502, { ok: false, erro: 'ia-indisponivel', detalhe: 'falha de teste' });
     let txt = '';
-    for await (const parte of req) {
-      txt += parte;
-      if (txt.length > 200_000) return responder(res, 413, { ok: false, erro: 'pedido-grande' });
+    try {
+      for await (const parte of req) {
+        txt += parte;
+        if (txt.length > 200_000) return responder(res, 413, { ok: false, erro: 'pedido-grande' });
+      }
+    } catch {
+      return;   // o cliente cortou a ligação a meio do corpo: não há a quem responder
     }
     let pedido;
     try { pedido = JSON.parse(txt); } catch { return responder(res, 400, { ok: false, erro: 'pedido-invalido' }); }
     const r = await tratarPedido(cliente, pedido);
-    console.log(new Date().toLocaleTimeString('pt-PT'), pedido.operacao, r.estado, r.corpo.latenciaMs ? r.corpo.latenciaMs + ' ms' : (r.corpo.detalhe || ''));
+    console.log(new Date().toLocaleTimeString('pt-PT'), pedido?.operacao, r.estado, r.corpo.latenciaMs ? r.corpo.latenciaMs + ' ms' : (r.corpo.detalhe || ''));
     return responder(res, r.estado, r.corpo);
   }
 
