@@ -51,8 +51,30 @@ function responder(res, estado, corpo, tipo) {
   res.end(typeof corpo === 'string' || Buffer.isBuffer(corpo) ? corpo : JSON.stringify(corpo));
 }
 
+// URL pedido e caminho já descodificado; null se vier mal formado (o servidor está exposto por um túnel)
+function lerURL(pedido) {
+  try {
+    const url = new URL(pedido, 'http://localhost');
+    const caminho = decodeURIComponent(url.pathname);
+    return caminho.includes('\0') ? null : { url, caminho };
+  } catch {
+    return null;
+  }
+}
+
+// Ficheiro a servir, ou null se não for público. A lista PUBLICO é verificada sobre o caminho já resolvido,
+// para um ".." codificado (por exemplo /js/..%2F) não a contornar.
+function ficheiroPublico(caminho) {
+  const ficheiro = path.resolve(RAIZ, caminho.replace(/^\/+/, '') || 'index.html');
+  if (!ficheiro.startsWith(RAIZ + path.sep)) return null;
+  const rel = ficheiro.slice(RAIZ.length + 1).split(path.sep).join('/');
+  return PUBLICO.some((p) => rel === p || rel.startsWith(p + '/')) ? ficheiro : null;
+}
+
 http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
+  const lido = lerURL(req.url);
+  if (!lido) return responder(res, 400, 'Pedido inválido', 'text/plain; charset=utf-8');
+  const { url, caminho } = lido;
   if (IA_TESTE && url.pathname === '/api/teste/falha') {
     falhaTeste = url.searchParams.get('ligar') === '1';
     return responder(res, 200, { ok: true, falha: falhaTeste });
@@ -75,9 +97,8 @@ http.createServer(async (req, res) => {
   }
 
   // Ficheiros estáticos (só os da aplicação)
-  const rel = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html';
-  const ficheiro = path.normalize(path.join(RAIZ, rel));
-  if (!ficheiro.startsWith(RAIZ) || !PUBLICO.some((p) => rel === p || rel.startsWith(p + '/'))) return responder(res, 404, 'Não encontrado', 'text/plain; charset=utf-8');
+  const ficheiro = ficheiroPublico(caminho);
+  if (!ficheiro) return responder(res, 404, 'Não encontrado', 'text/plain; charset=utf-8');
   fs.readFile(ficheiro, (erro, conteudo) => {
     if (erro) return responder(res, 404, 'Não encontrado', 'text/plain; charset=utf-8');
     responder(res, 200, conteudo, TIPOS[path.extname(ficheiro)] || 'application/octet-stream');
