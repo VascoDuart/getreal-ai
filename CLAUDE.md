@@ -1,12 +1,14 @@
-# CLAUDE.md - GetReal AI (Aula 07: Prototipagem funcional de baixa fidelidade)
+# CLAUDE.md - GetReal AI (fase atual: Meta 3, Aula 12 - MVP funcional)
 
 Trabalho de grupo de Análise de Requisitos (MEI, ISEC Coimbra, 2026/27): João Pedro Cardoso (2022140762) e Vasco Duarte (2022143729). Contexto completo em `CONTEXTO.md`.
 
 ## Regras permanentes
 - Português de Portugal em todos os ficheiros e respostas. Sem travessões: usar sempre "-".
-- As respostas da IA generativa (perguntas do entrevistador, reações ao silêncio, relatório de feedback) são simuladas com conteúdo pré-definido. Sem backend, sem chamadas a APIs.
-- O protótipo é de baixa fidelidade: sem fotografias nem ilustrações elaboradas, mas com acabamento limpo e total consistência com o mockup aprovado (v2).
-- Estilo visual decidido pelo grupo (4 nov 2026): manter as cores e o avatar em formas simples do mockup v2, em vez dos tons de cinzento e das caixas com X previstos no CONTEXTO.md. Justificar no relatório como baixa fidelidade de conteúdo e interação (sem fotografia, IA simulada, sem backend).
+- **Fase atual (Meta 3):** o MVP em `mvp/` é funcional: conta, persistência (Supabase ou browser), IA real e gratuita (Ollama no computador do João) e voz do browser. Ver a secção "Meta 3" no fim deste ficheiro, `mvp/LEIAME.md` e `docs/12_verificacao_mvp.md`.
+- O protótipo da Meta 2 (`prototipo/`) fica como foi entregue: IA simulada com conteúdo pré-definido, sem backend. Não o alterar; as mudanças vão para `mvp/`.
+- Interface com acabamento limpo e consistente com o mockup aprovado (v2): avatar em formas simples, sem fotografias.
+- Trabalho a dois no repositório GitHub `VascoDuart/getreal-ai`: um branch e um PR por tarefa, nunca diretamente no `main`; perguntar antes de cada commit, push ou PR. Commits sem a IA como coautora. Nunca escrever chaves, palavras-passe nem tokens no repositório.
+- Estilo visual decidido pelo grupo (4 nov 2026): manter as cores e o avatar em formas simples do mockup v2, em vez dos tons de cinzento e das caixas com X previstos no CONTEXTO.md. Na Meta 2 justificou-se como baixa fidelidade de conteúdo e interação (sem fotografia, IA simulada, sem backend); no MVP mantém-se o avatar simples, com IA real (desvio justificado em `docs/12_verificacao_mvp.md`).
 - Nas respostas no chat, ser breve; o conteúdo vai para os ficheiros.
 - Depois de cada pedido do utilizador que produza ou altere conteúdo, ou que registe uma decisão do grupo, acrescentar uma linha a `docs/registo_ia.md` (n.º, texto integral do pedido, contribuição da IA, ficheiros criados ou alterados). Pedidos de esclarecimento ou de verificação sem alterações não entram no registo (o registo é apresentado ao docente).
 - Não centrar o produto em ansiedade ou saúde mental (indicação do docente): foco em treino de competências.
@@ -41,7 +43,7 @@ Referência: `capturas/3_Entrevista_v2.png` (390x844, 2x) e `Entrevista_v2.dc.ht
 - Terminar: fundo `#2A1A1A`/`#2C2420`, contorno `#6B3A36`, texto `#FF9A8A`.
 - Tipografia: Figtree (texto) e JetBrains Mono (temporizador). Raios: cartão do avatar 34px, cartões 18-20px, pílulas 999px.
 
-## Meta atual e plano (Aula 07)
+## Histórico: plano da Meta 2 (Aula 07)
 Protótipo navegável de baixa fidelidade, em HTML (em vez de Figma; confirmar com a docente, plano B: Figma), que simula os principais percursos, as interações com a IAG (entrada, resultado, correção ou reformulação) e os estados (carregamento, ausência de resultados, erro, indisponibilidade da IAG, confirmação de ações), com testes exploratórios e registo de problemas.
 
 Sequência: P0 contexto; P1 ecrãs (`docs/01_ecras.md`); P2 navegação e fluxos (`docs/02_navegacao.md`); P3 interações com a IA e estados (`docs/03_interacoes_estados.md`); P4 protótipo (`prototipo/index.html`, com painel de controlo para fluxos e estados); P5 verificação com Playwright; P6 guião de testes; P7 problemas e versão 2; P8 relatório PDF com secção "Utilização de IA".
@@ -53,7 +55,7 @@ Fluxos: F1 primeira utilização até ao fim da entrevista; F2 pausa, retoma e t
 - Nível "Média": o entrevistador simplifica a pergunta sem sair da personagem.
 - O temporizador não conta durante "a pensar", na pausa e nos diálogos.
 - Se o Serviço LLM falhar, a alternativa são as perguntas base; se o Serviço de avatar e voz falhar, a alternativa é o modo legendas. Se o relatório não puder ser gerado, fica "Relatório pendente" no histórico.
-- O utilizador pede a reformulação da pergunta por voz (sem botão novo); contesta uma nota uma vez por parâmetro.
+- O utilizador pede a reformulação da pergunta por voz (no MVP também há o botão "Reformular pergunta"). O "Contestar avaliação" da Meta 2 foi retirado.
 
 ## Protótipo (P4, `prototipo/`)
 - HTML, CSS e JS sem dependências; abre com duplo clique em `index.html` ou com `python -m http.server 8765 --directory prototipo` (configuração "prototipo" em `.claude/launch.json`).
