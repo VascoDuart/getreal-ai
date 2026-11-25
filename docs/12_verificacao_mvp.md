@@ -202,7 +202,7 @@ Os "por medir" dependem do Ollama real, de telemóveis reais ou dos testes com u
 |---|---|---|
 | Esquema da base de dados | `node testes/teste_schema.mjs` (na pasta `mvp`, depois de `npm install`) | 25 de 25 |
 | Núcleo da IA (filtro, inglês, Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 38 de 38 |
-| Servidor local (só ficheiros públicos; URL mal formados) | `node testes/teste_servidor.mjs` | 31 de 31 |
+| Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
 | Ponta a ponta | `node servidor-local.mjs --ia-teste --porta 8081`; na consola de `http://localhost:8081/?rapido=1&semvoz=1`, correr as fases 1 a 5 de `testes/e2e_browser.js` | 65 de 65 |
 | Acessibilidade, áreas de toque e legendas | Na mesma página, com sessão iniciada: `medirRNF()` de `testes/e2e_browser.js` | 10 ecrãs, 0 violações |
 
