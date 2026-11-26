@@ -148,7 +148,7 @@ Estado:
 | RNF-D01 "A pensar" até 300 ms depois da resposta | Revisão e e2e | A fase muda no mesmo ciclo em que a resposta termina; o ecrã é desenhado logo | Cumprido |
 | RNF-D02 Fim da resposta ao início da fala: mediana ≤ 2,5 s | Registo `latenciaMs` | As perguntas do guião começam em cerca de 0,7 s (já estão geradas). Seguimento à P3 com o `qwen3:8b` carregado (M1 Pro, 25 nov, 10 pedidos): mediana 5,2 s e percentil 90 7,3 s só na resposta do modelo, sem contar o início da fala | Não cumprido no seguimento (sessão completa por medir) |
 | RNF-D03 Legendas até 500 ms depois do início da fala | e2e | A legenda é desenhada ao mesmo tempo que a fala começa | Cumprido |
-| RNF-D04 Relatório: percentil 90 ≤ 30 s | Registo | `qwen3:8b`, M1 Pro, 25 nov: 127 s num relatório (uma só medição, sem contar a aplicação) | Não cumprido (percentil 90 por medir) |
+| RNF-D04 Relatório: percentil 90 ≤ 30 s | Registo | `qwen3:8b`, M1 Pro, sem contar a aplicação: 127 s com o prompt v3 (25 nov) e 37 a 86 s em 6 relatórios com o prompt v4 (26 nov) | Não cumprido (percentil 90 por medir) |
 | RNF-D05 Abrir até ao E03 ≤ 3 s | `GETREAL.arranqueMs` | 211 ms (modo local, computador) | Por medir (telemóvel com 4G e Supabase) |
 | RNF-D06 ≤ 20 chamadas e ≤ 30 000 tokens por sessão | Revisão | 3 chamadas por sessão (perfil, seguimento, relatório), no máximo 9 com as novas tentativas; custo zero com o Ollama | Cumprido |
 | RNF-F01 Nenhuma resposta se perde | e2e fase 3 | Com a base de dados em falha, a sessão fica na fila e é enviada depois | Cumprido |
@@ -161,7 +161,7 @@ Estado:
 | RNF-U01 a RNF-U04 | Testes de usabilidade | `docs/11_testes_usabilidade.md` | Por medir |
 | RNF-U05 Cada erro diz o problema e o que fazer | Revisão dos estados de erro | Todas as faixas e estados de erro têm uma ação ("Tentar novamente", "Usar perguntas base", "Enviar agora"...) | Cumprido (confirmar em T6) |
 | RNF-U06 Áreas de toque ≥ 44 x 44 px; "Pausar" e "Terminar" no fundo | Medição em 10 ecrãs | 0 controlos abaixo de 44 px depois de corrigir os chips, "Mostrar" e o cartão do histórico | Cumprido |
-| RNF-U07 Português de Portugal, "tu" na interface, entrevistador formal | Revisão e prompts | Interface conforme. Amostras do `qwen3:8b` (25 e 26 nov): em geral português de Portugal, com falhas como "em um projeto"; no relatório as frases começam por "Tu" | Em parte (falta rever numa sessão completa) |
+| RNF-U07 Português de Portugal, "tu" na interface, entrevistador formal | Revisão e prompts | Interface conforme. Amostras do `qwen3:8b` (25 e 26 nov): em geral português de Portugal, com falhas como "em um projeto"; no relatório as frases começam por "Tu". Os relatórios com o prompt v4 (26 nov) ainda têm erros de conjugação, "equipe" e frases fora do tratamento por "tu" | Em parte (falta rever numa sessão completa) |
 | RNF-A01 Formulários acessíveis | axe-core e revisão | Rótulos visíveis, erros em texto por baixo do campo, "Mostrar" | Cumprido |
 | RNF-A02 Contraste ≥ 4,5:1 | axe-core (WCAG 2.2 A e AA) em 10 ecrãs | 0 violações | Cumprido |
 | RNF-A03 100 % das falas nas legendas | e2e (medição) | 4 de 4 falas completas nas legendas | Cumprido |
@@ -206,12 +206,14 @@ Mac com M1 Pro e 16 GB, dados fictícios, pedidos feitos ao núcleo da IA (sem a
 | Guião, com carregamento do modelo (prompt v2) | 47 s | 66 s | 135 s | 101 s e 129 s |
 | Guião, modelo carregado ou não (prompt v3, 6 pedidos) | - | - | - | 61 a 111 s |
 | Seguimento, mediana / percentil 90 (pedidos) | 3,7 s / 4,1 s (10) | - | 27,9 s / 113,9 s (5) | 5,2 s / 7,3 s (10) |
-| Relatório | - | - | - | 127 s (1) |
+| Relatório (prompt v3) | - | - | - | 127 s (1) |
+| Relatório (prompt v4, 26 nov, 6 pedidos) | - | - | - | 37 a 86 s |
 
 Decisão do grupo: o modelo por omissão passa a ser o `qwen3:8b`, sem raciocínio. O texto é claramente melhor; o `llama3.1` escreve em português do Brasil e o `qwen2.5:3b` repete perguntas.
 
 Falhas que continuam com o `qwen3:8b`:
-- **Relatório (uma amostra):** 7 observações, todas pontos fortes, com repetições e sem aspetos a melhorar, apesar de o prompt pedir 2 ou 3 de cada. O núcleo não o rejeita.
+- **Relatório, estrutura (corrigido nestas amostras):** com o prompt v3, os 3 relatórios feitos só tinham pontos fortes (7, 6 e 8 observações; no primeiro e no último havia textos repetidos), apesar de o prompt pedir 2 ou 3 de cada tipo, e o núcleo aceitava-os. Com o prompt v4 o modelo preenche duas listas separadas, com 2 a 3 itens cada, e o núcleo remove textos iguais e recusa um relatório sem um dos tipos. Nos 6 relatórios seguintes saíram sempre 3 pontos fortes e 3 aspetos a melhorar, sem textos iguais. A mesma ideia escrita de outra forma não é detetada.
+- **Relatório, qualidade do texto (por resolver):** erros como "Manteveste" e "Mantéveste", "equipe", frases em "Manteve" ou "Pratique" em vez de "tu", percentagens cortadas ("entre 49% e 7"), contagens erradas ("três das quatro respostas" com cinco respostas) e observações sem fundamento (palavras de preenchimento que as respostas não tinham, postura, que a aplicação não mede, ou ausência de erros de ortografia).
 - **Silêncio:** com o prompt v3 as reações são falas, mas nem sempre respeitam o nível. No nível Alta, uma amostra não pressionou e a segunda reação disse que ia esperar, em vez de passar à pergunta seguinte.
 - **Reformulações (corrigido nesta amostra):** sem raciocínio, saíam muitas vezes iguais à pergunta (21 em 21 numa ronda de três guiões). Depois de o prompt exigir outras palavras, 0 em 21 na ronda seguinte.
 
@@ -220,7 +222,7 @@ Falhas que continuam com o `qwen3:8b`:
 | Teste | Comando | Resultado |
 |---|---|---|
 | Esquema da base de dados | `node testes/teste_schema.mjs` (na pasta `mvp`, depois de `npm install`) | 25 de 25 |
-| Núcleo da IA (filtro, inglês, Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 41 de 41 |
+| Núcleo da IA (filtro, inglês, Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 50 de 50 |
 | Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
 | Ponta a ponta | `node servidor-local.mjs --ia-teste --porta 8081`; na consola de `http://localhost:8081/?rapido=1&semvoz=1`, correr as fases 1 a 5 de `testes/e2e_browser.js` | 65 de 65 |
 | Acessibilidade, áreas de toque e legendas | Na mesma página, com sessão iniciada: `medirRNF()` de `testes/e2e_browser.js` | 10 ecrãs, 0 violações |

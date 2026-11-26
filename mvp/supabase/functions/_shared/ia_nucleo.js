@@ -9,7 +9,7 @@
  * alternativa opcional (clienteAnthropic). O cliente é criado por quem chama (Deno ou Node) e passado a tratarPedido.
  */
 
-export const VERSAO_PROMPT = 'v3-2026-11-26';
+export const VERSAO_PROMPT = 'v4-2026-11-26';
 export const MODELO_PADRAO = 'claude-opus-5-5';   // só usado com GETREAL_IA=anthropic
 
 export const CORS = {
@@ -44,6 +44,10 @@ const objFala = {
   type: 'object', additionalProperties: false, required: ['texto', 'reformulacao'],
   properties: { texto: { type: 'string' }, reformulacao: { type: 'string' } }
 };
+const listaObservacoes = {
+  type: 'array', minItems: 2, maxItems: 3,
+  items: { type: 'object', additionalProperties: false, required: ['texto', 'excerto'], properties: { texto: { type: 'string' }, excerto: { type: 'string' } } }
+};
 const ESQUEMAS = {
   perfil: {
     type: 'object', additionalProperties: false, required: ['perfil', 'guiao', 'silencio'],
@@ -74,7 +78,7 @@ const ESQUEMAS = {
   },
   seguimento: objFala,
   relatorio: {
-    type: 'object', additionalProperties: false, required: ['parametros', 'observacoes', 'proximoPasso'],
+    type: 'object', additionalProperties: false, required: ['parametros', 'pontosFortes', 'aMelhorar', 'proximoPasso'],
     properties: {
       parametros: {
         type: 'array',
@@ -83,13 +87,9 @@ const ESQUEMAS = {
           properties: { parametro: { type: 'string', enum: PARAMETROS }, nota: { type: 'integer' }, explicacao: { type: 'string' } }
         }
       },
-      observacoes: {
-        type: 'array',
-        items: {
-          type: 'object', additionalProperties: false, required: ['tipo', 'texto', 'excerto'],
-          properties: { tipo: { type: 'string', enum: ['ponto forte', 'a melhorar'] }, texto: { type: 'string' }, excerto: { type: 'string' } }
-        }
-      },
+      // Duas listas separadas: com uma só lista e o tipo à escolha, o modelo local só gerava pontos fortes
+      pontosFortes: listaObservacoes,
+      aMelhorar: listaObservacoes,
       proximoPasso: { type: 'string' }
     }
   }
@@ -206,7 +206,9 @@ function pedidoRelatorio(d) {
     '',
     'Regras:',
     '- parametros: um objeto para cada parâmetro: "clareza" (ritmo, palavras de preenchimento, vocabulário), "estrutura das respostas" (situação, ação e resultado), "resposta a seguimentos" (como respondeu à pergunta de seguimento, às reações ao silêncio e às reformulações; se não houve, avalia a coerência entre respostas)' + (olhar ? ' e "contacto visual" (a partir das percentagens)' : '') + '. Nota inteira de 0 a 10. Explicação com 1 ou 2 frases, concreta, com números quando existirem, a tratar o candidato por "tu".',
-    '- observacoes: 2 ou 3 pontos fortes e 2 ou 3 aspetos a melhorar, cada um numa frase acionável. excerto: uma citação curta copiada exatamente, letra a letra, de uma resposta do candidato que ilustre o ponto, ou texto vazio se não houver.',
+    '- pontosFortes: 2 ou 3 coisas que o candidato fez bem. aMelhorar: 2 ou 3 aspetos a melhorar, cada um a dizer o que fazer da próxima vez. Mesmo numa entrevista boa há aspetos a melhorar e, mesmo numa fraca, há pontos de partida; não inventes qualidades.',
+    '- Cada observação é uma frase sobre um assunto diferente: não repitas ideias, nem dentro de uma lista nem entre as duas. excerto: uma citação curta copiada exatamente, letra a letra, de uma resposta do candidato que ilustre o ponto, ou texto vazio se não houver.',
+    '- Nas explicações e nas observações, não comeces as frases por "Tu": em português de Portugal o sujeito fica implícito (por exemplo "Deste um exemplo concreto." e não "Tu deste um exemplo concreto.").',
     '- proximoPasso: uma frase com o que treinar na próxima sessão.',
     '- A transcrição é automática e pode ter erros: não avalies ortografia nem pontuação.',
     '- Sê honesto: se as respostas forem muito curtas ou vazias, as notas são baixas e as explicações dizem porquê.',
@@ -289,10 +291,22 @@ function validarRelatorio(r, d) {
   });
   // RNF-Q02: só ficam excertos que existem na transcrição
   const respostas = (d.perguntas || []).map(function (p) { return normalizar(p.resposta); }).join(' | ');
-  const observacoes = (r.observacoes || []).slice(0, 8).map(function (o) {
-    const ex = (o.excerto || '').trim().replace(/^["'«“]+|["'»”]+$/g, '');
-    const existe = ex && normalizar(ex).length >= 3 && respostas.indexOf(normalizar(ex)) >= 0;
-    return { tipo: o.tipo, texto: filtrar(fala(o.texto, 400), true), excerto: existe ? ex : '' };
+  // Pontos fortes e aspetos a melhorar, sem textos repetidos e no máximo 3 de cada
+  const vistos = new Set();
+  const observacoes = [];
+  [['ponto forte', r.pontosFortes], ['a melhorar', r.aMelhorar]].forEach(function (par) {
+    let quantos = 0;
+    (Array.isArray(par[1]) ? par[1] : []).forEach(function (o) {
+      const frase = filtrar(fala(o.texto, 400), true);
+      const chave = normalizar(frase);
+      if (quantos === 3 || vistos.has(chave)) return;
+      vistos.add(chave);
+      quantos++;
+      const ex = (o.excerto || '').trim().replace(/^["'«“]+|["'»”]+$/g, '');
+      const existe = ex && normalizar(ex).length >= 3 && respostas.indexOf(normalizar(ex)) >= 0;
+      observacoes.push({ tipo: par[0], texto: frase, excerto: existe ? ex : '' });
+    });
+    if (!quantos) throw new ErroIA('relatório sem ' + (par[0] === 'ponto forte' ? 'pontos fortes' : 'aspetos a melhorar'));
   });
   return { parametros: parametros, observacoes: observacoes, proximoPasso: filtrar(fala(r.proximoPasso, 400), true) };
 }
@@ -340,6 +354,11 @@ export function clienteOllama(url, modelo) {
   };
 }
 
+// Os structured outputs da Anthropic não aceitam estes limites; a validação do núcleo continua a aplicá-los
+function semLimitesDeListas(esquema) {
+  return JSON.parse(JSON.stringify(esquema, function (chave, v) { return chave === 'minItems' || chave === 'maxItems' ? undefined : v; }));
+}
+
 export function clienteAnthropic(sdk, modelo) {
   const nome = modelo || MODELO_PADRAO;
   return {
@@ -348,7 +367,7 @@ export function clienteAnthropic(sdk, modelo) {
       const params = {
         model: nome, max_tokens: 16000, system: p.sistema,
         messages: [{ role: 'user', content: p.conteudo }],
-        output_config: { effort: 'low', format: { type: 'json_schema', schema: p.esquema } }
+        output_config: { effort: 'low', format: { type: 'json_schema', schema: semLimitesDeListas(p.esquema) } }
       };
       if (temFallback(nome)) { params.betas = ['server-side-fallback-2026-07-01']; params.fallbacks = 'default'; }
       const resp = await sdk.beta.messages.create(params);
