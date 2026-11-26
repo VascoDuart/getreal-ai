@@ -55,6 +55,7 @@ O enunciado da Fase III está em PDF (`Projecto - Fase III 26-27.pdf`); eu passo
   - **Recursos:** entrevista em inglês e filtro de conteúdo.
 - **Testes, todos a passar:**
   - 25 do esquema SQL: `node mvp/testes/teste_schema.mjs`;
+  - 9 da fala perante o silêncio: `node mvp/testes/teste_silencio.mjs`;
   - 50 do núcleo da IA: `node mvp/testes/teste_ia_nucleo.mjs`;
   - 65 de ponta a ponta no browser: `mvp/testes/e2e_browser.js`, com as instruções no próprio ficheiro.
 - **Verificação dos 45 RNF:** 27 cumpridos, 7 em parte, 10 por medir, 1 por configurar.

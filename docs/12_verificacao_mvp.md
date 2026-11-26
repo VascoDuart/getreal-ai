@@ -214,7 +214,9 @@ Decisão do grupo: o modelo por omissão passa a ser o `qwen3:8b`, sem raciocín
 Falhas que continuam com o `qwen3:8b`:
 - **Relatório, estrutura (corrigido nestas amostras):** com o prompt v3, os 3 relatórios feitos só tinham pontos fortes (7, 6 e 8 observações; no primeiro e no último havia textos repetidos), apesar de o prompt pedir 2 ou 3 de cada tipo, e o núcleo aceitava-os. Com o prompt v4 o modelo preenche duas listas separadas, com 2 a 3 itens cada, e o núcleo remove textos iguais e recusa um relatório sem um dos tipos. Nos 6 relatórios seguintes saíram sempre 3 pontos fortes e 3 aspetos a melhorar, sem textos iguais. A mesma ideia escrita de outra forma não é detetada.
 - **Relatório, qualidade do texto (por resolver):** erros como "Manteveste" e "Mantéveste", "equipe", frases em "Manteve" ou "Pratique" em vez de "tu", percentagens cortadas ("entre 49% e 7"), contagens erradas ("três das quatro respostas" com cinco respostas) e observações sem fundamento (palavras de preenchimento que as respostas não tinham, postura, que a aplicação não mede, ou ausência de erros de ortografia).
-- **Silêncio:** com o prompt v3 as reações são falas, mas nem sempre respeitam o nível. No nível Alta, uma amostra não pressionou e a segunda reação disse que ia esperar, em vez de passar à pergunta seguinte.
+- **Silêncio no nível Média (corrigido, 26 nov):** numa entrevista completa na aplicação, o 1.º silêncio saiu como "Claro. Pode reformular a pergunta ou dar-me mais detalhes?". As falas do silêncio são geradas uma vez e não conhecem a pergunta atual. A aplicação passa a usar a reformulação dessa pergunta ("Sem problema. ..."), ou uma ajuda geral se já tiver sido pedida; confirmado na aplicação na primeira pergunta. Os níveis Baixa e Alta e o 2.º silêncio continuam a usar as falas do modelo.
+- **Entrevista completa na aplicação (26 nov, antes desta correção):** nível Média, respostas escritas por um script, sem voz nem câmara (acesso simulado) e silêncio forçado. Chegou ao relatório sem erros na consola. Guião 78 s, seguimento 6,8 s, restantes perguntas 0,7 a 0,9 s, relatório 96 s (o ecrã de análise diz "até um minuto").
+- **Silêncio, falas do modelo:** com o prompt v3 as reações são falas, mas nem sempre respeitam o nível. No nível Alta, uma amostra não pressionou e a segunda reação disse que ia esperar, em vez de passar à pergunta seguinte.
 - **Reformulações (corrigido nesta amostra):** sem raciocínio, saíam muitas vezes iguais à pergunta (21 em 21 numa ronda de três guiões). Depois de o prompt exigir outras palavras, 0 em 21 na ronda seguinte.
 
 ## 5. Como repetir a verificação
@@ -224,6 +226,7 @@ Falhas que continuam com o `qwen3:8b`:
 | Esquema da base de dados | `node testes/teste_schema.mjs` (na pasta `mvp`, depois de `npm install`) | 25 de 25 |
 | Núcleo da IA (filtro, inglês, Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 50 de 50 |
 | Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
+| Fala perante o silêncio (nível Média simplifica a pergunta atual) | `node testes/teste_silencio.mjs` | 9 de 9 |
 | Ponta a ponta | `node servidor-local.mjs --ia-teste --porta 8081`; na consola de `http://localhost:8081/?rapido=1&semvoz=1`, correr as fases 1 a 5 de `testes/e2e_browser.js` | 65 de 65 |
 | Acessibilidade, áreas de toque e legendas | Na mesma página, com sessão iniciada: `medirRNF()` de `testes/e2e_browser.js` | 10 ecrãs, 0 violações |
 

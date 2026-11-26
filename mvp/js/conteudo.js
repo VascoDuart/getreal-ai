@@ -282,10 +282,22 @@ window.CONTEUDO = (function () {
     'Alta': ['I need a concrete example. A real situation, not a general answer.', 'In a real interview, silence is also an answer. Let us move on.']
   };
   const silencioBaseIngles = 'Let us move on to the next question.';
+  /*
+   * Fala perante o silêncio. As falas do guião são geradas uma vez e não conhecem a pergunta atual, por isso no nível
+   * Média o 1.º silêncio usa a reformulação dessa pergunta; se já foi pedida ou não existe, dá uma ajuda geral.
+   */
+  function falaSilencio(o) {
+    if (o.nivel !== 'Média' || o.numero !== 1) return o.falas[o.numero === 1 ? 0 : 1];
+    const en = o.idioma === 'en';
+    const simples = !o.jaReformulada && o.reformulacao
+      ? o.reformulacao.replace(/^(claro|com certeza|of course|sure)[.,!]\s*/i, '')
+      : (en ? 'You can start with a simple example, from university or from a project.' : 'Pode começar por um exemplo simples, da faculdade ou de um projeto.');
+    return (en ? 'No problem. ' : 'Sem problema. ') + simples;
+  }
   const recusaReformularIngles = 'I will keep the question as it is. Take the time you need.';
 
   return {
-    emIngles, guiaoIngles, silencioIngles, silencioBaseIngles, recusaReformularIngles,
+    emIngles, guiaoIngles, silencioIngles, silencioBaseIngles, recusaReformularIngles, falaSilencio,
     sugestoesCargo, chipsContexto, niveis, eTecnico, gerarPerfil, perfilBase, guiao, respostas, rotuloResposta, focos, ordemFocos,
     recusaReformular, silencioBase, silencio, novoRelatorio, relatorioSoNotas,
     motivosContestacao, contestacoes, opcoesPartilha
