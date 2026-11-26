@@ -36,8 +36,10 @@ const perguntas = [
 r = await tratarPedido(clienteFalso(), { operacao: 'relatorio', dados: { cargo: 'Programador júnior', nivel: 'Alta', olharMedido: false, perguntas } });
 const rel = r.corpo.resultado;
 ok(r.estado === 200 && rel.parametros.length === 3, 'relatório sem olhar medido: 3 parâmetros (RI13)');
-ok(rel.observacoes[0].excerto.length > 0, 'excerto que existe na transcrição fica');
-ok(rel.observacoes[1].excerto === '', 'RNF-Q02: excerto inventado é removido');
+const obs = (texto) => rel.observacoes.find((o) => o.texto === texto);
+ok(obs('Deste um exemplo concreto.').excerto.length > 0, 'excerto que existe na transcrição fica');
+ok(obs('Fecha com o resultado.').excerto === '', 'RNF-Q02: excerto inventado é removido');
+ok(rel.observacoes.map((o) => o.tipo).join() === 'ponto forte,ponto forte,a melhorar,a melhorar', 'relatório: observações dos dois tipos, no formato que a aplicação usa');
 ok(r.corpo.versaoPrompt && r.corpo.modelo, 'devolve o modelo e a versão do prompt (rastreio)');
 r = await tratarPedido(clienteFalso(), { operacao: 'relatorio', dados: { cargo: 'Programador júnior', nivel: 'Alta', olharMedido: true, perguntas } });
 ok(r.corpo.resultado.parametros.length === 4, 'relatório com olhar medido: 4 parâmetros');
@@ -52,6 +54,25 @@ r = await tratarPedido(clienteFalso({ textoInvalido: true }), { operacao: 'perfi
 ok(r.estado === 502 && r.corpo.erro === 'resposta-invalida', 'resposta que não é JSON é recusada');
 r = await tratarPedido(clienteFalso({ falhar: true }), { operacao: 'perfil', dados: cfg });
 ok(r.estado === 502 && r.corpo.erro === 'ia-indisponivel' && !/Overloaded/.test(JSON.stringify(r.corpo)), 'modelo indisponível: 502 sem detalhes internos');
+
+// ---------- Pontos fortes e aspetos a melhorar ----------
+const pedidoRel = { operacao: 'relatorio', dados: { cargo: 'Programador júnior', nivel: 'Média', olharMedido: false, perguntas } };
+cli = clienteFalso();
+await tratarPedido(cli, pedidoRel);
+const esq = cli.pedidos[0].esquema;
+for (const lista of ['pontosFortes', 'aMelhorar']) {
+  ok(esq.required.includes(lista) && esq.properties[lista]?.minItems === 2 && esq.properties[lista]?.maxItems === 3, 'esquema do relatório: ' + lista + ' obrigatória, com 2 a 3 itens');
+}
+ok(/não comeces as frases por "Tu"/.test(cli.pedidos[0].conteudo), 'relatório: pede para não começar as frases por "Tu"');
+const alterarRel = (mudar) => clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, ...mudar(j) } : j });
+r = await tratarPedido(alterarRel((j) => ({ pontosFortes: [j.pontosFortes[0], { ...j.pontosFortes[0], texto: 'deste um exemplo concreto' }, j.pontosFortes[1]], aMelhorar: [j.aMelhorar[0], { ...j.pontosFortes[1] }] })), pedidoRel);
+ok(r.estado === 200 && r.corpo.resultado.observacoes.map((o) => o.texto).join('|') === 'Deste um exemplo concreto.|Explicaste o teu papel.|Fecha com o resultado.', 'relatório: observações repetidas são removidas, mesmo entre as duas listas');
+r = await tratarPedido(alterarRel(() => ({ aMelhorar: [] })), pedidoRel);
+ok(r.estado === 502 && r.corpo.erro === 'resposta-invalida', 'relatório sem aspetos a melhorar é recusado');
+r = await tratarPedido(alterarRel((j) => ({ aMelhorar: j.pontosFortes })), pedidoRel);
+ok(r.estado === 502, 'relatório cujos aspetos a melhorar só repetem os pontos fortes é recusado');
+r = await tratarPedido(alterarRel((j) => ({ pontosFortes: [...j.pontosFortes, ...['A.', 'B.', 'C.'].map((x) => ({ texto: 'Outro ponto ' + x, excerto: '' }))] })), pedidoRel);
+ok(r.estado === 200 && r.corpo.resultado.observacoes.filter((o) => o.tipo === 'ponto forte').length === 3, 'relatório: no máximo 3 observações de cada tipo');
 
 // ---------- Filtro de conteúdo antes da síntese de voz (AP1, RNF-Q01) ----------
 const comPergunta = (t) => clienteFalso({ alterar: (j, req) => { if (req.includes('perfil')) j.guiao.perguntas[1].texto = t; return j; } });
@@ -114,6 +135,9 @@ const enviados = [];
 const sdkFalso = { beta: { messages: { create: async (params) => { enviados.push(params); return { stop_reason: 'end_turn', model: params.model, content: [{ type: 'text', text: JSON.stringify(respostaFalsa(params.messages[0].content, params.output_config.format.schema)) }] }; } } } };
 r = await tratarPedido(clienteAnthropic(sdkFalso), { operacao: 'perfil', dados: cfg });
 ok(r.estado === 200 && enviados[0].model === 'claude-opus-5-5' && enviados[0].fallbacks === 'default', 'Anthropic (opcional): modelo e fallback no servidor');
+
+r = await tratarPedido(clienteAnthropic(sdkFalso), pedidoRel);
+ok(r.estado === 200 && !/minItems|maxItems/.test(JSON.stringify(enviados[1].output_config.format.schema)), 'Anthropic (opcional): esquema sem minItems nem maxItems, que a API não aceita');
 
 console.log(falhas ? '\n' + falhas + ' falha(s)' : '\nTodos os testes passaram');
 process.exitCode = falhas ? 1 : 0;

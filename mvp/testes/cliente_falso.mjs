@@ -28,9 +28,13 @@ export function respostaFalsa(conteudo, esquema) {
         { parametro: 'resposta a seguimentos', nota: 6, explicacao: 'Respondeste com coerência ao seguimento.' },
         ...(conteudo.includes('não incluas o parâmetro "contacto visual"') ? [] : [{ parametro: 'contacto visual', nota: 8, explicacao: 'Olhaste para a câmara.' }])
       ],
-      observacoes: [
-        { tipo: 'ponto forte', texto: 'Deste um exemplo concreto.', excerto: real },
-        { tipo: 'a melhorar', texto: 'Fecha com o resultado.', excerto: 'frase que o candidato nunca disse' }
+      pontosFortes: [
+        { texto: 'Deste um exemplo concreto.', excerto: real },
+        { texto: 'Explicaste o teu papel.', excerto: '' }
+      ],
+      aMelhorar: [
+        { texto: 'Fecha com o resultado.', excerto: 'frase que o candidato nunca disse' },
+        { texto: 'Reduz as palavras de preenchimento.', excerto: '' }
       ],
       proximoPasso: 'Treina fechar cada resposta com o resultado.'
     };
