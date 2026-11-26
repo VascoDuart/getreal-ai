@@ -142,6 +142,7 @@ A verificação de todos os requisitos (funcionais e não funcionais) está em `
 | Esquema da base de dados (PostgreSQL em memória, PGlite) | `npm install` e `node testes/teste_schema.mjs` | 25 de 25 |
 | Núcleo da IA (filtro, inglês, cliente falso e Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 50 de 50 |
 | Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
+| Fala perante o silêncio (nível Média simplifica a pergunta atual) | `node testes/teste_silencio.mjs` | 9 de 9 |
 | Ponta a ponta no browser (5 fases, mais a medição dos RNF) | `node servidor-local.mjs --ia-teste --porta 8081`, abrir `http://localhost:8081/?rapido=1&semvoz=1` e correr `testes/e2e_browser.js` na consola (instruções no ficheiro) | 65 de 65; 10 ecrãs sem violações de acessibilidade |
 
 `testes/e2e.mjs` faz o mesmo com Playwright, mas neste computador o Chrome lançado pela linha de comandos não abre ligações; correr noutro computador.

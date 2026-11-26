@@ -1410,7 +1410,9 @@
       return;
     }
     const nivel = S.config.nivel;
-    pensarEntao({ tipo: 'reacao', numero: n, texto: n === 1 ? r[0] : r[1], rotulo: nivel === 'Baixa' ? 'DICA' : 'LEGENDAS', depois: n >= 2 ? 'avancar' : null });
+    const item = e.guiao.itens[e.chave];
+    const texto = C.falaSilencio({ nivel: nivel, numero: n, reformulacao: item && item.reform, jaReformulada: !!e.reformuladas[e.chave], idioma: e.idioma, falas: r });
+    pensarEntao({ tipo: 'reacao', numero: n, texto: texto, rotulo: nivel === 'Baixa' ? 'DICA' : 'LEGENDAS', depois: n >= 2 ? 'avancar' : null });
   }
   function reformular() {
     if (!S.ent || S.ent.fase !== 'ouvir' || parada(S.ent)) return;
