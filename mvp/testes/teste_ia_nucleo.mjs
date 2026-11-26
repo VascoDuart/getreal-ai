@@ -96,10 +96,13 @@ r = await tratarPedido(clienteOllama(urlOllama), { operacao: 'perfil', dados: cf
 const pedidoOllama = recebidos[0];
 ok(r.estado === 200 && r.corpo.resultado.perfil.nome === 'Marta Ribeiro', 'Ollama: perfil gerado através de /api/chat');
 ok(pedidoOllama.url === '/api/chat' && pedidoOllama.corpo.stream === false, 'Ollama: pedido sem streaming');
-ok(pedidoOllama.corpo.model === OLLAMA_MODELO_PADRAO && OLLAMA_MODELO_PADRAO === 'qwen2.5:3b', 'Ollama: modelo por omissão qwen2.5:3b');
+ok(pedidoOllama.corpo.model === OLLAMA_MODELO_PADRAO && OLLAMA_MODELO_PADRAO === 'qwen3:8b', 'Ollama: modelo por omissão qwen3:8b');
+ok(pedidoOllama.corpo.think === false, 'Ollama: raciocínio desligado (think: false)');
+ok(/silencio: .*falas ditas em voz alta ao candidato/.test(pedidoOllama.corpo.messages[1].content), 'perfil: as reações ao silêncio são falas, não instruções');
+ok(/reformulação .*com outras palavras/.test(pedidoOllama.corpo.messages[1].content), 'perfil: a reformulação tem de usar outras palavras');
 ok(pedidoOllama.corpo.format && pedidoOllama.corpo.format.required.includes('guiao'), 'Ollama: saída estruturada com o esquema JSON');
 ok(pedidoOllama.corpo.messages[0].role === 'system' && pedidoOllama.corpo.options.num_ctx >= 8192, 'Ollama: regras no sistema e contexto de 8192 tokens');
-ok(r.corpo.modelo === 'ollama/qwen2.5:3b', 'Ollama: modelo registado no relatório (rastreio)');
+ok(r.corpo.modelo === 'ollama/qwen3:8b', 'Ollama: modelo registado no relatório (rastreio)');
 r = await tratarPedido(clienteOllama(urlOllama, 'gemma3:4b'), { operacao: 'seguimento', dados: { nivel: 'Baixa', pergunta: 'Um erro?', resposta: 'Esqueci os testes.' } });
 ok(r.estado === 200 && recebidos[1].corpo.model === 'gemma3:4b', 'Ollama: modelo configurável (OLLAMA_MODELO)');
 ollama.close();

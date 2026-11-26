@@ -24,17 +24,17 @@ O computador do João é o servidor de IA do grupo: corre o Ollama, o `servidor-
 1. Instalar o Node.js 20 ou superior e o Ollama (https://ollama.com/download). No Mac, o Node.js também se instala com o Homebrew (`brew install node`).
 2. Descarregar um modelo (uma vez):
    ```bash
-   ollama pull qwen2.5:3b
+   ollama pull qwen3:8b
    ```
-   Sem placa gráfica, o `qwen2.5:3b` gera o entrevistador em cerca de 30 a 60 segundos. Com placa gráfica (nos Mac com Apple Silicon, o Ollama usa a GPU integrada), o `qwen2.5:7b` ou o `gemma3:4b` escrevem melhor português. Para escolher outro modelo, descarregá-lo com `ollama pull` e arrancar o servidor assim, dentro da pasta `mvp`:
+   O `qwen3:8b` ocupa 5,2 GB. O servidor pede-o sem raciocínio (`think: false`): com raciocínio, 4 de 5 pedidos de seguimento passaram dos 25 s que a aplicação espera. Num Mac com M1 Pro e 16 GB, o guião demorou 61 a 111 s e o relatório 127 s (uma medição), perto dos limites de 140 s (função `ia`) e 150 s (aplicação). Quando o modelo ainda não está carregado há mais 39 a 61 s: antes de uma sessão, fazer um pedido de ensaio. O Ollama descarrega o modelo ao fim de alguns minutos sem pedidos. Num computador sem placa gráfica não foi medido; o `qwen2.5:3b` é mais pequeno e mais rápido, mas escreve pior (repete perguntas e mistura português do Brasil). Para escolher outro modelo, descarregá-lo com `ollama pull` e arrancar o servidor assim, dentro da pasta `mvp`:
 
    Windows (PowerShell):
    ```powershell
-   $env:OLLAMA_MODELO = "qwen2.5:7b"; node servidor-local.mjs
+   $env:OLLAMA_MODELO = "qwen2.5:3b"; node servidor-local.mjs
    ```
    Mac (Terminal):
    ```bash
-   OLLAMA_MODELO="qwen2.5:7b" node servidor-local.mjs
+   OLLAMA_MODELO="qwen2.5:3b" node servidor-local.mjs
    ```
 3. Arrancar o servidor (com o modelo por omissão):
    ```bash
@@ -140,7 +140,7 @@ A verificação de todos os requisitos (funcionais e não funcionais) está em `
 | Teste | Comando | Resultado (25 nov 2026) |
 |---|---|---|
 | Esquema da base de dados (PostgreSQL em memória, PGlite) | `npm install` e `node testes/teste_schema.mjs` | 25 de 25 |
-| Núcleo da IA (filtro, inglês, cliente falso e Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 38 de 38 |
+| Núcleo da IA (filtro, inglês, cliente falso e Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 41 de 41 |
 | Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
 | Ponta a ponta no browser (5 fases, mais a medição dos RNF) | `node servidor-local.mjs --ia-teste --porta 8081`, abrir `http://localhost:8081/?rapido=1&semvoz=1` e correr `testes/e2e_browser.js` na consola (instruções no ficheiro) | 65 de 65; 10 ecrãs sem violações de acessibilidade |
 
