@@ -50,12 +50,12 @@ O enunciado da Fase III está em PDF (`Projecto - Fase III 26-27.pdf`); eu passo
 - **Aula 12, MVP em `mvp/`:**
   - **Conta:** ecrãs E09 a E12.
   - **Persistência:** Supabase, com o esquema `mvp/supabase/schema.sql`, ou o browser no modo local.
-  - **IA real e gratuita:** Ollama, modelo `qwen2.5:3b` por omissão.
+  - **IA real e gratuita:** Ollama, modelo `qwen3:8b` (sem raciocínio) por omissão.
   - **Voz e olhar:** a voz do browser fala e transcreve; o olhar é medido no telemóvel com o MediaPipe.
   - **Recursos:** entrevista em inglês e filtro de conteúdo.
 - **Testes, todos a passar:**
   - 25 do esquema SQL: `node mvp/testes/teste_schema.mjs`;
-  - 38 do núcleo da IA: `node mvp/testes/teste_ia_nucleo.mjs`;
+  - 41 do núcleo da IA: `node mvp/testes/teste_ia_nucleo.mjs`;
   - 65 de ponta a ponta no browser: `mvp/testes/e2e_browser.js`, com as instruções no próprio ficheiro.
 - **Verificação dos 45 RNF:** 27 cumpridos, 7 em parte, 10 por medir, 1 por configurar.
 - **Ainda não testado com serviços reais:** Ollama real, Supabase real e telemóveis reais.
@@ -68,12 +68,12 @@ O enunciado da Fase III está em PDF (`Projecto - Fase III 26-27.pdf`); eu passo
 
 1. **Pôr o servidor de IA a correr no meu computador**, seguindo `mvp/LEIAME.md`, secção 1:
    - instalar o Ollama;
-   - `ollama pull qwen2.5:3b`;
+   - `ollama pull qwen3:8b`;
    - `npm install` na pasta `mvp`;
    - `node mvp/servidor-local.mjs`;
    - abrir `http://localhost:8080`.
 
-   Ajuda-me a diagnosticar o que falhar. Se o meu computador tiver placa gráfica, avalia comigo se vale a pena usar `qwen2.5:7b` ou `gemma3:4b`.
+   Ajuda-me a diagnosticar o que falhar. Se o meu computador não aguentar o modelo, avalia comigo um mais pequeno (ver `mvp/LEIAME.md`).
 2. **Verificar o MVP com o modelo real.** Fazer 2 ou 3 entrevistas completas, em português e em inglês, e confirmar:
    - que o entrevistador e o relatório são gerados no formato certo;
    - que o texto está em português de Portugal (não do Brasil);

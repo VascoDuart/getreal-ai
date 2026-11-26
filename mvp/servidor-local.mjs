@@ -2,13 +2,13 @@
 // O modelo é gratuito: Ollama a correr neste computador (https://ollama.com).
 //
 // Uso (Windows e Mac):
-//   ollama pull qwen2.5:3b
+//   ollama pull qwen3:8b
 //   node servidor-local.mjs                      (abre http://localhost:8080)
 // Como definir uma variável, por exemplo para mudar de modelo:
-//   Windows (PowerShell):  $env:OLLAMA_MODELO = "qwen2.5:7b"; node servidor-local.mjs
-//   Mac (Terminal):        OLLAMA_MODELO="qwen2.5:7b" node servidor-local.mjs
+//   Windows (PowerShell):  $env:OLLAMA_MODELO = "qwen2.5:3b"; node servidor-local.mjs
+//   Mac (Terminal):        OLLAMA_MODELO="qwen2.5:3b" node servidor-local.mjs
 // Variáveis opcionais:
-//   OLLAMA_URL (por omissão http://localhost:11434), OLLAMA_MODELO (por omissão qwen2.5:3b)
+//   OLLAMA_URL (por omissão http://localhost:11434), OLLAMA_MODELO (por omissão qwen3:8b)
 //   GETREAL_IA_TOKEN: se definida, /api/ia só aceita pedidos com o cabeçalho x-getreal-token igual
 //     (usado quando a Edge Function do Supabase reencaminha os pedidos para este computador por um túnel)
 //   GETREAL_IA=anthropic com ANTHROPIC_API_KEY e GETREAL_MODELO: alternativa paga, com o SDK da Anthropic

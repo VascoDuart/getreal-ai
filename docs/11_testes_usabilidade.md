@@ -58,7 +58,7 @@ Os resultados validam os requisitos de usabilidade RNF-U01 a RNF-U04 (`docs/10_r
 **Antes do primeiro participante (uma vez)**
 1. Arrancar o Ollama e o servidor no computador do João e atualizar o segredo `IA_URL` no Supabase com o endereço do túnel.
 2. Fazer uma entrevista completa de ensaio no telemóvel de teste e confirmar que o entrevistador e o relatório são gerados.
-3. Anotar o modelo usado (por exemplo `qwen2.5:3b`) e se o computador do João tem placa gráfica.
+3. Anotar o modelo usado (por exemplo `qwen3:8b`) e se o computador do João tem placa gráfica.
 
 **Antes de cada participante**
 1. Confirmar que o servidor de IA está ligado: a página abre e o E05 gera o entrevistador.

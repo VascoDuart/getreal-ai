@@ -69,7 +69,7 @@ sequenceDiagram
 | Medição do olhar | MediaPipe Face Landmarker, no browser | Percentagem do tempo virado para a câmara, sem guardar vídeo | `mvp/js/olhar.js` |
 | Supabase | Autenticação por e-mail e PostgreSQL com regras de acesso por linha | Conta, 13 tabelas do modelo lógico, funções de guardar e carregar, limites de uso | `mvp/supabase/schema.sql` |
 | Função ia | Edge Function do Supabase (Deno) | Verifica a sessão e os limites e reencaminha para o servidor de IA do grupo | `mvp/supabase/functions/ia/index.ts` |
-| Servidor de IA do grupo | Node.js com Ollama (`qwen2.5:3b`), no computador do João, exposto por um túnel HTTPS com palavra secreta | Prompts, chamada ao modelo, validação e filtro | `mvp/servidor-local.mjs`, `mvp/supabase/functions/_shared/ia_nucleo.js` |
+| Servidor de IA do grupo | Node.js com Ollama (`qwen3:8b`, sem raciocínio), no computador do João, exposto por um túnel HTTPS com palavra secreta | Prompts, chamada ao modelo, validação e filtro | `mvp/servidor-local.mjs`, `mvp/supabase/functions/_shared/ia_nucleo.js` |
 
 ## 2. Desvios ao desenho (justificação)
 
@@ -146,9 +146,9 @@ Estado:
 | Requisito | Método | Resultado (25 nov 2026) | Estado |
 |---|---|---|---|
 | RNF-D01 "A pensar" até 300 ms depois da resposta | Revisão e e2e | A fase muda no mesmo ciclo em que a resposta termina; o ecrã é desenhado logo | Cumprido |
-| RNF-D02 Fim da resposta ao início da fala: mediana ≤ 2,5 s | Registo `latenciaMs` | As perguntas do guião começam em cerca de 0,7 s (já estão geradas). O seguimento à P3 depende do Ollama | Por medir (sessões de teste) |
+| RNF-D02 Fim da resposta ao início da fala: mediana ≤ 2,5 s | Registo `latenciaMs` | As perguntas do guião começam em cerca de 0,7 s (já estão geradas). Seguimento à P3 com o `qwen3:8b` carregado (M1 Pro, 25 nov, 10 pedidos): mediana 5,2 s e percentil 90 7,3 s só na resposta do modelo, sem contar o início da fala | Não cumprido no seguimento (sessão completa por medir) |
 | RNF-D03 Legendas até 500 ms depois do início da fala | e2e | A legenda é desenhada ao mesmo tempo que a fala começa | Cumprido |
-| RNF-D04 Relatório: percentil 90 ≤ 30 s | Registo | Depende do Ollama no computador do João | Por medir |
+| RNF-D04 Relatório: percentil 90 ≤ 30 s | Registo | `qwen3:8b`, M1 Pro, 25 nov: 127 s num relatório (uma só medição, sem contar a aplicação) | Não cumprido (percentil 90 por medir) |
 | RNF-D05 Abrir até ao E03 ≤ 3 s | `GETREAL.arranqueMs` | 211 ms (modo local, computador) | Por medir (telemóvel com 4G e Supabase) |
 | RNF-D06 ≤ 20 chamadas e ≤ 30 000 tokens por sessão | Revisão | 3 chamadas por sessão (perfil, seguimento, relatório), no máximo 9 com as novas tentativas; custo zero com o Ollama | Cumprido |
 | RNF-F01 Nenhuma resposta se perde | e2e fase 3 | Com a base de dados em falha, a sessão fica na fila e é enviada depois | Cumprido |
@@ -161,7 +161,7 @@ Estado:
 | RNF-U01 a RNF-U04 | Testes de usabilidade | `docs/11_testes_usabilidade.md` | Por medir |
 | RNF-U05 Cada erro diz o problema e o que fazer | Revisão dos estados de erro | Todas as faixas e estados de erro têm uma ação ("Tentar novamente", "Usar perguntas base", "Enviar agora"...) | Cumprido (confirmar em T6) |
 | RNF-U06 Áreas de toque ≥ 44 x 44 px; "Pausar" e "Terminar" no fundo | Medição em 10 ecrãs | 0 controlos abaixo de 44 px depois de corrigir os chips, "Mostrar" e o cartão do histórico | Cumprido |
-| RNF-U07 Português de Portugal, "tu" na interface, entrevistador formal | Revisão e prompts | Interface conforme. As falas do modelo local têm de ser revistas | Em parte (rever com o Ollama) |
+| RNF-U07 Português de Portugal, "tu" na interface, entrevistador formal | Revisão e prompts | Interface conforme. Amostras do `qwen3:8b` (25 e 26 nov): em geral português de Portugal, com falhas como "em um projeto"; no relatório as frases começam por "Tu" | Em parte (falta rever numa sessão completa) |
 | RNF-A01 Formulários acessíveis | axe-core e revisão | Rótulos visíveis, erros em texto por baixo do campo, "Mostrar" | Cumprido |
 | RNF-A02 Contraste ≥ 4,5:1 | axe-core (WCAG 2.2 A e AA) em 10 ecrãs | 0 violações | Cumprido |
 | RNF-A03 100 % das falas nas legendas | e2e (medição) | 4 de 4 falas completas nas legendas | Cumprido |
@@ -191,17 +191,36 @@ Estado:
 **Resumo dos 45 requisitos:**
 - 27 cumpridos;
 - 7 em parte;
-- 10 por medir (4 deles, RNF-U01 a RNF-U04, nos testes de usabilidade);
+- 2 não cumpridos nas medições com o Ollama real (RNF-D02 e RNF-D04);
+- 8 por medir (4 deles, RNF-U01 a RNF-U04, nos testes de usabilidade);
 - 1 por configurar (RNF-P05). O RNF-S08 também depende de configuração, mas está contado em "em parte".
 
 Os "por medir" dependem do Ollama real, de telemóveis reais ou dos testes com utilizadores.
+
+### 4.1 Primeiras medições com o Ollama real (25 e 26 nov 2026)
+
+Mac com M1 Pro e 16 GB, dados fictícios, pedidos feitos ao núcleo da IA (sem a aplicação). São poucas amostras: não substituem as sessões completas.
+
+| Pedido | `qwen2.5:3b` | `llama3.1` | `qwen3:8b` com raciocínio | `qwen3:8b` sem raciocínio |
+|---|---|---|---|---|
+| Guião, com carregamento do modelo (prompt v2) | 47 s | 66 s | 135 s | 101 s e 129 s |
+| Guião, modelo carregado ou não (prompt v3, 6 pedidos) | - | - | - | 61 a 111 s |
+| Seguimento, mediana / percentil 90 (pedidos) | 3,7 s / 4,1 s (10) | - | 27,9 s / 113,9 s (5) | 5,2 s / 7,3 s (10) |
+| Relatório | - | - | - | 127 s (1) |
+
+Decisão do grupo: o modelo por omissão passa a ser o `qwen3:8b`, sem raciocínio. O texto é claramente melhor; o `llama3.1` escreve em português do Brasil e o `qwen2.5:3b` repete perguntas.
+
+Falhas que continuam com o `qwen3:8b`:
+- **Relatório (uma amostra):** 7 observações, todas pontos fortes, com repetições e sem aspetos a melhorar, apesar de o prompt pedir 2 ou 3 de cada. O núcleo não o rejeita.
+- **Silêncio:** com o prompt v3 as reações são falas, mas nem sempre respeitam o nível. No nível Alta, uma amostra não pressionou e a segunda reação disse que ia esperar, em vez de passar à pergunta seguinte.
+- **Reformulações (corrigido nesta amostra):** sem raciocínio, saíam muitas vezes iguais à pergunta (21 em 21 numa ronda de três guiões). Depois de o prompt exigir outras palavras, 0 em 21 na ronda seguinte.
 
 ## 5. Como repetir a verificação
 
 | Teste | Comando | Resultado |
 |---|---|---|
 | Esquema da base de dados | `node testes/teste_schema.mjs` (na pasta `mvp`, depois de `npm install`) | 25 de 25 |
-| Núcleo da IA (filtro, inglês, Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 38 de 38 |
+| Núcleo da IA (filtro, inglês, Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 41 de 41 |
 | Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
 | Ponta a ponta | `node servidor-local.mjs --ia-teste --porta 8081`; na consola de `http://localhost:8081/?rapido=1&semvoz=1`, correr as fases 1 a 5 de `testes/e2e_browser.js` | 65 de 65 |
 | Acessibilidade, áreas de toque e legendas | Na mesma página, com sessão iniciada: `medirRNF()` de `testes/e2e_browser.js` | 10 ecrãs, 0 violações |
@@ -210,7 +229,7 @@ Os "por medir" dependem do Ollama real, de telemóveis reais ou dos testes com u
 
 | Medida | Requisitos | Quem | Quando |
 |---|---|---|---|
-| Entrevista e relatório com o Ollama real; português de Portugal; latência | RNF-D02, RNF-D04, RNF-U07 | João | Antes dos testes com utilizadores |
+| Entrevista completa com o Ollama real; português de Portugal; latência até ao início da fala e percentil 90 do relatório | RNF-D02, RNF-D04, RNF-U07 | João | Antes dos testes com utilizadores |
 | 30 sessões incluindo nível Alta, e 20 tentativas de injeção de instruções | RNF-Q01, RNF-S07 | João e Vasco | Antes da apresentação |
 | Voz, câmara e olhar em telemóveis Android e iPhone; texto a 200 %; abertura com 4G | RF-13, RF-18, RNF-A04, RNF-C01, RNF-D05, RNF-P01 | Vasco | Depois de publicar |
 | Erro de palavras em 20 respostas | RNF-F07 | Vasco | Com os testes |

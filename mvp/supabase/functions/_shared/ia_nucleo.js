@@ -9,7 +9,7 @@
  * alternativa opcional (clienteAnthropic). O cliente é criado por quem chama (Deno ou Node) e passado a tratarPedido.
  */
 
-export const VERSAO_PROMPT = 'v2-2026-11-25';
+export const VERSAO_PROMPT = 'v3-2026-11-26';
 export const MODELO_PADRAO = 'claude-opus-5-5';   // só usado com GETREAL_IA=anthropic
 
 export const CORS = {
@@ -144,11 +144,11 @@ function pedidoPerfil(d) {
     '1. perfil: nome português fictício, função (por exemplo "Responsável de Engenharia" num cargo técnico ou "Gestor de Recursos Humanos"), empresa fictícia, estilo (uma frase sobre como conduz a entrevista, coerente com o nível), foco (uma frase sobre o que vai explorar, coerente com o cargo, o contexto e o foco da sessão), reacaoSilencio (uma frase curta sobre como reage ao silêncio, coerente com o nível) e tecnico (verdadeiro se o cargo é técnico, por exemplo programação, dados, engenharia ou informática).',
     '2. guiao:',
     '   - abertura: cumprimenta, apresenta-se pelo nome e função, agradece a presença e diz que há cinco minutos, no tom do nível.',
-    '   - perguntas: exatamente 7 perguntas principais, por esta ordem: (1) apresentação pessoal e percurso, em menos de um minuto; (2) motivação para esta vaga; (3) uma situação real vivida pelo candidato (comportamental: conflito, erro, pressão ou trabalho em equipa) adequada ao cargo, porque vai ser seguida de uma pergunta de seguimento; (4) a (6) perguntas comportamentais ou situacionais adequadas ao cargo, ao contexto e ao foco da sessão; (7) principal ponto a melhorar. Cada uma com uma reformulação mais simples e concreta, que começa por "Claro." ou "Com certeza.".',
+    '   - perguntas: exatamente 7 perguntas principais, por esta ordem: (1) apresentação pessoal e percurso, em menos de um minuto; (2) motivação para esta vaga; (3) uma situação real vivida pelo candidato (comportamental: conflito, erro, pressão ou trabalho em equipa) adequada ao cargo, porque vai ser seguida de uma pergunta de seguimento; (4) a (6) perguntas comportamentais ou situacionais adequadas ao cargo, ao contexto e ao foco da sessão; (7) principal ponto a melhorar. Cada uma com uma reformulação mais simples e concreta, que começa por "Claro." ou "Com certeza.". A reformulação diz o mesmo com outras palavras, em frases mais curtas: nunca copia a pergunta (por exemplo, para "Como lida com a pressão?", a reformulação é "Claro. O que faz quando tem muito trabalho e pouco tempo?"). O campo texto, com a pergunta original, não começa por "Claro." nem "Com certeza.".',
     '   - seguimento: uma pergunta de seguimento genérica à pergunta 3, para usar se não for possível adaptá-la à resposta, com reformulação.',
     '   - fecho: pergunta se o candidato tem alguma pergunta para o entrevistador, com reformulação.',
     '   - despedida: agradece e despede-se numa frase.',
-    '3. silencio: primeiro (reação ao primeiro silêncio longo numa pergunta, de acordo com o nível) e segundo (reação ao segundo silêncio, que passa à pergunta seguinte).',
+    '3. silencio: primeiro (reação ao primeiro silêncio longo numa pergunta, de acordo com o nível) e segundo (reação ao segundo silêncio, que passa à pergunta seguinte). São falas ditas em voz alta ao candidato: nunca descrevem o que o entrevistador vai fazer nem repetem estas instruções, e a segunda não faz nenhuma pergunta nova.',
     '',
     'Regras: cada fala tem no máximo 2 frases e 250 caracteres; perguntas adequadas a um candidato sem experiência profissional (pode usar exemplos da faculdade, de projetos ou de part-times); sem perguntas ilegais.',
     en ? 'Idioma: a entrevista é em inglês. Escreve em inglês britânico formal todas as falas do guião (abertura, perguntas, reformulações, seguimento, fecho e despedida) e as duas reações ao silêncio; as reformulações começam por "Of course." ou "Sure.". Os campos do perfil (funcao, estilo, foco, reacaoSilencio) ficam em português de Portugal, porque aparecem na interface.' : ''
@@ -311,7 +311,7 @@ function temFallback(modelo) {
  *   - Anthropic (opcional, pago): recebe uma instância do SDK oficial (@anthropic-ai/sdk).
  */
 export const OLLAMA_URL_PADRAO = 'http://localhost:11434';
-export const OLLAMA_MODELO_PADRAO = 'qwen2.5:3b';
+export const OLLAMA_MODELO_PADRAO = 'qwen3:8b';
 
 export function clienteOllama(url, modelo) {
   const base = (url || OLLAMA_URL_PADRAO).replace(/\/+$/, '');
@@ -324,6 +324,7 @@ export function clienteOllama(url, modelo) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model: nome, stream: false,
+          think: false,                                         // com raciocínio, o seguimento excede os 25 s de espera da aplicação
           format: p.esquema,                                    // saída estruturada com o esquema JSON (Ollama 0.5 ou superior)
           messages: [{ role: 'system', content: p.sistema }, { role: 'user', content: p.conteudo }],
           options: { temperature: 0.4, num_ctx: 8192 }
