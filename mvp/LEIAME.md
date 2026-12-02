@@ -94,7 +94,7 @@ Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Functi
 
 ### 2.1 Supabase (plano gratuito)
 1. Criar o projeto numa região da União Europeia (RNF-P05).
-2. SQL Editor: colar e correr `supabase/schema.sql`.
+2. SQL Editor: colar e correr `supabase/schema.sql` (correr de novo depois de cada alteração ao esquema; apaga e recria as tabelas). A função `ia` usa a chave de serviço (`SUPABASE_SERVICE_ROLE_KEY`, que o Supabase dá às funções sem ser preciso defini-la) só para devolver a entrevista quando o perfil não é gerado.
 3. Authentication > Sign In / Providers > Email: ativo. "Confirm email" pode ficar ligado (a aplicação mostra "Confirma o teu e-mail") ou desligado para os testes.
 4. Authentication > Rate Limits: limitar a criação de contas por endereço IP (RNF-S08: no máximo 3 por hora).
 5. Authentication > URL Configuration: em "Site URL", o endereço do Netlify (necessário para a ligação de recuperação da palavra-passe).
@@ -139,10 +139,11 @@ A verificação de todos os requisitos (funcionais e não funcionais) está em `
 
 | Teste | Comando | Resultado (25 nov 2026) |
 |---|---|---|
-| Esquema da base de dados (PostgreSQL em memória, PGlite) | `npm install` e `node testes/teste_schema.mjs` | 25 de 25 |
+| Esquema da base de dados (PostgreSQL em memória, PGlite) | `npm install` e `node testes/teste_schema.mjs` | 29 de 29 |
 | Núcleo da IA (filtro, inglês, cliente falso e Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 50 de 50 |
 | Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
 | Fala perante o silêncio (nível Média simplifica a pergunta atual) | `node testes/teste_silencio.mjs` | 9 de 9 |
+| Função `ia` do Supabase (devolve a entrevista quando o perfil não é gerado) | `node testes/teste_funcao_ia.mjs` (Node 23.6 ou superior) | 10 de 10 |
 | Ponta a ponta no browser (5 fases, mais a medição dos RNF) | `node servidor-local.mjs --ia-teste --porta 8081`, abrir `http://localhost:8081/?rapido=1&semvoz=1` e correr `testes/e2e_browser.js` na consola (instruções no ficheiro) | 65 de 65; 10 ecrãs sem violações de acessibilidade |
 
 `testes/e2e.mjs` faz o mesmo com Playwright, mas neste computador o Chrome lançado pela linha de comandos não abre ligações; correr noutro computador.
