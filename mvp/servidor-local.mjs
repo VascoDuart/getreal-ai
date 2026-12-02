@@ -109,4 +109,6 @@ http.createServer(async (req, res) => {
   });
 }).listen(PORTA, () => {
   console.log('GetReal AI em http://localhost:' + PORTA + ' (' + descricao + ')');
+  // Decisão T3 (mvp/LEIAME.md): sem palavra secreta, quem tiver o endereço do túnel usa a IA deste computador
+  if (!TOKEN && !IA_TESTE) console.warn('Aviso: sem GETREAL_IA_TOKEN, /api/ia aceita qualquer pedido. Não abrir um túnel para este servidor, exceto no plano de recurso dos testes de usabilidade (mvp/LEIAME.md).');
 });
