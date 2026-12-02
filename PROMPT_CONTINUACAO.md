@@ -55,7 +55,7 @@ O enunciado da Fase III está em PDF (`Projecto - Fase III 26-27.pdf`); eu passo
   - **IA real e gratuita:** Ollama, modelo `qwen3:8b` (sem raciocínio) por omissão.
   - **Voz e olhar:** a voz do browser fala e transcreve; o olhar é medido no telemóvel com o MediaPipe.
   - **Recursos:** entrevista em inglês e filtro de conteúdo.
-- **Testes, todos a passar** (`npm run testes` na pasta `mvp` corre os seis primeiros):
+- **Testes, todos a passar** (`npm run testes` na pasta `mvp` corre todos menos o de ponta a ponta):
   - 29 do esquema SQL: `node mvp/testes/teste_schema.mjs`;
   - 9 da fala perante o silêncio: `node mvp/testes/teste_silencio.mjs`;
   - 50 do núcleo da IA: `node mvp/testes/teste_ia_nucleo.mjs`;
