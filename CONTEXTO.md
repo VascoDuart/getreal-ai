@@ -24,18 +24,20 @@ Português de Portugal. Sem travessões (usar "-"). Prompts de IA em tom formal 
 ## Regra do docente sobre IA (Aula 04)
 A IA pode ser usada, mas o relatório deve identificar as contribuições geradas por IA, incluindo os prompts utilizados e os respetivos refinamentos. Ver metas_anteriores/registo_ia_getreal_ai.html.
 
-## Meta atual: Aula 07 - Prototipagem funcional de baixa fidelidade (29 de outubro de 2026)
-Objetivo: protótipo navegável que simule os principais percursos do utilizador.
-Tarefas: 1) identificar ecrãs para os casos de uso do MVP; 2) estrutura de navegação e transições; 3) wireframes de baixa fidelidade no Figma; 4) ligar ecrãs com interações; 5) simular os principais fluxos; 6) representar interações com a IAG (entrada de dados, resultados, correção ou reformulação); 7) estados: carregamento, ausência de resultados, erro, indisponibilidade da IAG, confirmação de ações; 8) testes exploratórios com colegas; 9) registo de problemas de usabilidade e alterações.
-O protótipo é funcional ao nível da interação; a resposta da IA pode ser simulada, sem backend.
-Resultado: protótipo navegável de baixa fidelidade com validação exploratória.
+## Meta atual: Meta 3 (Fase III), Aula 12 - MVP funcional (apresentação a 3 de dezembro de 2026)
+Objetivo: MVP funcional em `mvp/` com conta, persistência (Supabase ou browser), IA real e gratuita (Ollama no computador do João), voz do browser e contacto visual medido no telemóvel.
+Estado a 2 de dezembro de 2026:
+- Aulas 09 a 11 completas (`docs/06` a `docs/10`); verificação do MVP em `docs/12_verificacao_mvp.md` (27 de 45 RNF cumpridos, 6 em parte, 3 não cumpridos: RNF-D02, RNF-D04 e RNF-S07); medição com o Ollama real e revisão em `docs/medicao_ia/` e `docs/14_revisao_medicao_ia.md`.
+- Plano das tarefas que faltam, com os modelos do Claude a usar em cada uma: `docs/13_plano_proximos_passos.md` (publicar no Supabase e no Netlify, testes de usabilidade com 5 utilizadores, relatório final e apresentação).
+- Guia do MVP (como correr e publicar): `mvp/LEIAME.md`. Testes de usabilidade: `docs/11_testes_usabilidade.md`.
 
-## Estado e plano
-- Decidido: fazer o protótipo em HTML de baixa fidelidade (tons de cinzento, avatar e câmara como caixas com X) em vez de Figma. Confirmar com a docente que é aceite; plano B: wireframes no Figma com o conteúdo definido nas fases 1 a 3.
-- Sequência de trabalho: P0 contexto e levantamento; P1 ecrãs (docs/01_ecras.md); P2 navegação e fluxos F1 a F4 (docs/02_navegacao.md); P3 interações com a IA e estados (docs/03_interacoes_estados.md); P4 construir protótipo (prototipo/index.html, com painel de controlo para fluxos e estados); P5 verificar com Playwright; P6 guião de testes; P7 problemas e versão 2; P8 relatório PDF com secção "Utilização de IA".
-- Fluxos: F1 primeira utilização até ao fim da entrevista; F2 pausa, retoma e terminação com confirmação; F3 silêncio com agressividade baixa e alta; F4 relatório, reformulação de uma avaliação e apagar dados.
-- Manter docs/registo_ia.md: por cada pedido, número, texto integral do prompt, resultado, ficheiros e decisão do grupo.
+## Histórico: Meta 2, Aula 07 - Prototipagem de baixa fidelidade (29 de outubro de 2026)
+Foi feito em HTML (`prototipo/`, IA simulada, sem backend) e entregue; a docente aceitou o HTML em vez do Figma. Fica como foi entregue. Detalhe em `CLAUDE.md` e em `docs/01_ecras.md` a `docs/05_guiao_testes.md`.
+
+## Regras de trabalho
+- Manter `docs/registo_ia.md`: por cada pedido, número, texto integral do prompt, resultado e ficheiros.
 - Poupar uso: respostas curtas no chat, conteúdo nos ficheiros.
+- Estilo visual decidido pelo grupo (4 nov 2026): manter as cores e o avatar em formas simples do mockup v2 (ver `CLAUDE.md`), em vez dos tons de cinzento previstos antes.
 
 ## Capturas do mockup
 As imagens renderizadas estão em mockup_ecra_entrevista/capturas/ (390x844, 2x): 1 pergunta v1, 2 a meio v1, 3 entrevista v2 (referência aprovada), 4 v2 em pausa. Abre-as como imagens antes de definir o estilo visual.
