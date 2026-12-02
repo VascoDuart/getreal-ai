@@ -67,7 +67,22 @@ Se o Ollama não estiver a correr, a aplicação mostra os estados de IA indispo
 
 ### Testes de usabilidade com telemóveis
 
-O microfone e a câmara só funcionam em HTTPS. Para os participantes usarem o próprio telemóvel, criar um túnel gratuito no computador do João (Cloudflare, sem conta).
+O microfone e a câmara só funcionam em HTTPS, por isso os participantes não podem usar `http://localhost:8080` nem o endereço da rede local.
+
+**Como a aplicação chega à IA nos testes (decisão T3, 2 de dezembro de 2026, a confirmar pelo grupo):**
+
+| | Plano principal | Plano de recurso |
+|---|---|---|
+| Quando | Sempre que o site publicado (secção 2) estiver pronto | Só se o site publicado não estiver pronto a tempo |
+| Link dado ao participante | O do Netlify | O do túnel (`https://...trycloudflare.com`) |
+| Caminho até à IA | Aplicação, função `ia` do Supabase (verifica a sessão e o limite de 10 entrevistas por dia), túnel, computador do João | Aplicação, túnel, computador do João |
+| Servidor no computador do João | Com `GETREAL_IA_TOKEN` (secção 2.1, passo 8) | Sem `GETREAL_IA_TOKEN`: com ela, a aplicação aberta pelo túnel recebe "sem autorização" e passa às perguntas base |
+| Contas e dados | No Supabase | No browser do telemóvel do participante (modo local) |
+| Risco | Quem abrir o túnel diretamente não consegue usar a IA | Enquanto o túnel estiver aberto, quem souber o endereço pode usar a IA do computador do João. Não há dados de outras pessoas expostos: o servidor só serve os ficheiros da aplicação |
+
+Regras do plano de recurso: abrir o túnel só durante cada sessão de teste, não publicar nem partilhar o endereço fora da sessão, desligar o túnel no fim. A conta do participante é apagada no fim, como no plano principal (`docs/11_testes_usabilidade.md`). Na tarefa T6 dos testes, nos dois planos, o João desliga o `servidor-local.mjs` (ou o Ollama) e volta a ligá-lo depois.
+
+Criar o túnel gratuito no computador do João (Cloudflare, sem conta).
 
 Instalar o `cloudflared` (uma vez):
 
@@ -86,7 +101,7 @@ Criar o túnel, com o servidor já a correr:
 cloudflared tunnel --url http://localhost:8080
 ```
 
-O comando mostra um endereço `https://...trycloudflare.com` para abrir no telemóvel. O endereço muda sempre que o túnel arranca. Desligar o túnel no fim de cada sessão.
+O comando mostra um endereço `https://...trycloudflare.com`. No plano principal, esse endereço vai para o segredo `IA_URL` do Supabase; no plano de recurso, é o link que se abre no telemóvel. O endereço muda sempre que o túnel arranca. Desligar o túnel no fim de cada sessão.
 
 ## 2. Publicar (link aberto para o relatório final)
 

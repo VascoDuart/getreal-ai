@@ -82,6 +82,7 @@ sequenceDiagram
 | API GetReal própria (DS-C1) | Funções SQL do Supabase (com regras de acesso por linha) e a função `ia` | Menos código de servidor; a segurança fica nas regras da base de dados (RI20) |
 | Transcrição no dispositivo (D2) | Reconhecimento de voz do browser; no Chrome, um serviço da Google | Decisão do grupo (D2 revista, 25 nov 2026): o GetReal AI não recebe nem guarda áudio |
 | Contestar uma avaliação (Meta 2) | Retirado | Fora do catálogo RF-30 a RF-36 desde o relatório da Meta 2 |
+| Acesso à IA só pela função `ia`, que verifica a sessão e os limites | Nos testes de usabilidade, pela função `ia` (plano principal); se o site publicado não estiver pronto, pelo túnel direto, sem palavra secreta (plano de recurso) | Decisão T3 (2 dez 2026, a confirmar pelo grupo; `mvp/LEIAME.md`). O plano de recurso deixa a IA do computador do João acessível a quem souber o endereço enquanto o túnel estiver aberto, sem dados de outras pessoas expostos |
 
 ## 3. Requisitos funcionais
 
@@ -172,7 +173,7 @@ Estado:
 | RNF-S03 Bloqueio de 5 min depois de 5 tentativas | e2e fase 4 | Conforme na aplicação. O Supabase aplica também os seus limites no servidor | Cumprido |
 | RNF-S04 Mensagens que não revelam se o e-mail tem conta | Revisão | Mensagem igual em entrar e recuperar | Cumprido |
 | RNF-S05 Cada utilizador só vê os seus dados | SQL | 6 tentativas entre utilizadores recusadas | Cumprido |
-| RNF-S06 Nenhuma chave na aplicação | Revisão do código publicado | Só a chave pública "anon"; a palavra secreta do servidor de IA fica nos segredos do Supabase | Cumprido |
+| RNF-S06 Nenhuma chave na aplicação | Revisão do código publicado | Só a chave pública "anon"; a palavra secreta do servidor de IA fica nos segredos do Supabase. A chave de serviço só é usada dentro da função `ia` (devolver a entrevista, T2) | Cumprido |
 | RNF-S07 Proteção contra injeção de instruções | Núcleo; 20 tentativas | Texto do utilizador marcado como dados e sem poder fechar a marcação (teste do núcleo) | Em parte (20 tentativas com o Ollama por fazer) |
 | RNF-S08 10 entrevistas por dia; 3 contas por hora por IP | SQL; configuração; função `ia` | 11.ª entrevista recusada. Se o perfil não for gerado (IA desligada ou resposta inválida), a função `ia` devolve a entrevista com uma função SQL que só a chave de serviço executa: as novas tentativas não gastam o limite. O limite de contas configura-se no Supabase | Em parte (por configurar) |
 | RNF-P01 Áudio e vídeo não guardados nem enviados ao GetReal AI | Revisão; registos de rede | Sem código de envio de áudio ou vídeo; vídeo só no telemóvel; áudio só ao serviço de voz do browser (D2 revista) | Cumprido (confirmar no telemóvel) |
