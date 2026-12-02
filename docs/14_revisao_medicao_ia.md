@@ -110,7 +110,7 @@ Continua por corrigir: Q4 a Q9, em especial o português do Brasil e a mistura d
 
 ## 8. Correção dos defeitos Q4 a Q9 (2 de dezembro, à noite)
 
-Decisão do João: corrigir também Q4 a Q9. Prompt `v6-2026-12-02`; 15 testes novos no núcleo.
+Decisão do João: corrigir também Q4 a Q9. Prompt `v6-2026-12-02`; 14 testes novos no núcleo (83 no total).
 
 | Defeito | Correção |
 |---|---|
