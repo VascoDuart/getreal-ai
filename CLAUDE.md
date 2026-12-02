@@ -8,7 +8,8 @@ Trabalho de grupo de Análise de Requisitos (MEI, ISEC Coimbra, 2026/27): João 
 - O protótipo da Meta 2 (`prototipo/`) fica como foi entregue: IA simulada com conteúdo pré-definido, sem backend. Não o alterar; as mudanças vão para `mvp/`.
 - Interface com acabamento limpo e consistente com o mockup aprovado (v2): avatar em formas simples, sem fotografias.
 - Trabalho a dois no repositório GitHub `VascoDuart/getreal-ai`: um branch e um PR por tarefa, nunca diretamente no `main`; perguntar antes de cada commit, push ou PR. Commits sem a IA como coautora. Nunca escrever chaves, palavras-passe nem tokens no repositório.
-- Estilo visual decidido pelo grupo (4 nov 2026): manter as cores e o avatar em formas simples do mockup v2, em vez dos tons de cinzento e das caixas com X previstos no CONTEXTO.md. Na Meta 2 justificou-se como baixa fidelidade de conteúdo e interação (sem fotografia, IA simulada, sem backend); no MVP mantém-se o avatar simples, com IA real (desvio justificado em `docs/12_verificacao_mvp.md`).
+- Redesign "A claro" (2 dez 2026, proposto pelo João, a confirmar com o Vasco): no MVP, o entrevistador ocupa o topo do ecrã de entrevista como numa videochamada (o espaço do vídeo fotorrealista, representado por uma figura simples) e a interface passa a clara por omissão. Tokens na secção "Tokens do redesign A claro". O protótipo da Meta 2 mantém o estilo escuro.
+- Estilo visual decidido pelo grupo (4 nov 2026, revisto no MVP pelo redesign "A claro"): manter as cores e o avatar em formas simples do mockup v2, em vez dos tons de cinzento e das caixas com X previstos no CONTEXTO.md. Na Meta 2 justificou-se como baixa fidelidade de conteúdo e interação (sem fotografia, IA simulada, sem backend); no MVP mantém-se o avatar simples, com IA real (desvio justificado em `docs/12_verificacao_mvp.md`).
 - Nas respostas no chat, ser breve; o conteúdo vai para os ficheiros.
 - Depois de cada pedido do utilizador que produza ou altere conteúdo, ou que registe uma decisão do grupo, acrescentar uma linha a `docs/registo_ia.md` (n.º, texto integral do pedido, contribuição da IA, ficheiros criados ou alterados). Pedidos de esclarecimento ou de verificação sem alterações não entram no registo (o registo é apresentado ao docente).
 - Não centrar o produto em ansiedade ou saúde mental (indicação do docente): foco em treino de competências.
@@ -36,7 +37,13 @@ Referência: `capturas/3_Entrevista_v2.png` (390x844, 2x) e `Entrevista_v2.dc.ht
 - Estado em pausa: sobreposição escurecida no cartão do avatar com "Entrevista em pausa" e "O tempo e a gravação estão parados"; o botão passa a "Continuar" com ícone de reprodução e o estado a "Em pausa" (a captura 4 ainda mostra "Pausar"; seguir a lógica do componente).
 - Estilo escuro tipo videochamada. Relatório final com nota por parâmetro, incluindo contacto visual.
 
-### Tokens visuais do mockup
+### Tokens do redesign A claro (MVP, 2 dez 2026)
+- Fundo `#F4F6F8`; cartões `#FFFFFF` / `#F7F8FA`; contornos `#E3E7EC` / `#D5DAE0`; zona do vídeo `#D7DCE1`.
+- Texto principal `#0E1116`; texto secundário `#5B6472`.
+- Acento `#0B7A71` com texto branco (o `#2EC4B6` não chega a 4,5:1 sobre branco); tempo restante e avisos `#A85A00`; perigo `#B42318` (texto) e `#D92D20` (botão Terminar).
+- E06: vídeo do entrevistador em toda a largura no topo (500 px; 360 px enquanto ouve a resposta), legendas, dica e botões numa folha branca com cantos de cima de 28 px; botões em pílula ("Pausar" escuro, "Terminar" vermelho).
+
+### Tokens visuais do mockup (Meta 2 e protótipo)
 - Fundo `#0E1116`; cartões `#171D26` / `#121822`; contornos `#263142` / `#3A4556`.
 - Texto principal `#EEF1F6`; texto secundário `#A9B3C2`.
 - Acento (botão principal, rótulos, ponto de estado) `#2EC4B6`; temporizador `#F2A65A`.

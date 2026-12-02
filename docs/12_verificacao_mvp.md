@@ -82,6 +82,7 @@ sequenceDiagram
 | API GetReal própria (DS-C1) | Funções SQL do Supabase (com regras de acesso por linha) e a função `ia` | Menos código de servidor; a segurança fica nas regras da base de dados (RI20) |
 | Transcrição no dispositivo (D2) | Reconhecimento de voz do browser; no Chrome, um serviço da Google | Decisão do grupo (D2 revista, 25 nov 2026): o GetReal AI não recebe nem guarda áudio |
 | Contestar uma avaliação (Meta 2) | Retirado | Fora do catálogo RF-30 a RF-36 desde o relatório da Meta 2 |
+| Estilo escuro do mockup v2 | Redesign "A claro": interface clara por omissão e o entrevistador no topo do E06, em toda a largura, como numa videochamada | Proposta do João (2 dez 2026, a confirmar pelo grupo): mais legível e com o entrevistador como elemento principal, coerente com o vídeo fotorrealista do produto. Contraste, áreas de toque e testes de ponta a ponta verificados de novo |
 
 ## 3. Requisitos funcionais
 
