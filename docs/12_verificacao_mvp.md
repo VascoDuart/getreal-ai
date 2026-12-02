@@ -229,6 +229,7 @@ Falhas que continuam com o `qwen3:8b`:
 | Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
 | Fala perante o silêncio (nível Média simplifica a pergunta atual) | `node testes/teste_silencio.mjs` | 9 de 9 |
 | Função `ia` do Supabase (devolve a entrevista quando o perfil não é gerado) | `node testes/teste_funcao_ia.mjs` (Node 23.6 ou superior) | 10 de 10 |
+| Ficheiros publicados no Netlify (só `index.html`, `css/` e `js/`) | `node testes/teste_netlify.mjs` | 29 de 29 |
 | Ponta a ponta | `node servidor-local.mjs --ia-teste --porta 8081`; na consola de `http://localhost:8081/?rapido=1&semvoz=1`, correr as fases 1 a 5 de `testes/e2e_browser.js` | 65 de 65 |
 | Acessibilidade, áreas de toque e legendas | Na mesma página, com sessão iniciada: `medirRNF()` de `testes/e2e_browser.js` | 10 ecrãs, 0 violações |
 

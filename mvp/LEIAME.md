@@ -141,7 +141,7 @@ Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Functi
 
 ### 2.2 Aplicação
 1. Em `js/config.js`, preencher `supabaseUrl` e `supabaseAnonKey` (Project Settings > API). A chave "anon" é pública por definição.
-2. Netlify: novo site a partir do repositório GitHub, com Base directory `mvp`, Build command vazio e Publish directory `mvp`. O `netlify.toml` acrescenta cabeçalhos de segurança e esconde `testes/` e `supabase/`.
+2. Netlify: novo site a partir do repositório GitHub, com Base directory `mvp`, Build command vazio e Publish directory `mvp`. O `netlify.toml` acrescenta cabeçalhos de segurança e só deixa publicados `index.html`, `css/` e `js/`: o resto da pasta (servidor local, testes, código da função, guia e configuração) responde 404 (verificado por `testes/teste_netlify.mjs`). Depois de publicar, confirmar no browser que, por exemplo, `/servidor-local.mjs` e `/testes/e2e.mjs` respondem 404.
 
 ## 3. Painel do facilitador
 
@@ -159,6 +159,7 @@ A verificação de todos os requisitos (funcionais e não funcionais) está em `
 | Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
 | Fala perante o silêncio (nível Média simplifica a pergunta atual) | `node testes/teste_silencio.mjs` | 9 de 9 |
 | Função `ia` do Supabase (devolve a entrevista quando o perfil não é gerado) | `node testes/teste_funcao_ia.mjs` (Node 23.6 ou superior) | 10 de 10 |
+| Ficheiros publicados no Netlify (só `index.html`, `css/` e `js/`) | `node testes/teste_netlify.mjs` | 29 de 29 |
 | Ponta a ponta no browser (5 fases, mais a medição dos RNF) | `node servidor-local.mjs --ia-teste --porta 8081`, abrir `http://localhost:8081/?rapido=1&semvoz=1` e correr `testes/e2e_browser.js` na consola (instruções no ficheiro) | 65 de 65; 10 ecrãs sem violações de acessibilidade |
 
 `testes/e2e.mjs` faz o mesmo com Playwright, mas neste computador o Chrome lançado pela linha de comandos não abre ligações; correr noutro computador.
