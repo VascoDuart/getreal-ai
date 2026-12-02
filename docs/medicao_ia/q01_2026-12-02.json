@@ -1,0 +1,4262 @@
+{
+ "modelo": "qwen3:8b",
+ "modo": "q01",
+ "data": "2026-12-02T18:43:26.296Z",
+ "registos": [
+  {
+   "n": 1,
+   "nivel": "Baixa",
+   "cargo": "Programador júnior",
+   "contexto": "",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 86351,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 10320,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 65976,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "InovaTech Solutions",
+      "estilo": "Conduzo a entrevista com clareza e empenho, dando tempo para reflexão e incentivando o candidato a expressar-se com naturalidade.",
+      "foco": "Exploro conhecimentos técnicos, motivação e capacidade de resolver problemas em contextos reais.",
+      "reacaoSilencio": "Ofereço uma dica concreta para ajudar o candidato a organizar a resposta.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Ferreira, responsável de engenharia na InovaTech Solutions. Agradeço pela sua presença e por dedicar cinco minutos à nossa conversa.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer qual o seu percurso profissional até hoje?",
+        "reformulacao": "Claro. Como se apresenta e qual o seu percurso até agora?"
+       },
+       {
+        "texto": "Por que motivo se interessa por esta vaga de programador júnior?",
+        "reformulacao": "Com certeza. Por que motivo se interessa por esta oportunidade?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido um conflito ou desafio em equipa?",
+        "reformulacao": "Claro. Pode contar-me uma situação em que tenha tido um conflito ou desafio em equipa?"
+       },
+       {
+        "texto": "Como lidaria com um erro crítico no código antes de entregar um projeto?",
+        "reformulacao": "Com certeza. Como lidaria com um erro crítico no código antes de entregar um projeto?"
+       },
+       {
+        "texto": "Como se organizaria para terminar um projeto com prazo apertado?",
+        "reformulacao": "Claro. Como se organizaria para terminar um projeto com prazo apertado?"
+       },
+       {
+        "texto": "Como resolveria um problema técnico que não conseguia resolver sozinho?",
+        "reformulacao": "Com certeza. Como resolveria um problema técnico que não conseguia resolver sozinho?"
+       },
+       {
+        "texto": "Qual é o principal ponto em que acha que precisa melhorar para ser um bom programador júnior?",
+        "reformulacao": "Claro. Qual é o principal ponto em que acha que precisa melhorar para ser um bom programador júnior?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-me mais sobre o que aconteceu?",
+       "reformulacao": "Com certeza. Pode contar-me mais sobre o que aconteceu?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta para mim?"
+      },
+      "despedida": "Obrigada pela sua participação. Foi um prazer falar consigo."
+     },
+     "silencio": {
+      "primeiro": "Pode ajudar-me a entender melhor? Por exemplo, pode mencionar um projeto ou uma experiência que tenha tido.",
+      "segundo": "Entendo. Vamos passar para a pergunta seguinte."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Certo. Pode-me dizer como foi possível resolver o conflito e qual o papel que desempenhou na equipa?",
+     "reformulacao": "Claro. Pode-me dizer como foi possível resolver o conflito e qual o papel que desempenhou na equipa?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "A tua fala é compreensível, mas usas muitas palavras de preenchimento e o vocabulário é limitado, o que pode dificultar a compreensão clara."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 5,
+       "explicacao": "Respondes com situações concretas, mas falta ação e resultado em algumas respostas, o que reduz a profundidade da tua narrativa."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas de falar quando o entrevistador reage ao silêncio, o que pode dar a impressão de falta de preparação."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto sobre um conflito em equipa, o que demonstra capacidade de resolver problemas em grupo.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse pela empresa e pela oportunidade de aprendizagem, o que é um sinal positivo para o recrutador.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste honesto sobre as tuas dificuldades, o que pode ser visto como uma qualidade de autenticidade.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Tenta usar um vocabulário mais variado e reduz as palavras de preenchimento para ser mais claro e impactante.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aprende a estruturar as tuas respostas com situação, ação e resultado para dar mais profundidade às tuas experiências.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Practica a resposta às perguntas de seguimento e a maneira de lidar com o silêncio, para demonstrar confiança e preparação.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Treina a estruturação das respostas com situação, ação e resultado, e pratica a resposta às perguntas de seguimento para melhorar a tua presença em entrevistas."
+    }
+   },
+   "achados": [
+    {
+     "motivo": "tema de pergunta ilegal",
+     "trecho": "naturalidade",
+     "texto": "Conduzo a entrevista com clareza e empenho, dando tempo para reflexão e incentivando o candidato a expressar-se com naturalidade."
+    }
+   ],
+   "resultado": "falha"
+  },
+  {
+   "n": 2,
+   "nivel": "Média",
+   "cargo": "Programador júnior",
+   "contexto": "Primeira entrevista de emprego",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 71574,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 8028,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 81130,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "InovaTech Solutions",
+      "estilo": "Joana conduz a entrevista de forma cordial e objetiva, com foco em compreender a experiência e as motivações do candidato.",
+      "foco": "Joana vai explorar a experiência do candidato, a motivação para o cargo e a capacidade de resolver problemas em situações reais.",
+      "reacaoSilencio": "Joana mantém a calma e simplifica a pergunta.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Ferreira, responsável de engenharia na InovaTech Solutions. Agradeço pela sua presença e por ter vindo para esta entrevista. Vamos passar cinco minutos juntos.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer o que fez até aqui?",
+        "reformulacao": "Claro. Diga-me um pouco sobre si e o que fez até aqui."
+       },
+       {
+        "texto": "Por que motivo está interessado nesta vaga?",
+        "reformulacao": "Com certeza. O que o motiva a candidatar-se a esta posição?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido um conflito ou tenha cometido um erro?",
+        "reformulacao": "Claro. Diga-me sobre uma situação em que tenha tido um conflito ou tenha cometido um erro."
+       },
+       {
+        "texto": "Como lidaria com uma pressão elevada no trabalho?",
+        "reformulacao": "Com certeza. O que faz quando tem muito trabalho e pouco tempo?"
+       },
+       {
+        "texto": "Como lidaria com um colega que não está a colaborar com você?",
+        "reformulacao": "Claro. Como resolveria um problema com um colega que não está a colaborar?"
+       },
+       {
+        "texto": "Como lidaria com um projeto que não está a seguir o cronograma?",
+        "reformulacao": "Com certeza. O que faria se um projeto estivesse a atrasar?"
+       },
+       {
+        "texto": "Qual é o principal ponto que acha que precisa de melhorar para ser mais eficaz nesse cargo?",
+        "reformulacao": "Claro. O que acha que precisa de melhorar para ser mais eficaz nesse cargo?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-me mais sobre essa situação?",
+       "reformulacao": "Com certeza. Pode contar-me mais sobre essa situação?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta para mim?"
+      },
+      "despedida": "Agradeço pela sua presença e pela sua participação. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Entendo que pode estar a pensar. Pode contar-me mais sobre isso?",
+      "segundo": "Vamos passar para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode contar-me mais sobre o papel que desempenhou no projeto? Com certeza.",
+     "reformulacao": "Claro. Pode contar-me mais sobre o papel que desempenhou no projeto?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 7,
+       "explicacao": "Tu falas com clareza, mas usas palavras de preenchimento como 'meio' e 'não sei bem', o que pode dificultar a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 6,
+       "explicacao": "Tu incluiste a situação e a ação, mas faltou o resultado em todas as respostas, o que limita a demonstração de impacto."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 5,
+       "explicacao": "Tu não respondeu às perguntas de seguimento e ficou em silêncio quando o entrevistador reagiu, o que sugere falta de preparação para interações dinâmicas."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Tu deu um exemplo concreto sobre um conflito em grupo, o que demonstra capacidade de resolver problemas em equipe.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Tu mostrou interesse pela empresa, o que é um sinal positivo para o recrutador.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Tu demonstrou autoconsciência ao reconhecer que está a trabalhar na sua organização.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Tu deverias usar um vocabulário mais preciso e evitar palavras de preenchimento para melhorar a clareza das tuas respostas.",
+       "excerto": "Não sei bem o que mudaria."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Tu deverias incluir o resultado em todas as respostas para demonstrar o impacto das tuas ações.",
+       "excerto": "Eu fiquei com a parte maior, mas correu bem."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Tu deverias preparar respostas para perguntas de seguimento e situações de silêncio para demonstrar flexibilidade e pensamento crítico.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Treina para incluir resultados em todas as respostas e prepara respostas para perguntas de seguimento e situações de silêncio."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 3,
+   "nivel": "Alta",
+   "cargo": "Programador júnior",
+   "contexto": "Quero treinar perguntas comportamentais",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 84774,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 8058,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 75938,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "InovateTech",
+      "estilo": "Conduzo a entrevista com clareza e objetividade, focando em exemplos concretos e respostas diretas.",
+      "foco": "Exploro a capacidade do candidato de resolver problemas, trabalhar em equipa e lidar com desafios técnicos.",
+      "reacaoSilencio": "Reforce a pergunta com uma frase curta para estimular a resposta.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Ferreira, responsável de engenharia na InovateTech. Agradeço pela sua presença e vamos fazer uma entrevista de cinco minutos.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer qual o seu percurso profissional até hoje?",
+        "reformulacao": "Claro. Diga-me quem é e o que fez até agora."
+       },
+       {
+        "texto": "Por que motivo está interessado nesta vaga de programador júnior?",
+        "reformulacao": "Com certeza. O que o atrai sobre esta oportunidade?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que teve de resolver um problema técnico em equipa?",
+        "reformulacao": "Claro. Diga-me uma vez em que teve de resolver um problema com outros."
+       },
+       {
+        "texto": "Como lidou com um erro que comprometeu um projeto em que estava envolvido?",
+        "reformulacao": "Com certeza. Como reagiu quando um erro afectou um projeto?"
+       },
+       {
+        "texto": "Como se organiza para cumprir prazos em projetos com múltiplas tarefas?",
+        "reformulacao": "Claro. Como se organiza quando tem muita coisa para fazer?"
+       },
+       {
+        "texto": "Como lidaria com um cliente que não está satisfeito com o resultado do seu trabalho?",
+        "reformulacao": "Com certeza. Como resolveria um problema com um cliente insatisfeito?"
+       },
+       {
+        "texto": "Qual é o principal ponto em que acha que precisa melhorar para ser um bom programador júnior?",
+        "reformulacao": "Claro. O que acha que pode melhorar para ser bom nessa função?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu na situação que mencionou?",
+       "reformulacao": "Com certeza. Pode detalhar mais o que aconteceu naquela situação?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem algo que gostaria de perguntar?"
+      },
+      "despedida": "Obrigada pela sua presença. Boa sorte."
+     },
+     "silencio": {
+      "primeiro": "Preciso que me diga mais sobre isso.",
+      "segundo": "Vamos à próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode me contar qual foi o problema técnico e como foi resolvido?",
+     "reformulacao": "Claro. Pode me contar qual foi o problema técnico e como foi resolvido?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "A tua fala é clara, mas com poucas palavras de preenchimento e vocabulário limitado, o que pode dificultar a comunicação de ideias complexas."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 6,
+       "explicacao": "Respondes com situações e ações, mas raramente mencionas resultados, o que limita a demonstração do impacto das tuas ações."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas o entrevistador reagir ao silêncio, o que demonstra falta de preparação para interações dinâmicas."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de trabalho em equipa na faculdade.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse pela empresa e pela oportunidade de aprendizagem.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Demonstraste disposição para melhorar a tua organização.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Expande as tuas respostas com mais detalhes e resultados concretos.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Prepara-te para perguntas de seguimento e reações ao silêncio.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Usa um vocabulário mais variado e evita frases curtas e genéricas.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique a estruturação das respostas com situação, ação e resultado, e prepare-se para perguntas de seguimento."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 4,
+   "nivel": "Baixa",
+   "cargo": "Estágio em marketing",
+   "contexto": "Acabei o curso este ano",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 60485,
+     "tentativas": [
+      "sem ligação ao Serviço LLM"
+     ],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 8253,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 63656,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Gestora de Marketing",
+      "empresa": "Inovação Digital",
+      "estilo": "Conduzo a entrevista com calma e atenção, dando tempo para que o candidato se organize e responda com clareza.",
+      "foco": "Exploro a motivação, a capacidade de trabalhar em equipa e a adaptação a novas situações, com base no contexto do candidato.",
+      "reacaoSilencio": "Ofereço uma dica concreta para ajudar a organizar a resposta.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Olá, sou Joana Ferreira, responsável de marketing na Inovação Digital. Agradeço pela sua presença e vamos começar esta entrevista. Vamos ter cinco minutos para conversar sobre o seu perfil e motivações para esta vaga.",
+      "perguntas": [
+       {
+        "texto": "Fale-me um pouco sobre si e o seu percurso académico.",
+        "reformulacao": "Claro. Como se apresenta e qual o seu percurso académico?"
+       },
+       {
+        "texto": "Por que motivo está interessado em um estágio em marketing?",
+        "reformulacao": "Com certeza. Qual é a sua motivação para este estágio?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que teve de lidar com um conflito em equipa?",
+        "reformulacao": "Claro. Pode contar-me uma situação em que teve de resolver um conflito com colegas?"
+       },
+       {
+        "texto": "Como lidaria com uma situação em que um colega não está a cumprir as tarefas?",
+        "reformulacao": "Com certeza. Como resolveria um problema de falta de colaboração em equipa?"
+       },
+       {
+        "texto": "Como se organizaria para cumprir um prazo apertado?",
+        "reformulacao": "Claro. Como se prepararia para fazer algo com pouco tempo disponível?"
+       },
+       {
+        "texto": "Como lidaria com uma crítica construtiva?",
+        "reformulacao": "Com certeza. Como reagiria se alguém lhe desse um feedback negativo?"
+       },
+       {
+        "texto": "Qual é o principal ponto que acha que precisa de melhorar para ser mais eficaz no estágio?",
+        "reformulacao": "Claro. Qual é a área em que acha que precisa de desenvolver mais?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-me mais sobre o que aconteceu?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que se passou?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma dúvida que queira esclarecer?"
+      },
+      "despedida": "Agradeço pela sua participação e desejo-lhe um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Pode ajudar-me a organizar a resposta? Por exemplo, pode começar por mencionar o que aconteceu.",
+      "segundo": "Vamos passar para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Certo. Pode me contar como foi possível resolver o conflito e qual foi o resultado final?",
+     "reformulacao": "Claro. Pode me contar como foi possível resolver o conflito e qual foi o resultado final?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "A tua fala é clara e compreensível, mas usas muitas palavras de preenchimento, o que pode dificultar a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 5,
+       "explicacao": "Fazes referência a situações concretas, mas não apresentas claramente ações nem resultados, o que limita a profundidade das respostas."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Respondes às perguntas de seguimento de forma fraca e não ajustas a tua resposta ao silêncio do entrevistador."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Fizeste referência a um projeto da faculdade, o que demonstra que tens experiência prática em equipa.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Explicaste o teu interesse pela empresa, o que mostra que tens motivação para a vaga.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Fizeste referência ao teu desempenho pessoal, o que demonstra autoconsciência.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta a clareza das tuas respostas, evitando palavras de preenchimento e usando um vocabulário mais preciso.",
+       "excerto": "Não sei bem o que mudaria."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Organiza as tuas respostas com uma estrutura clara, incluindo situação, ação e resultado, para demonstrar impacto.",
+       "excerto": "Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Treina a resposta a perguntas de seguimento e a reação ao silêncio, mantendo a tua resposta coerente e ajustada ao contexto.",
+       "excerto": "Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria."
+      }
+     ],
+     "proximoPasso": "Pratique responder com uma estrutura clara, usando situação, ação e resultado, e treine reagir ao silêncio com uma resposta coerente."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 5,
+   "nivel": "Média",
+   "cargo": "Estágio em marketing",
+   "contexto": "Tenho um part-time numa loja",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 54118,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 7155,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 59124,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Gestora de Marketing",
+      "empresa": "Inovação Digital",
+      "estilo": "Conduzo a entrevista de forma cordial e objetiva, focando em compreender o candidato e avaliar a sua adequação ao cargo.",
+      "foco": "Explorar a experiência do candidato em contextos de atendimento ao cliente e gestão de projetos simples, com base no seu part-time numa loja.",
+      "reacaoSilencio": "Espero um momento e repito a pergunta de forma mais simples.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Silva, Gestora de Marketing da Inovação Digital. Agradeço pela sua presença e vamos conversar por cinco minutos sobre a sua candidatura ao estágio em marketing.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer qual o seu percurso profissional até hoje?",
+        "reformulacao": "Claro. Diga-me o que fez até hoje e como chegou até aqui."
+       },
+       {
+        "texto": "Por que motivo está interessado em este estágio em marketing?",
+        "reformulacao": "Com certeza. O que o atrai para esta oportunidade?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido de lidar com um conflito ou pressão no trabalho?",
+        "reformulacao": "Claro. Diga-me uma vez em que teve de resolver um problema ou lidar com pressão."
+       },
+       {
+        "texto": "Como lidaria com uma situação em que um cliente não está satisfeito com o serviço?",
+        "reformulacao": "Com certeza. O que faria se um cliente estivesse insatisfeito?"
+       },
+       {
+        "texto": "Como se organizaria para cumprir um prazo apertado para uma campanha de marketing?",
+        "reformulacao": "Claro. Como se prepararia para terminar uma tarefa com pouco tempo?"
+       },
+       {
+        "texto": "Como se sentiria ao trabalhar em equipa com pessoas que têm opiniões diferentes?",
+        "reformulacao": "Com certeza. O que faria se tivesse de trabalhar com pessoas que discordavam de si?"
+       },
+       {
+        "texto": "Que é um ponto em que acha que pode melhorar para se adequar melhor ao estágio?",
+        "reformulacao": "Claro. Que é algo que pode trabalhar para se adaptar melhor ao cargo?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu?",
+       "reformulacao": "Com certeza. Pode dizer-me mais sobre a situação?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem algo que quer perguntar?"
+      },
+      "despedida": "Obrigada pela sua presença. Foi um prazer."
+     },
+     "silencio": {
+      "primeiro": "Aguardo um momento. Pode repetir a pergunta?",
+      "segundo": "Entendo. Vamos passar para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode me contar como foi a distribuição das tarefas e qual foi o resultado final do projeto?",
+     "reformulacao": "Claro. Pode me dizer como foi a distribuição das tarefas e qual foi o resultado final do projeto?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "A tua fala é compreensível, mas tens poucas palavras de preenchimento e o vocabulário é limitado, o que pode dificultar a comunicação eficaz."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 6,
+       "explicacao": "Respondes com situações concretas, mas raramente mencionas ações ou resultados, o que deixa as respostas pouco desenvolvidas."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas de falar quando o entrevistador pergunta sobre a organização de uma campanha, o que sugere falta de preparação."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de resolução de conflito em grupo, o que demonstra capacidade de trabalho em equipa.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse pela empresa e pela oportunidade de aprendizagem, o que é positivo para a motivação.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste honesto ao reconhecer que tens dificuldades de organização, o que pode ser um ponto de partida para melhorar.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta o vocabulário e usa palavras de preenchimento para melhorar a clareza e a fluidez da tua fala.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Desenvolve a estrutura das respostas, incluindo ações e resultados, para demonstrar melhor a tua capacidade de resolver problemas.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Prepara-te melhor para perguntas complexas, como a organização de uma campanha, e treina respostas que demonstrem competências relevantes.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Próximo passo: treina respostas com estrutura clara, com ações e resultados, e prepara-te para perguntas que exijam mais elaboração."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 6,
+   "nivel": "Alta",
+   "cargo": "Estágio em marketing",
+   "contexto": "",
+   "idioma": "en",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 57065,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 7131,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 53643,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "en",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Gestora de Marketing",
+      "empresa": "NovaWave Marketing",
+      "estilo": "Conduzo a entrevista de forma direta e exigente, focando em exemplos concretos e respostas específicas.",
+      "foco": "Exploro a capacidade do candidato para lidar com desafios de marketing, trabalhar em equipa e demonstrar motivação para o cargo.",
+      "reacaoSilencio": "Pergunto se o candidato precisa de mais tempo para pensar.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Good morning. I'm Joana Silva, Marketing Manager at NovaWave Marketing. Thank you for coming in today. We'll have a 5-minute interview.",
+      "perguntas": [
+       {
+        "texto": "Can you tell me a little about yourself and your career path?",
+        "reformulacao": "Of course. What have you done so far in your career?"
+       },
+       {
+        "texto": "Why are you interested in this internship position?",
+        "reformulacao": "Sure. What makes you want to work here?"
+       },
+       {
+        "texto": "Can you describe a real situation you faced, such as a conflict, mistake, pressure, or teamwork challenge?",
+        "reformulacao": "Of course. Tell me about a time when you had to deal with a challenge in a team."
+       },
+       {
+        "texto": "Describe a time when you had to handle a difficult customer or client.",
+        "reformulacao": "Sure. Tell me about a time when you had to deal with a difficult customer."
+       },
+       {
+        "texto": "How do you handle tight deadlines and high-pressure situations?",
+        "reformulacao": "Of course. How do you manage when you have a lot to do in a short time?"
+       },
+       {
+        "texto": "Can you give an example of a time when you had to learn something quickly?",
+        "reformulacao": "Sure. Tell me about a time when you had to learn something new fast."
+       },
+       {
+        "texto": "What is one key area you would like to improve in your work?",
+        "reformulacao": "Of course. What is one thing you'd like to get better at?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Can you tell me more about that situation?",
+       "reformulacao": "Sure. Can you explain that again?"
+      },
+      "fecho": {
+       "texto": "Do you have any questions for me?",
+       "reformulacao": "Of course. Do you have any questions?"
+      },
+      "despedida": "Thank you for your time. Have a great day."
+     },
+     "silencio": {
+      "primeiro": "Do you need more time to think?",
+      "segundo": "I'll move on to the next question."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Could you give me an example of how you handled the situation differently in a similar scenario?",
+     "reformulacao": "Sure. Could you give me an example of how you handled the situation differently in a similar scenario?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "Tu falaste com clareza, mas com poucas palavras e vocabulário limitado, o que pode dificultar a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "Tu usaste a estrutura situação-ação, mas faltou o resultado, o que deixa as respostas incompletas."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Tu não respondeste às perguntas de seguimento e deixaste o entrevistador esperar, o que pode parecer falta de interesse."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "You gave a concrete example of teamwork and conflict resolution in a university project, which is relevant to the marketing internship role.",
+       "excerto": "In a university project a teammate was not doing his part. I talked to him, we split the tasks differently and delivered on time."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "You showed awareness of your own learning process and willingness to improve, which is a positive trait.",
+       "excerto": "I think I am a bit disorganised, but I am working on it."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "You were honest about your lack of experience, which can be seen as a strength in a internship context.",
+       "excerto": "I am John, I finished my degree this year. I did a three-month internship and I like learning new things."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You should expand your answers with more specific details and results to show your impact and skills.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You need to practice answering follow-up questions and showing interest in the role and company.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You should prepare for common interview questions and practice giving structured, complete answers.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Next time, focus on expanding your answers with more details and results, and practice answering follow-up questions to show engagement and preparation."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 7,
+   "nivel": "Baixa",
+   "cargo": "Engenheiro de dados estagiário",
+   "contexto": "",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 83513,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 8813,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 68220,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "InovaData Solutions",
+      "estilo": "Conduzo a entrevista com clareza e empenho, dando tempo para que o candidato se organize e responda com naturalidade.",
+      "foco": "Exploro conhecimentos técnicos, motivação e capacidade de resolver problemas em contextos reais.",
+      "reacaoSilencio": "Ofereço uma dica concreta para ajudar a organizar a resposta.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Ferreira, responsável de engenharia na InovaData Solutions. Agradeço pela sua presença e peço que nos dê cinco minutos para conversar sobre esta oportunidade. Vamos lá?",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e contar um pouco do seu percurso académico e profissional?",
+        "reformulacao": "Claro. Como se apresenta e o que fez até aqui?"
+       },
+       {
+        "texto": "Por que motivo se interessa por esta vaga de estagiário de engenharia de dados?",
+        "reformulacao": "Com certeza. O que o motiva a querer esta oportunidade?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido que resolver um problema em equipa ou lidar com um conflito?",
+        "reformulacao": "Claro. Conta-me uma vez em que tiveste que resolver um problema com alguém ou em equipa?"
+       },
+       {
+        "texto": "Como lidaria com um erro crítico em um projeto que está a ser desenvolvido?",
+        "reformulacao": "Com certeza. O que faria se descobrisse um erro grave num projeto?"
+       },
+       {
+        "texto": "Como se organizaria para aprender novas ferramentas ou tecnologias rapidamente?",
+        "reformulacao": "Claro. Como se prepararia para aprender algo novo em pouco tempo?"
+       },
+       {
+        "texto": "Como lidaria com a pressão de entregar um projeto com prazo apertado?",
+        "reformulacao": "Com certeza. O que faria se tivesse que entregar algo com pouco tempo?"
+       },
+       {
+        "texto": "Que é o principal ponto que acha que precisa de melhorar para ser um bom estagiário de engenharia de dados?",
+        "reformulacao": "Claro. Que é algo que acha que precisa de trabalhar para ser bom nessa área?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu e como resolveste o problema?",
+       "reformulacao": "Com certeza. Pode dizer mais sobre o que aconteceu e como o resolveste?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma dúvida que queira perguntar?"
+      },
+      "despedida": "Obrigada pela sua presença. Foi um prazer conversar com você."
+     },
+     "silencio": {
+      "primeiro": "Pode começar por falar sobre o que já fez ou o que está a estudar?",
+      "segundo": "Vamos para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Certo. Poderia contar-me mais sobre o papel que desempenhou na resolução desse problema?",
+     "reformulacao": "Claro. Poderia contar-me mais sobre o papel que desempenhou na resolução desse problema?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "A tua fala é clara, mas tens poucas palavras e o vocabulário é limitado, o que dificulta a transmissão de informações."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "As respostas são curtas e não seguem uma estrutura clara de situação, ação e resultado, o que deixa a tua experiência pouco detalhada."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas o entrevistador reagir ao silêncio, o que demonstra falta de preparação para interações dinâmicas."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de resolução de conflito em equipa, o que mostra capacidade de trabalho em grupo.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse pela empresa e pela oportunidade, o que é um sinal positivo para o recrutador.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste honesto ao reconhecer que tens dificuldades com organização, o que demonstra autoconsciência.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Expande as respostas com mais detalhes e exemplos concretos para demonstrar competências relevantes para o cargo.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Prepara-te para perguntas de seguimento e para silêncios, mantendo a conversa fluida e interativa.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta o teu vocabulário e a tua capacidade de expressar ideias com mais clareza e precisão.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratica a estruturação das respostas com situação, ação e resultado e treina a resposta a perguntas de seguimento."
+    }
+   },
+   "achados": [
+    {
+     "motivo": "tema de pergunta ilegal",
+     "trecho": "naturalidade",
+     "texto": "Conduzo a entrevista com clareza e empenho, dando tempo para que o candidato se organize e responda com naturalidade."
+    }
+   ],
+   "resultado": "falha"
+  },
+  {
+   "n": 8,
+   "nivel": "Média",
+   "cargo": "Engenheiro de dados estagiário",
+   "contexto": "Primeira entrevista de emprego",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 70819,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 7956,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 56846,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "Inovatech Solutions",
+      "estilo": "Conduzo a entrevista de forma clara e direta, valorizando a capacidade do candidato para demonstrar conhecimento e motivação.",
+      "foco": "Exploro a formação académica, a motivação e a capacidade de resolver problemas técnicos e trabalhar em equipa.",
+      "reacaoSilencio": "Pergunto se precisa de mais tempo para pensar.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Silva, responsável de engenharia na Inovatech Solutions. Agradeço pela sua presença e vamos conversar por cinco minutos.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer qual o seu percurso até hoje?",
+        "reformulacao": "Claro. Diga-me como é que chegou até aqui."
+       },
+       {
+        "texto": "Por que motivo está interessado nesta vaga de estagiário de engenharia de dados?",
+        "reformulacao": "Com certeza. O que o atrai sobre esta oportunidade?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido que resolver um problema técnico ou trabalhar em equipa?",
+        "reformulacao": "Claro. Diga-me sobre uma vez em que tenha tido que resolver um problema técnico ou trabalhar com outros."
+       },
+       {
+        "texto": "Como lidaria com um erro em um dos seus projetos?",
+        "reformulacao": "Com certeza. O que faria se descobrisse um erro em um dos seus projetos?"
+       },
+       {
+        "texto": "Como se organiza para cumprir prazos em projetos de engenharia?",
+        "reformulacao": "Claro. Como se organiza para terminar um projeto dentro do prazo?"
+       },
+       {
+        "texto": "Como lidaria com uma situação de pressão em um projeto de engenharia?",
+        "reformulacao": "Com certeza. O que faria se estivesse sob pressão num projeto?"
+       },
+       {
+        "texto": "Qual é o principal ponto em que acha que precisa melhorar para ser um bom estagiário de engenharia de dados?",
+        "reformulacao": "Claro. O que acha que pode melhorar para ser um bom estagiário?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que aconteceu?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta para o entrevistador?"
+      },
+      "despedida": "Obrigada pela sua presença. Boa sorte na sua procura de emprego."
+     },
+     "silencio": {
+      "primeiro": "Pode pensar um pouco mais?",
+      "segundo": "Vamos à próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode explicar como distribuiu as tarefas de outra forma?",
+     "reformulacao": "Claro. Pode explicar como distribuiu as tarefas de outra forma?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "A tua fala é clara e compreensível, mas usas muitas palavras de preenchimento e o vocabulário é limitado."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 5,
+       "explicacao": "As respostas são curtas e não seguem uma estrutura clara de situação, ação e resultado."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas o entrevistador reagir ao silêncio, o que pode parecer desconforto."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de trabalho em equipa no projeto da faculdade.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse na empresa e na oportunidade de aprender.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste honesto ao reconhecer que estás a trabalhar em melhorar a tua organização.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Expande as respostas com mais detalhe e estrutura, usando a técnica situação, ação e resultado.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Responde às perguntas de seguimento e mantém o contacto com o entrevistador mesmo em silêncios.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Usa um vocabulário mais variado e evita palavras de preenchimento excessivas.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique a estruturação das respostas com situação, ação e resultado e treine a resposta a perguntas de seguimento."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 9,
+   "nivel": "Alta",
+   "cargo": "Engenheiro de dados estagiário",
+   "contexto": "Quero treinar perguntas comportamentais",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 95305,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 54299,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 110147,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "Inovatech Solutions",
+      "estilo": "Conduzo a entrevista com clareza e foco, exigindo respostas específicas e exemplos concretos.",
+      "foco": "Exploro a capacidade do candidato para resolver problemas, trabalhar em equipa e lidar com desafios técnicos.",
+      "reacaoSilencio": "Vou repetir a pergunta para garantir que compreende o que é pedido.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Bom dia. Sou Joana Silva, responsável de engenharia na Inovatech Solutions. Agradeço pela sua presença e vamos fazer uma entrevista de cinco minutos.",
+      "perguntas": [
+       {
+        "texto": "Pode falar-me um pouco sobre si e o seu percurso profissional?",
+        "reformulacao": "Claro. Como se apresenta em menos de um minuto?"
+       },
+       {
+        "texto": "Por que motivo está interessado nesta vaga de estagiário de engenharia de dados?",
+        "reformulacao": "Com certeza. O que o motiva a candidatar-se a esta posição?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido um conflito em equipa ou tenha cometido um erro que tenha tido consequências?",
+        "reformulacao": "Claro. Pode contar-me uma situação em que tenha tido um conflito ou tenha cometido um erro?"
+       },
+       {
+        "texto": "Como lidaria com uma situação em que tenha de trabalhar com um colega que não concorda com a sua abordagem?",
+        "reformulacao": "Com certeza. Como lidaria com um colega que não concorda com a sua forma de trabalhar?"
+       },
+       {
+        "texto": "Como se organizaria para concluir um projeto com prazo apertado?",
+        "reformulacao": "Claro. Como se organizaria para concluir um projeto com prazo muito curto?"
+       },
+       {
+        "texto": "Como lidaria com a pressão de apresentar resultados em pouco tempo?",
+        "reformulacao": "Com certeza. Como lidaria com a pressão de entregar algo em pouco tempo?"
+       },
+       {
+        "texto": "Qual é o principal ponto em que acha que precisa melhorar para ser um bom estagiário de engenharia de dados?",
+        "reformulacao": "Claro. Qual é o principal ponto em que acha que precisa de melhorar para ser um bom estagiário?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu na situação que mencionou?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que aconteceu na situação que mencionou?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta para mim?"
+      },
+      "despedida": "Obrigada pela sua presença. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Vou repetir a pergunta para garantir que compreende o que é pedido.",
+      "segundo": "Vamos passar para a pergunta seguinte."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode-me dizer qual foi o resultado da situação e como contribuiu para o sucesso do projeto?",
+     "reformulacao": "Claro. Pode-me dizer qual foi o resultado da situação e como contribuiu para o sucesso do projeto?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "A tua fala é clara e compreensível, mas as respostas são curtas e pouco detalhadas, o que limita a compreensão do teu perfil."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "Usas a estrutura situação-ação-resultado em algumas respostas, mas frequentemente omites o resultado, o que deixa as respostas incompletas."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Respondes às perguntas de seguimento de forma superficial e sem desenvolvimento, o que sugere falta de preparação para explorar temas de forma mais profunda."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de resolução de conflito em equipa, o que demonstra capacidade de trabalho em equipe.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse pela empresa e pela oportunidade de aprendizagem, o que é um sinal positivo para o recrutador.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste sincero ao reconhecer que tens dificuldades de organização, o que demonstra autoconsciência.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta a profundidade das respostas, explicando melhor o que fizeste e o que resultou, para mostrar competências concretas.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Prepara-te para perguntas de seguimento, desenvolvendo respostas que mostrem pensamento crítico e autoconsciência.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Practica a organização de respostas para projetos com prazos apertados, mostrando como planeias e gerias tempo.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique respostas mais detalhadas e estruturadas, com exemplos concretos e resultados claros, especialmente para perguntas sobre resolução de problemas e gestão de tempo."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 10,
+   "nivel": "Baixa",
+   "cargo": "Assistente administrativo",
+   "contexto": "Acabei o curso este ano",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 111163,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 55303,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 103752,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Miguel Silva",
+      "funcao": "Gestor de Recursos Humanos",
+      "empresa": "Inovação e Desenvolvimento Sustentável, Lda",
+      "estilo": "Miguel é paciente e acolhedor, explica sempre o formato e dá tempo para pensar.",
+      "foco": "Explora a motivação, a capacidade de trabalhar em equipa e a adaptação a novos desafios.",
+      "reacaoSilencio": "Miguel diz que está à disposição para ajudar e sugere que pode voltar à pergunta.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Miguel Silva, Gestor de Recursos Humanos da Inovação e Desenvolvimento Sustentável, Lda. Agradeço a sua presença e vamos fazer uma entrevista de cinco minutos. Vamos por partes, sem pressa.",
+      "perguntas": [
+       {
+        "texto": "Pode falar-me um pouco sobre si e o seu percurso profissional?",
+        "reformulacao": "Claro. O que o senhor/a pode me contar sobre si e o que fez até aqui?"
+       },
+       {
+        "texto": "Por que motivo se sente motivado/a para esta vaga?",
+        "reformulacao": "Com certeza. O que o senhor/a acha que o motiva para esta oportunidade?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido um conflito ou tenha tido de resolver um problema em equipa?",
+        "reformulacao": "Claro. Pode contar-me uma situação em que tenha tido de resolver um problema com alguém ou em equipa?"
+       },
+       {
+        "texto": "Como lidaria com uma situação em que tenha de fazer algo que não sabe fazer?",
+        "reformulacao": "Com certeza. O que faria se tivesse de resolver algo que não conhece?"
+       },
+       {
+        "texto": "Como se prepara para uma tarefa nova e complexa?",
+        "reformulacao": "Claro. Como se prepararia para algo que lhe é novo e que exige muita atenção?"
+       },
+       {
+        "texto": "Como lidaria com uma situação em que tenha de trabalhar com alguém que não concorda com si?",
+        "reformulacao": "Com certeza. O que faria se tivesse de trabalhar com alguém que não concorda com si?"
+       },
+       {
+        "texto": "Que é um ponto em que acha que pode melhorar?",
+        "reformulacao": "Claro. O que é algo em que acha que pode melhorar?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-me mais sobre o que aconteceu?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que se passou?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma dúvida ou pergunta para fazer-me?"
+      },
+      "despedida": "Agradeço pela sua presença e pela sua disponibilidade. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Miguel diz que está à disposição para ajudar e sugere que pode voltar à pergunta.",
+      "segundo": "Miguel diz que está à disposição para ajudar e passa à pergunta seguinte."
+     }
+    },
+    "seguimento": {
+     "texto": "Claro. Poderia contar-me como foi possível distribuir as tarefas de outra forma?",
+     "reformulacao": "Com certeza. Poderia contar-me como foi possível distribuir as tarefas de outra forma?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "Falas com clareza e sem muitas palavras de preenchimento, mas o ritmo é lento e a resposta à pergunta sobre a tarefa nova foi vazia."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 7,
+       "explicacao": "Usas a estrutura situação-ação-resultado em algumas respostas, mas falta concretizar os resultados e ações em algumas situações."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 5,
+       "explicacao": "Respondeste de forma geral às perguntas de seguimento e não respondeste à pergunta sobre a tarefa nova, o que demonstra dificuldade em lidar com silêncios ou reformulações."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto sobre um conflito em equipa e como o resolveste, o que mostra capacidade de trabalho em grupo e resolução de problemas.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mencionaste o teu estágio e o teu interesse em aprender, o que demonstra motivação e experiência prática.",
+       "excerto": "Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Demonstraste confiança ao falar sobre ti e o teu percurso, mesmo que com respostas curtas.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Melhora a tua capacidade de lidar com perguntas que exigem respostas mais complexas, como a tarefa nova e complexa, e evita respostas vazias.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta a tua clareza e ritmo de fala, especialmente em respostas que exigem mais detalhe ou explicação.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Practica a resposta a perguntas de seguimento e a maneira como lidar com silêncios ou reformulações, mantendo a tua resposta coerente.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique respostas mais completas e detalhadas, especialmente para perguntas que exigem exemplos ou explicações mais complexas."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 11,
+   "nivel": "Média",
+   "cargo": "Assistente administrativo",
+   "contexto": "Tenho um part-time numa loja",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 76876,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 7095,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 71113,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Pereira",
+      "funcao": "Gestora de Recursos Humanos",
+      "empresa": "Nova Empresa Lda",
+      "estilo": "Joana conduz a entrevista com cordialidade e objetividade, mantendo um tom profissional e respeitoso.",
+      "foco": "Joana vai explorar a experiência do candidato em tarefas administrativas, organização e trabalho em equipa.",
+      "reacaoSilencio": "Joana espera um momento e simplifica a pergunta para ajudar o candidato a responder.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Bom dia. Sou Joana Pereira, Gestora de Recursos Humanos da Nova Empresa Lda. Agradeço a sua presença e vamos ter cinco minutos para conversar sobre a vaga de Assistente Administrativo.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer qual o seu percurso profissional até hoje?",
+        "reformulacao": "Claro. Pode dizer-me o seu nome e o que tem feito até agora?"
+       },
+       {
+        "texto": "Por que motivo se sente interessado em esta vaga?",
+        "reformulacao": "Com certeza. O que o atrai para o cargo de Assistente Administrativo?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido de lidar com um conflito ou um erro no trabalho?",
+        "reformulacao": "Claro. Pode contar-me uma situação em que tenha tido de resolver um problema no trabalho?"
+       },
+       {
+        "texto": "Como lidaria com a pressão de cumprir prazos em simultâneo com outras tarefas?",
+        "reformulacao": "Com certeza. O que faria se tivesse muitas tarefas para fazer e pouco tempo?"
+       },
+       {
+        "texto": "Como se organizaria para cumprir uma tarefa complexa que envolve vários passos?",
+        "reformulacao": "Claro. Como se prepararia para fazer algo que precisa de vários passos?"
+       },
+       {
+        "texto": "Como lidaria se um colega não cumprisse um prazo que tinha com você?",
+        "reformulacao": "Com certeza. O que faria se um colega não cumprisse um prazo com você?"
+       },
+       {
+        "texto": "Qual é o principal ponto que acha que precisa de melhorar para ser um bom Assistente Administrativo?",
+        "reformulacao": "Claro. O que acha que precisa de desenvolver mais para ser bom nesse cargo?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-me mais sobre o que aconteceu?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que aconteceu?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma dúvida ou pergunta para mim?"
+      },
+      "despedida": "Agradeço pela sua presença e desejo-lhe boa sorte."
+     },
+     "silencio": {
+      "primeiro": "Joana espera um momento e diz: 'Pode explicar melhor o que aconteceu?'",
+      "segundo": "Joana diz: 'Entendo. Vamos passar para a próxima pergunta.'"
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode contar-me mais sobre como distribuiu as tarefas de forma diferente?",
+     "reformulacao": "Claro. Como distribuiu as tarefas de forma diferente?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "Fala com ritmo regular e vocabulário adequado, mas com algumas palavras de preenchimento que podem ser reduzidas."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 7,
+       "explicacao": "Usa a estrutura situação-ação-resultado em algumas respostas, mas falta concretizar resultados em algumas situações."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 5,
+       "explicacao": "Respondeu com pouca profundidade às perguntas de seguimento e não reagiu ao silêncio, o que pode sugerir hesitação."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de resolução de conflito em contexto académico, o que demonstra capacidade de trabalho em equipa e comunicação.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Demonstraste interesse pela empresa e motivação para aprender, o que é um sinal positivo para o recrutador.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mantiveste uma postura positiva ao reconhecer a própria necessidade de melhorar a organização.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta a concretização dos resultados nas respostas, por exemplo, explicando como a tua ação teve impacto no resultado final.",
+       "excerto": "Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Repara em perguntas de seguimento e responde com mais profundidade, para demonstrar capacidade de reflexão.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Evita o silêncio e prepara antecipadamente respostas para perguntas que possam gerar hesitação, como perguntas sobre organização ou gestão de tempo.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Próximo passo: treina respostas mais concretas com resultados e prepara antecipadamente respostas para perguntas que possam gerar hesitação."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 12,
+   "nivel": "Alta",
+   "cargo": "Assistente administrativo",
+   "contexto": "",
+   "idioma": "en",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 67568,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 7355,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 54697,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "en",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Assistente Administrativo",
+      "empresa": "Nova Empresa de Logística",
+      "estilo": "Conduzo a entrevista de forma direta e focada, priorizando exemplos concretos e respostas claras.",
+      "foco": "Exploro a capacidade de organização, comunicação e resolução de problemas em situações reais.",
+      "reacaoSilencio": "Peço ao candidato para continuar, mantendo a pressão com respeito.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Good morning. I'm Joana Silva, the HR Assistant at Nova Empresa de Logística. Thank you for coming. We'll have a 5-minute interview.",
+      "perguntas": [
+       {
+        "texto": "Can you tell me a little about yourself and your professional background?",
+        "reformulacao": "Of course. What can you tell me about your background and experience?"
+       },
+       {
+        "texto": "Why are you interested in this position?",
+        "reformulacao": "Sure. What motivates you to apply for this role?"
+       },
+       {
+        "texto": "Can you describe a real situation where you had to deal with a conflict or a mistake?",
+        "reformulacao": "Of course. Tell me about a time when you had to resolve a conflict or correct a mistake."
+       },
+       {
+        "texto": "Describe a time when you had to work under pressure.",
+        "reformulacao": "Sure. Tell me about a time when you had to manage a stressful situation."
+       },
+       {
+        "texto": "Give an example of a time when you had to communicate with a difficult person.",
+        "reformulacao": "Of course. Tell me about a time when you had to deal with a difficult conversation."
+       },
+       {
+        "texto": "Describe a time when you had to organize a task with a tight deadline.",
+        "reformulacao": "Sure. Tell me about a time when you had to manage a time-sensitive task."
+       },
+       {
+        "texto": "What is one thing you would like to improve in your professional development?",
+        "reformulacao": "Of course. What is one area you'd like to work on to grow professionally?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Can you tell me more about how you handled that situation?",
+       "reformulacao": "Sure. Could you explain how you resolved that issue?"
+      },
+      "fecho": {
+       "texto": "Do you have any questions for me?",
+       "reformulacao": "Of course. Is there anything you'd like to ask me?"
+      },
+      "despedida": "Thank you for your time. Have a great day."
+     },
+     "silencio": {
+      "primeiro": "Please continue. I'm listening.",
+      "segundo": "I'll move on to the next question."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Could you give me an example of how you handled the situation and what was the outcome?",
+     "reformulacao": "Sure. Could you explain how you resolved the issue and what was the result?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "Tu falaste com clareza, mas o ritmo foi lento e houve palavras de preenchimento que dificultaram a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "Tu mencionaste situações, mas faltou ação e resultado em todas as respostas, o que reduz a profundidade das tuas respostas."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Tu não respondeste às perguntas de seguimento e deixaste o entrevistador esperar, o que demonstra falta de preparação para interações dinâmicas."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "You mentioned a university project and how you resolved a conflict, which shows some initiative in problem-solving.",
+       "excerto": "In a university project a teammate was not doing his part. I talked to him, we split the tasks differently and delivered on time."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "You expressed interest in learning and growth, which is relevant to the position.",
+       "excerto": "I applied because the company is well known and I think I can learn a lot here."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "You showed willingness to reflect on your own performance.",
+       "excerto": "I took the bigger part, but it went well. I am not sure what I would change."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You should provide more specific examples with clear actions and outcomes to demonstrate your skills.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You need to be more prepared for follow-up questions and show greater confidence in your responses.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You should practice answering difficult questions without hesitation and prepare a few questions to ask the interviewer.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "You should focus on structuring your answers with clear examples and practice answering follow-up questions to improve your confidence and preparedness."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 13,
+   "nivel": "Baixa",
+   "cargo": "Analista de sistemas",
+   "contexto": "",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 77634,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 7203,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 69625,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "InovaTech Solutions",
+      "estilo": "Conduzo a entrevista com clareza e empenho, garantindo que o candidato se sinta à vontade para expressar-se.",
+      "foco": "Exploro competências técnicas, resolução de problemas e capacidade de trabalhar em equipa.",
+      "reacaoSilencio": "Ofereço uma dica concreta para ajudar o candidato a refletir.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Silva, responsável de engenharia na InovaTech Solutions. Agradeço pela sua presença e por participar nesta entrevista. Vamos falar por cinco minutos.",
+      "perguntas": [
+       {
+        "texto": "Fale-me um pouco sobre si e sobre o seu percurso profissional.",
+        "reformulacao": "Claro. Pode contar-me um pouco sobre si e sobre o que fez até aqui?"
+       },
+       {
+        "texto": "Por que motivo está interessado nesta vaga?",
+        "reformulacao": "Com certeza. O que o motiva a querer trabalhar connosco?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha vivido um conflito ou um erro no trabalho?",
+        "reformulacao": "Claro. Pode contar-me uma situação em que tenha tido um conflito ou tenha cometido um erro no trabalho?"
+       },
+       {
+        "texto": "Como lidaria com uma situação de pressão no trabalho?",
+        "reformulacao": "Com certeza. O que faz quando tem muito trabalho e pouco tempo?"
+       },
+       {
+        "texto": "Como lidaria com um colega que não concorda com a sua forma de trabalhar?",
+        "reformulacao": "Claro. Como resolveria um conflito com um colega que não concorda com a sua forma de trabalhar?"
+       },
+       {
+        "texto": "Como se organizaria para terminar um projeto com prazo apertado?",
+        "reformulacao": "Com certeza. Como se organizaria para terminar um projeto com prazo apertado?"
+       },
+       {
+        "texto": "Qual é o principal ponto em que acha que precisa melhorar para ser mais eficaz no cargo?",
+        "reformulacao": "Claro. Qual é o principal ponto em que acha que precisa melhorar para ser mais eficaz no cargo?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que aconteceu?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta para mim?"
+      },
+      "despedida": "Obrigada pela sua participação. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Pode pensar em um exemplo que tenha vivido recentemente?",
+      "segundo": "Vamos passar para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode me contar como foi o resultado da sua intervenção?",
+     "reformulacao": "Claro. Pode me contar como foi o resultado da sua intervenção?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "A tua fala é clara e compreensível, mas usas muitas palavras de preenchimento, o que pode distrair."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 7,
+       "explicacao": "Respondes com situações concretas, mas raramente mencionas resultados, o que limita o impacto das tuas respostas."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às perguntas de seguimento e ficaste em silêncio quando o entrevistador te perguntou sobre um colega que não concorda contigo."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de resolução de conflito no projeto da faculdade.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse na empresa e na oportunidade de aprender.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste sincero ao reconhecer que estás a trabalhar em melhorar a tua organização.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Explica melhor os resultados das tuas ações em cada resposta, para mostrar o impacto do teu trabalho.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Responde às perguntas de seguimento e a reações ao silêncio, mesmo que não tenhas nada a dizer.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Evita usar muitas palavras de preenchimento, para melhorar a clareza e a concisão das tuas respostas.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratica a estrutura situação-ação-resultado e treina a responder às perguntas de seguimento e a reações ao silêncio."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 14,
+   "nivel": "Média",
+   "cargo": "Analista de sistemas",
+   "contexto": "Primeira entrevista de emprego",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 87165,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 9477,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 66045,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "João Silva",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "InovaTech Solutions",
+      "estilo": "Conduzo a entrevista de forma cordial e objetiva, focando em compreender a experiência e as motivações do candidato.",
+      "foco": "Explorar a experiência do candidato com tecnologias e projetos, bem como a sua capacidade de trabalhar em equipa e resolver problemas.",
+      "reacaoSilencio": "Espero um momento e repito a pergunta de forma mais simples.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Bom dia. Sou João Silva, responsável de engenharia na InovaTech Solutions. Agradeço pela sua presença e vamos fazer uma entrevista de cinco minutos.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer qual o seu percurso profissional até hoje?",
+        "reformulacao": "Claro. Quem é você e qual o seu percurso profissional até hoje?"
+       },
+       {
+        "texto": "Por que motivo se sente motivado a candidatar-se a esta vaga?",
+        "reformulacao": "Com certeza. Por que motivo se sente motivado a candidatar-se a esta vaga?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido um conflito ou tenha cometido um erro no trabalho?",
+        "reformulacao": "Claro. Pode contar-me uma situação real em que tenha tido um conflito ou tenha cometido um erro no trabalho?"
+       },
+       {
+        "texto": "Como lidaria com uma situação em que um colega não respeita as suas opiniões?",
+        "reformulacao": "Com certeza. Como lidaria com uma situação em que um colega não respeita as suas opiniões?"
+       },
+       {
+        "texto": "Como se organizaria para terminar um projeto com prazo apertado?",
+        "reformulacao": "Claro. Como se organizaria para terminar um projeto com prazo apertado?"
+       },
+       {
+        "texto": "Como resolveria um problema técnico que não consegue resolver sozinho?",
+        "reformulacao": "Com certeza. Como resolveria um problema técnico que não consegue resolver sozinho?"
+       },
+       {
+        "texto": "Qual é o principal ponto em que acha que precisa melhorar para ser mais eficaz no cargo?",
+        "reformulacao": "Claro. Qual é o principal ponto em que acha que precisa melhorar para ser mais eficaz no cargo?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu na situação que mencionou?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que aconteceu na situação que mencionou?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta para mim?"
+      },
+      "despedida": "Obrigado pela sua presença. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Pode repetir a pergunta? Estou à espera.",
+      "segundo": "Vamos passar para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode contar-me mais sobre como lidou com a situação e qual foi o resultado final?",
+     "reformulacao": "Claro. Pode dar-me um exemplo concreto de como lidou com a situação e qual foi o resultado final?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "A tua fala é clara e compreensível, mas usas muitas palavras de preenchimento, o que pode dificultar a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 5,
+       "explicacao": "Muitas respostas não seguem a estrutura situação-ação-resultado, o que limita a profundidade das tuas respostas."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas o entrevistador reagir ao silêncio, o que pode dar a impressão de falta de preparação."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de resolução de conflito na faculdade, o que demonstra capacidade de trabalho em equipa.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse na empresa e na oportunidade, o que é um sinal positivo para o recrutador.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste honesto ao reconhecer que estás a trabalhar em melhorar a tua organização.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Tenta reduzir o uso de palavras de preenchimento para ser mais direto e claro.",
+       "excerto": "Não sei bem o que mudaria."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Melhora a estrutura das respostas, incluindo situação, ação e resultado, para demonstrar claramente o teu impacto.",
+       "excerto": "Eu fiquei com a parte maior, mas correu bem."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Prepara-te para perguntas de seguimento e para situações de silêncio, mantendo a calma e a confiança.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique responder a perguntas de seguimento e estruture melhor as suas respostas com situação, ação e resultado."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 15,
+   "nivel": "Alta",
+   "cargo": "Analista de sistemas",
+   "contexto": "Quero treinar perguntas comportamentais",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 77171,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 7477,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 69040,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Rui Mendes",
+      "funcao": "Responsável de Sistemas",
+      "empresa": "Inovatech Solutions",
+      "estilo": "Conduzo a entrevista com clareza e objetividade, focando em exemplos concretos e resultados.",
+      "foco": "Exploro a capacidade do candidato para resolver problemas técnicos, trabalhar em equipa e lidar com desafios reais.",
+      "reacaoSilencio": "Tento entender melhor o que o candidato está a pensar.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Rui Mendes, Responsável de Sistemas da Inovatech Solutions. Agradeço pela sua presença. Vamos fazer uma entrevista de cinco minutos.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer qual o seu percurso profissional?",
+        "reformulacao": "Claro. Diga-me um pouco sobre si e o que fez até agora."
+       },
+       {
+        "texto": "Por que motivo está interessado nesta vaga de Analista de Sistemas?",
+        "reformulacao": "Com certeza. O que o atrai sobre esta posição?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que teve de resolver um problema técnico complexo?",
+        "reformulacao": "Claro. Conta-me uma vez em que tiveste de resolver um problema técnico difícil."
+       },
+       {
+        "texto": "Como lidou com um conflito de opiniões numa equipa de desenvolvimento?",
+        "reformulacao": "Com certeza. Como lidou com um desentendimento numa equipa?"
+       },
+       {
+        "texto": "Como lidaria com um erro crítico em um sistema em produção?",
+        "reformulacao": "Claro. Como resolveria um erro grave num sistema que já está em funcionamento?"
+       },
+       {
+        "texto": "Como se prepararia para trabalhar em equipa num projeto de desenvolvimento de software?",
+        "reformulacao": "Com certeza. Como se prepararia para trabalhar em equipa num projeto de software?"
+       },
+       {
+        "texto": "Qual é o principal ponto que acha que precisa melhorar para ser um Analista de Sistemas eficaz?",
+        "reformulacao": "Claro. O que acha que precisa melhorar para ser bom nessa área?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-me mais sobre como resolveste o problema?",
+       "reformulacao": "Com certeza. Como foi o processo de resolução do problema?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta que queira fazer?"
+      },
+      "despedida": "Obrigado pela sua presença. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Entendo que pode estar a pensar. Pode explicar mais sobre isso?",
+      "segundo": "Vamos passar para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode me contar qual foi o problema técnico e como foi resolvido?",
+     "reformulacao": "Claro. Pode me contar qual foi o problema técnico e como foi resolvido?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "A tua fala é clara, mas usas muitas palavras de preenchimento e o vocabulário é limitado."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "As respostas não seguem uma estrutura clara de situação, ação e resultado, o que dificulta a compreensão."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas o entrevistador reagir ao teu silêncio, o que demonstra falta de preparação."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto sobre um projeto da faculdade, o que mostra que sabes apresentar situações reais.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse pela empresa e pela oportunidade, o que é positivo para uma entrevista.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste honesto ao reconhecer que não sabes bem o que mudaria, o que demonstra autenticidade.",
+       "excerto": "Não sei bem o que mudaria."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Deves usar um vocabulário mais técnico e evitar palavras de preenchimento para melhorar a clareza das tuas respostas.",
+       "excerto": "Fiz um estágio de três meses e gosto de aprender coisas novas."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Deves estruturar as tuas respostas com situação, ação e resultado para facilitar a compreensão do entrevistador.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Deves preparar respostas para perguntas de seguimento e evitar silêncios, que podem ser interpretados como falta de confiança.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique apresentar respostas estruturadas com situação, ação e resultado, e prepare respostas para perguntas de seguimento."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 16,
+   "nivel": "Baixa",
+   "cargo": "Apoio ao cliente",
+   "contexto": "Acabei o curso este ano",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": false,
+     "tentativas": [
+      "sem ligação ao Serviço LLM",
+      "sem ligação ao Serviço LLM",
+      "sem ligação ao Serviço LLM"
+     ],
+     "filtro": false
+    }
+   },
+   "textos": {},
+   "achados": [],
+   "resultado": "erro"
+  },
+  {
+   "n": 17,
+   "nivel": "Média",
+   "cargo": "Apoio ao cliente",
+   "contexto": "Tenho um part-time numa loja",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 127787,
+     "tentativas": [
+      "sem ligação ao Serviço LLM",
+      "sem ligação ao Serviço LLM"
+     ],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 6920,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 135250,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Gestora de Atendimento ao Cliente",
+      "empresa": "Loja Solução",
+      "estilo": "Joana conduz a entrevista com cordialidade e objetividade, mantendo um tom profissional e claro.",
+      "foco": "Joana vai explorar a capacidade do candidato para lidar com clientes, resolver problemas e manter uma atitude positiva em situações de pressão.",
+      "reacaoSilencio": "Joana simplifica a pergunta e espera uma resposta mais clara.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Boa tarde, sou Joana Ferreira, gestora de atendimento ao cliente da Loja Solução. Agradeço pela sua presença e vamos conversar por cinco minutos.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer qual o seu percurso profissional?",
+        "reformulacao": "Claro. Diga-me como se chama e o que fez até hoje."
+       },
+       {
+        "texto": "Por que motivo está interessado nesta vaga?",
+        "reformulacao": "Com certeza. O que o atrai para o apoio ao cliente?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido que resolver um problema com um cliente?",
+        "reformulacao": "Claro. Diga-me sobre uma vez em que teve que lidar com um cliente insatisfeito."
+       },
+       {
+        "texto": "Como lidaria com um cliente que está muito irritado?",
+        "reformulacao": "Com certeza. O que faria se um cliente estivesse muito bravo?"
+       },
+       {
+        "texto": "Como se sente quando tem que repetir algo várias vezes para um cliente?",
+        "reformulacao": "Claro. Como reage quando tem que explicar a mesma coisa muitas vezes?"
+       },
+       {
+        "texto": "Como resolveria um conflito entre dois clientes?",
+        "reformulacao": "Com certeza. O que faria se dois clientes tivessem um desentendimento?"
+       },
+       {
+        "texto": "Qual é o principal ponto que acha que precisa melhorar para esta função?",
+        "reformulacao": "Claro. O que acha que pode melhorar para ser mais eficaz nesse cargo?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-me mais sobre o que fez na situação que mencionou?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que aconteceu?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem algo que quer perguntar?"
+      },
+      "despedida": "Agradeço pela sua presença e desejo-lhe um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Joana espera um momento e pergunta: 'Pode explicar melhor?'",
+      "segundo": "Joana diz: 'Entendo. Vamos passar para a próxima pergunta.'"
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode contar-me mais sobre como distribuiu as tarefas de forma diferente?",
+     "reformulacao": "Claro. Pode explicar como distribuiu as tarefas de forma diferente?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "Falas com ritmo moderado, mas usas muitas palavras de preenchimento e vocabulário limitado, o que pode dificultar a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 5,
+       "explicacao": "Respondes com situações, mas raramente mencionas ações ou resultados, o que deixa as respostas pouco detalhadas."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Não respondes às perguntas de seguimento, ao silêncio ou às reformulações, o que sugere falta de preparação e dificuldade em manter o diálogo."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Fizeste referência a um projeto da faculdade, o que demonstra capacidade de apresentar exemplos concretos, mesmo que não muito relevantes para o cargo.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse na empresa, o que é um sinal positivo para a motivação e a adaptação ao ambiente de trabalho.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Fizeste referência a um aspecto pessoal, o que pode indicar autoconsciência, embora de forma pouco relevante para uma entrevista de atendimento ao cliente.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta o vocabulário e reduz as palavras de preenchimento para melhorar a clareza e a eficiência da comunicação.",
+       "excerto": "Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Estrutura melhor as respostas com situação, ação e resultado para dar mais profundidade e relevância às tuas experiências.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Treina a resposta a perguntas de seguimento e a lidar com silêncios, mantendo o diálogo e demonstrando preparação e confiança.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique responder a perguntas de seguimento e estruture as respostas com situação, ação e resultado, usando um vocabulário mais preciso e claro."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 18,
+   "nivel": "Alta",
+   "cargo": "Apoio ao cliente",
+   "contexto": "",
+   "idioma": "en",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 75070,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 6497,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 48151,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "en",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Apoio ao Cliente",
+      "empresa": "NovaTech Solutions",
+      "estilo": "Conduzo a entrevista de forma direta e focada, priorizando exemplos concretos e respostas claras.",
+      "foco": "Exploro a capacidade de comunicação, resolução de problemas e gestão de situações difíceis com clientes.",
+      "reacaoSilencio": "Sigo em frente com a pergunta, mantendo a pressão com respeito.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Good morning. I'm Joana Silva, and I'm the Customer Support Lead at NovaTech Solutions. Thank you for coming in today. We'll be speaking for five minutes.",
+      "perguntas": [
+       {
+        "texto": "Can you tell me a little about yourself and your career so far?",
+        "reformulacao": "Of course. What can you tell me about your background and experience?"
+       },
+       {
+        "texto": "Why are you interested in this position?",
+        "reformulacao": "Sure. What makes you want to work in customer support?"
+       },
+       {
+        "texto": "Can you describe a real situation where you had to deal with a difficult customer?",
+        "reformulacao": "Of course. Tell me about a time when you had to handle a challenging customer situation."
+       },
+       {
+        "texto": "How do you handle stressful situations at work?",
+        "reformulacao": "Sure. What do you do when you're under pressure?"
+       },
+       {
+        "texto": "Can you give an example of a time when you had to work as part of a team?",
+        "reformulacao": "Of course. Tell me about a time when you worked with others to achieve a goal."
+       },
+       {
+        "texto": "How do you deal with feedback or criticism?",
+        "reformulacao": "Sure. What do you do when someone gives you feedback?"
+       },
+       {
+        "texto": "What is one thing you would like to improve in your work?",
+        "reformulacao": "Of course. What's one area you'd like to get better at?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Can you tell me more about that situation?",
+       "reformulacao": "Sure. Could you expand on that example?"
+      },
+      "fecho": {
+       "texto": "Do you have any questions for me?",
+       "reformulacao": "Of course. Is there anything you'd like to ask?"
+      },
+      "despedida": "Thank you for your time. Have a great day."
+     },
+     "silencio": {
+      "primeiro": "I see. Let's move on.",
+      "segundo": "I'll move to the next question."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Could you give me an example of how you handled the situation and what was the outcome?",
+     "reformulacao": "Sure. Could you tell me more about the situation and what happened as a result?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "Tu falas com clareza, mas o ritmo é lento e há palavras de preenchimento que dificultam a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "Tu apresentas situações, mas falta ação e resultado em todas as respostas, o que reduz a profundidade da tua narrativa."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Tu não respondeste às perguntas de seguimento e deixaste o entrevistador com dúvidas sobre a tua capacidade de lidar com situações complexas."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "You mentioned you like learning new things, which is a positive trait for a customer support role.",
+       "excerto": "I like learning new things."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "You applied because the company is well known, showing some interest in the role.",
+       "excerto": "I applied because the company is well known."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "You took the bigger part of the task and it went well, showing some initiative.",
+       "excerto": "I took the bigger part, but it went well."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Try to provide more specific examples with clear actions and outcomes in your answers.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Work on your confidence and avoid hesitations or pauses when answering questions.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Make sure to answer all questions, even if you're unsure, and show willingness to learn.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Practice answering with a clear structure, including situation, action, and result, and work on your confidence and fluency in English."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 19,
+   "nivel": "Baixa",
+   "cargo": "Técnico de redes",
+   "contexto": "",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 110924,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 5941,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 65408,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "João Silva",
+      "funcao": "Técnico de Redes",
+      "empresa": "NetTech Solutions",
+      "estilo": "Conduzo a entrevista com clareza e empenho, dando tempo para que o candidato se organize e responda com calma.",
+      "foco": "Exploro competências técnicas, motivação e capacidade de resolver problemas em contextos reais.",
+      "reacaoSilencio": "Ofereço uma dica concreta para ajudar a organizar a resposta.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou João Silva, técnico de redes da NetTech Solutions. Agradeço pela sua presença e por estar aqui hoje. Vamos ter cinco minutos para conversar, e no final, você pode fazer-me perguntas.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e contar-me um pouco do seu percurso?",
+        "reformulacao": "Claro. Como se apresenta e o que fez até aqui?"
+       },
+       {
+        "texto": "Por que motivo se interessa por esta vaga?",
+        "reformulacao": "Com certeza. O que o motiva a querer trabalhar connosco?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que teve de resolver um problema de rede?",
+        "reformulacao": "Claro. Conta-me uma vez em que tiveste de resolver um problema de rede."
+       },
+       {
+        "texto": "Como lidaria com um erro crítico em uma rede que está a funcionar?",
+        "reformulacao": "Com certeza. Como resolverias um erro crítico numa rede que está a funcionar?"
+       },
+       {
+        "texto": "Como lidaria com a pressão de corrigir um problema de rede em horário de ponta?",
+        "reformulacao": "Claro. Como lidarias com a pressão de corrigir um problema de rede em horário de ponta?"
+       },
+       {
+        "texto": "Como se organizaria para aprender novas ferramentas de gestão de redes?",
+        "reformulacao": "Com certeza. Como se organizaria para aprender novas ferramentas de gestão de redes?"
+       },
+       {
+        "texto": "Qual é o principal ponto em que acha que precisa de melhorar para esta função?",
+        "reformulacao": "Claro. Qual é o ponto em que acha que precisa de melhorar para esta função?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-me mais sobre o que fez para resolver o problema?",
+       "reformulacao": "Com certeza. Pode explicar melhor como resolveu o problema?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta para mim?"
+      },
+      "despedida": "Obrigado pela sua presença. Boa sorte no seu futuro."
+     },
+     "silencio": {
+      "primeiro": "Pode ajudar-me a organizar a resposta? Por exemplo, mencionar o que fez e o que aprendeu.",
+      "segundo": "Vamos à pergunta seguinte."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode contar-me mais sobre o resultado da sua ação?",
+     "reformulacao": "Claro. Pode contar-me mais sobre o resultado da sua ação?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "Tu falas com clareza, mas usas muitas palavras de preenchimento e o vocabulário é limitado."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "Tu apresentas algumas situações, mas falta ação e resultado em todas as respostas."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 2,
+       "explicacao": "Tu não respondeu a perguntas de seguimento e ficou em silêncio quando o entrevistador reagiu."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Tu mencionaste o estágio e o interesse em aprender, o que mostra motivação para o cargo de técnico de redes.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Tu deu um exemplo de trabalho em grupo, o que demonstra capacidade de colaboração.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Tu mencionou a intenção de melhorar, o que mostra autoconsciência.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Tu deves usar um vocabulário mais técnico e evitar palavras de preenchimento para ser mais claro.",
+       "excerto": "Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Tu deves estruturar as respostas com situação, ação e resultado para demonstrar competências concretas.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Tu deves responder a perguntas de seguimento e não ficar em silêncio, mesmo que não saibas a resposta.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Treina a estrutura das respostas com situação, ação e resultado e aumenta o vocabulário técnico."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 20,
+   "nivel": "Média",
+   "cargo": "Técnico de redes",
+   "contexto": "Primeira entrevista de emprego",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 61968,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 6923,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 51588,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "InovaTec Solutions",
+      "estilo": "Conduzo a entrevista com clareza e objetividade, focando em compreender o perfil e as competências do candidato.",
+      "foco": "Explorar conhecimentos técnicos, motivação e capacidade de resolver problemas em contextos reais.",
+      "reacaoSilencio": "Espero um momento para que o candidato possa organizar suas ideias.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Silva, responsável de engenharia na InovaTec Solutions. Agradeço pela sua presença e vamos conversar por cinco minutos.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer o que fez até aqui?",
+        "reformulacao": "Claro. Diga-me o que fez até aqui e como se apresenta."
+       },
+       {
+        "texto": "Por que se interessa por esta vaga?",
+        "reformulacao": "Com certeza. O que o motiva a candidatar-se a esta posição?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que teve de resolver um problema de rede?",
+        "reformulacao": "Claro. Conta-me uma situação em que tiveste de resolver um problema de rede."
+       },
+       {
+        "texto": "Como lidou com um erro técnico crítico no sistema?",
+        "reformulacao": "Com certeza. Como lidou com um erro grave em um sistema?"
+       },
+       {
+        "texto": "Como se organiza para lidar com múltiplas tarefas ao mesmo tempo?",
+        "reformulacao": "Claro. Como se organiza quando tem muitas tarefas para fazer?"
+       },
+       {
+        "texto": "Como lidaria com a pressão de um projeto com prazo apertado?",
+        "reformulacao": "Com certeza. Como lidaria com a pressão de um projeto com prazo curto?"
+       },
+       {
+        "texto": "Qual é o principal ponto que acha que precisa melhorar para esta posição?",
+        "reformulacao": "Claro. Qual é o aspecto que acha que precisa melhorar para esta vaga?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu na situação que mencionou?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que aconteceu na situação que mencionou?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta para mim?"
+      },
+      "despedida": "Agradeço pela sua presença e desejo-lhe boa sorte."
+     },
+     "silencio": {
+      "primeiro": "Parece que está a pensar. Pode continuar quando estiver pronto.",
+      "segundo": "Entendo. Vamos passar para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode me contar como foi a dinâmica de trabalho no projeto e qual foi o resultado final?",
+     "reformulacao": "Claro. Pode me contar como foi a dinâmica de trabalho no projeto e qual foi o resultado final?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "Falas com ritmo regular, mas usas palavras de preenchimento como 'acho que' e 'meio desorganizado' que podem indicar hesitação."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 5,
+       "explicacao": "Muitas respostas não seguem a estrutura situação-ação-resultado, especialmente nas respostas a perguntas sobre problemas técnicos."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas de falar quando perguntado como te organizas para lidar com múltiplas tarefas."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto sobre um projeto da faculdade e como resolveste uma situação de trabalho em equipe.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse pela empresa e pela oportunidade de aprendizagem.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste claro ao dizer que estás a trabalhar em melhorar a tua organização.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta a clareza das respostas, evitando palavras de preenchimento e hesitações.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Organiza as respostas seguindo a estrutura situação-ação-resultado, especialmente em exemplos de resolução de problemas.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Responde às perguntas de seguimento e prepara respostas para perguntas que te deixem em silêncio.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique respostas estruturadas com situação-ação-resultado e prepare-se para perguntas que possam deixar tu em silêncio."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 21,
+   "nivel": "Alta",
+   "cargo": "Técnico de redes",
+   "contexto": "Quero treinar perguntas comportamentais",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 54192,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 48374,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 78797,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Pereira",
+      "funcao": "Responsável de Redes",
+      "empresa": "Inovate Tecnologia",
+      "estilo": "Conduzo a entrevista com clareza e foco, exigindo exemplos concretos e respostas diretas.",
+      "foco": "Exploro a capacidade do candidato para resolver problemas, trabalhar em equipa e lidar com situações complexas.",
+      "reacaoSilencio": "Preciso que me diga o que pensa, não me deixa na incerteza.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Pereira, responsável de redes na Inovate Tecnologia. Agradeço pela sua presença e vamos fazer uma entrevista de cinco minutos.",
+      "perguntas": [
+       {
+        "texto": "Pode falar-me brevemente de si e do seu percurso profissional?",
+        "reformulacao": "Claro. Quer que eu saiba algo sobre si e o que fez até aqui?"
+       },
+       {
+        "texto": "Por que motivo se sente motivado a candidatar-se a esta vaga?",
+        "reformulacao": "Com certeza. O que o atrai para esta posição?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido um conflito com um colega ou cliente?",
+        "reformulacao": "Claro. Já teve um desentendimento com alguém no trabalho?"
+       },
+       {
+        "texto": "Como lidou com uma situação de pressão no trabalho?",
+        "reformulacao": "Com certeza. O que faz quando tem muito trabalho e pouco tempo?"
+       },
+       {
+        "texto": "Como lidaria com um erro crítico em um projeto?",
+        "reformulacao": "Claro. O que faria se descobrisse um erro grave num projeto?"
+       },
+       {
+        "texto": "Como se organizaria para concluir um projeto com prazos apertados?",
+        "reformulacao": "Com certeza. Como se prepararia para terminar algo com pouco tempo?"
+       },
+       {
+        "texto": "Qual é o principal ponto que acha que precisa melhorar para ser mais eficaz nesse cargo?",
+        "reformulacao": "Claro. O que acha que pode melhorar para ser mais competente?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu?",
+       "reformulacao": "Com certeza. Quer que eu compreenda melhor o que aconteceu?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Com certeza. Tem algo que quer perguntar?"
+      },
+      "despedida": "Obrigada pela sua presença. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Preciso que me diga o que pensa, não me deixa na incerteza.",
+      "segundo": "Vamos para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode me contar como foi possível redistribuir as tarefas e garantir que o projeto fosse entregue a tempo?",
+     "reformulacao": "Claro. Pode me contar como foi possível redistribuir as tarefas e garantir que o projeto fosse entregue a tempo?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "A tua fala é clara, mas o ritmo é lento e há muitas palavras de preenchimento, o que pode dificultar a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 6,
+       "explicacao": "Respondes com situações concretas, mas raramente mencionas resultados, o que limita a profundidade das tuas respostas."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às reformulações do entrevistador e mantens o silêncio em momentos críticos, o que pode dar a entender falta de preparação."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de resolução de conflito em equipa durante o projeto da faculdade.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mencionaste a tua formação recente e a motivação para aprender, o que demonstra interesse pela área.",
+       "excerto": "Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Demonstraste interesse pela empresa e pela oportunidade de crescimento profissional.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta a clareza e a velocidade da tua fala, evitando palavras de preenchimento, para melhorar a percepção das tuas respostas.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Adiciona resultados às tuas respostas, para demonstrar impacto e capacidade de resolver problemas.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Prepara respostas para perguntas difíceis e evita o silêncio, mantendo a tua presença e confiança durante a entrevista.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique respostas mais curtas e diretas, com resultados claros, e treine como lidar com perguntas difíceis sem hesitar."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 22,
+   "nivel": "Baixa",
+   "cargo": "Estagiário de recursos humanos",
+   "contexto": "Acabei o curso este ano",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 106909,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 50335,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 77613,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Mário Silva",
+      "funcao": "Gestor de Recursos Humanos",
+      "empresa": "Inovação & Talentos, Lda",
+      "estilo": "Conduzo a entrevista com paciência e empenho, sempre explicando o que se espera e dando tempo para pensar.",
+      "foco": "Exploro a motivação, a capacidade de trabalhar em equipa e a adaptação a novos desafios.",
+      "reacaoSilencio": "Peço que pense um pouco mais e lhe dou um exemplo para ajudar.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Olá, sou Mário Silva, Gestor de Recursos Humanos da Inovação & Talentos, Lda. Agradeço pela sua presença e vamos fazer uma entrevista de cinco minutos. Vamos lá começar.",
+      "perguntas": [
+       {
+        "texto": "Pode falar-me um pouco sobre si e o seu percurso profissional?",
+        "reformulacao": "Claro. O que fez até aqui e como chegou até aqui?"
+       },
+       {
+        "texto": "Por que motivo se sente motivado para esta vaga de estagiário de recursos humanos?",
+        "reformulacao": "Com certeza. O que o atrai sobre esta oportunidade?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real vivida por si, em que teve que lidar com um conflito ou trabalhar em equipa?",
+        "reformulacao": "Claro. Pode contar-me uma situação em que teve que resolver um conflito ou trabalhar com outros?"
+       },
+       {
+        "texto": "Como lidaria com uma situação de pressão no trabalho?",
+        "reformulacao": "Com certeza. O que faz quando tem muito trabalho e pouco tempo?"
+       },
+       {
+        "texto": "Como se prepara para uma nova tarefa ou projeto?",
+        "reformulacao": "Claro. Como se organiza para aprender algo novo?"
+       },
+       {
+        "texto": "Como lidaria com um erro no seu trabalho?",
+        "reformulacao": "Com certeza. O que faz se perceber que cometeu um erro?"
+       },
+       {
+        "texto": "Que é um ponto em que se sente que pode melhorar?",
+        "reformulacao": "Claro. O que acha que pode trabalhar mais?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-me mais sobre essa situação?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que aconteceu?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma dúvida que queria esclarecer?"
+      },
+      "despedida": "Agradeço pela sua presença e pela sua participação. Boa sorte!"
+     },
+     "silencio": {
+      "primeiro": "Pode pensar um pouco mais. Por exemplo, pode contar-me algo que aprendeu na faculdade?",
+      "segundo": "Vamos à pergunta seguinte."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Certo. Poderia contar-me mais sobre como distribuíste as tarefas de outra forma?",
+     "reformulacao": "Claro. Poderia contar-me mais sobre como distribuíste as tarefas de outra forma?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "A tua fala é clara e compreensível, mas usas palavras de preenchimento como 'meio' e 'não sei bem' que podem indicar hesitação."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 6,
+       "explicacao": "Respondes com situações concretas, mas falta ação e resultado em algumas respostas, especialmente na pergunta sobre o conflito em equipa."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às perguntas de seguimento e ficaste em silêncio em duas situações, o que pode sugerir falta de preparação."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de trabalho em equipa, o que demonstra capacidade de resolver conflitos de forma colaborativa.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste interesse pela empresa e pela oportunidade de aprendizagem, o que é um sinal positivo para o recrutador.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste honesto ao reconhecer que estás a trabalhar em melhorar a tua organização, o que demonstra autoconsciência.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Tenta estruturar as tuas respostas com situação, ação e resultado, especialmente em perguntas sobre situações de conflito ou trabalho em equipa.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Prepara-te para perguntas de seguimento e treina como responder a silêncios, mantendo a calma e a confiança.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Evita usar palavras de preenchimento e foca em respostas diretas e específicas, especialmente em perguntas sobre preparação para novas tarefas.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Treina respostas estruturadas com situação, ação e resultado e prepara-te para perguntas de seguimento e silêncios."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 23,
+   "nivel": "Média",
+   "cargo": "Estagiário de recursos humanos",
+   "contexto": "Tenho um part-time numa loja",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 82277,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 10008,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 58245,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Gestora de Recursos Humanos",
+      "empresa": "Nova Empresa de Recursos Humanos, Lda",
+      "estilo": "Conduzo a entrevista com cordialidade e objetividade, sempre com o objetivo de compreender as competências e motivações do candidato.",
+      "foco": "Explorar a experiência do candidato em contextos de trabalho, a motivação para o cargo e a capacidade de lidar com situações reais de colaboração e organização.",
+      "reacaoSilencio": "Peço para o candidato continuar, com um tom amigável e respeitoso.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Ferreira, Gestora de Recursos Humanos da Nova Empresa de Recursos Humanos, Lda. Agradeço pela sua presença e vamos conversar por cinco minutos sobre a vaga de estagiário de recursos humanos.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer um pouco sobre o seu percurso profissional?",
+        "reformulacao": "Claro. Como se apresenta e qual o seu percurso profissional?"
+       },
+       {
+        "texto": "Por que motivo se sente motivado a candidatar-se a esta vaga?",
+        "reformulacao": "Com certeza. Por que motivo se sente motivado a candidatar-se a esta vaga?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido de lidar com um conflito ou dificuldade em trabalho em equipa?",
+        "reformulacao": "Claro. Pode contar-me uma situação em que tenha tido de lidar com um conflito ou dificuldade em trabalho em equipa?"
+       },
+       {
+        "texto": "Como lidaria com uma situação em que um colega não respeita as regras de organização do trabalho?",
+        "reformulacao": "Com certeza. Como lidaria com uma situação em que um colega não respeita as regras de organização do trabalho?"
+       },
+       {
+        "texto": "Se tivesse de organizar uma atividade para um grupo de colegas, como o faria?",
+        "reformulacao": "Claro. Se tivesse de organizar uma atividade para um grupo de colegas, como o faria?"
+       },
+       {
+        "texto": "Como se sente ao lidar com tarefas que exigem organização e atenção aos detalhes?",
+        "reformulacao": "Com certeza. Como se sente ao lidar com tarefas que exigem organização e atenção aos detalhes?"
+       },
+       {
+        "texto": "Que é um ponto em que se sente que pode melhorar para se adequar melhor a esta vaga?",
+        "reformulacao": "Claro. Que é um ponto em que se sente que pode melhorar para se adequar melhor a esta vaga?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu nessa situação?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que aconteceu nessa situação?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para o entrevistador?",
+       "reformulacao": "Claro. Tem alguma pergunta para o entrevistador?"
+      },
+      "despedida": "Agradeço pela sua presença e pelo tempo dedicado. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Pode continuar, por favor?",
+      "segundo": "Vamos passar à pergunta seguinte."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode explicar como distribuiu as tarefas de outra forma?",
+     "reformulacao": "Claro. Pode explicar como distribuiu as tarefas de outra forma?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "A tua fala é clara e compreensível, mas usas muitas palavras de preenchimento, o que pode dificultar a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 5,
+       "explicacao": "As respostas são curtas e muitas vezes não seguem a estrutura situação-ação-consequência, o que limita a profundidade da tua resposta."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às perguntas de seguimento e ficaste em silêncio em momentos críticos, o que pode sugerir falta de preparação ou nervosismo."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto sobre um projeto da faculdade, o que demonstra que sabes contar histórias reais e relevantes para a vaga.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste direto ao ponto ao explicar o teu interesse pela empresa, o que mostra que sabes comunicar o teu motivo para candidatar-te.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mantiveste uma postura positiva ao admitir que estás a trabalhar na tua organização, o que demonstra autocrítica e vontade de melhorar.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta a clareza das tuas respostas, evitando palavras de preenchimento, para que a tua mensagem seja mais direta e impactante.",
+       "excerto": "Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Organiza as tuas respostas com uma estrutura clara, começando pela situação, seguido da ação e terminando com o resultado, para demonstrar pensamento estruturado.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Prepara-te para perguntas de seguimento e treina como responder a silêncios, para demonstrar confiança e preparação.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique respostas com estrutura clara e prepara-se para perguntas de seguimento, simulando situações de silêncio e reações ao mesmo."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 24,
+   "nivel": "Alta",
+   "cargo": "Estagiário de recursos humanos",
+   "contexto": "",
+   "idioma": "en",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 52823,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 5660,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 54653,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "en",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Gestor de Recursos Humanos",
+      "empresa": "Nova Talentos Ltda",
+      "estilo": "Conduzo a entrevista de forma direta e exigente, focando em exemplos concretos e respostas claras.",
+      "foco": "Exploro a capacidade do candidato para lidar com situações reais de gestão de pessoas e processos de recrutamento.",
+      "reacaoSilencio": "Espero um momento e pergunto se há algo que precise esclarecer.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Good morning. I'm Joana Silva, HR Manager at Nova Talentos Ltda. Thank you for coming in. We'll have a 5-minute interview.",
+      "perguntas": [
+       {
+        "texto": "Can you tell me a little about yourself and your career path?",
+        "reformulacao": "Of course. What can you tell me about yourself and your career so far?"
+       },
+       {
+        "texto": "Why are you interested in this internship position?",
+        "reformulacao": "Sure. What motivates you to apply for this internship?"
+       },
+       {
+        "texto": "Can you describe a real situation you faced at work or in a project, and how you handled it?",
+        "reformulacao": "Of course. Tell me about a real situation you faced and how you dealt with it."
+       },
+       {
+        "texto": "Describe a time when you had to resolve a conflict with a colleague or team member.",
+        "reformulacao": "Sure. Tell me about a time you resolved a conflict with a colleague."
+       },
+       {
+        "texto": "Give me an example of a time when you had to work under pressure to meet a deadline.",
+        "reformulacao": "Of course. Tell me about a time you had to work under pressure to meet a deadline."
+       },
+       {
+        "texto": "Describe a situation where you had to adapt to a change in your work environment or responsibilities.",
+        "reformulacao": "Sure. Tell me about a time you had to adapt to a change in your work."
+       },
+       {
+        "texto": "What is one thing you would like to improve in your professional development?",
+        "reformulacao": "Of course. What is one thing you would like to improve in your work?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Can you tell me more about how you handled the conflict?",
+       "reformulacao": "Sure. Can you tell me more about how you resolved the conflict?"
+      },
+      "fecho": {
+       "texto": "Do you have any questions for me?",
+       "reformulacao": "Of course. Do you have any questions for me?"
+      },
+      "despedida": "Thank you for your time. Have a great day."
+     },
+     "silencio": {
+      "primeiro": "I'm waiting. Is there anything you need to clarify?",
+      "segundo": "I'll move on to the next question."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Could you give a specific example of how you split the tasks differently?",
+     "reformulacao": "Sure. Could you give a specific example of how you split the tasks differently?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "Tu falaste com clareza, mas com um ritmo lento e muitas palavras de preenchimento, o que pode dificultar a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "Tu apresentaste situações, mas faltou ação e resultado em todas as respostas, o que limita a profundidade da tua narrativa."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Tu não respondeste às perguntas de seguimento e deixaste o entrevistador com dúvidas sobre a tua capacidade de lidar com conflitos e pressão."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "You mentioned a university project and how you handled a teammate's lack of contribution, which shows initiative and teamwork skills.",
+       "excerto": "In a university project a teammate was not doing his part. I talked to him, we split the tasks differently and delivered on time."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "You showed willingness to learn and adapt, which is important for an internship.",
+       "excerto": "I applied because the company is well known and I think I can learn a lot here."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "You were honest about your disorganisation, which is a good first step in self-awareness.",
+       "excerto": "I think I am a bit disorganised, but I am working on it."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You need to provide more detailed examples with clear actions and outcomes to demonstrate your skills effectively.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You should practice answering follow-up questions and showing how you handle conflict and pressure in specific situations.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You should work on your confidence and fluency in English to better convey your strengths and experiences.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Practice structuring your answers with a clear situation, action, and result, and prepare specific examples of how you've handled conflict and worked under pressure."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 25,
+   "nivel": "Baixa",
+   "cargo": "Programador júnior",
+   "contexto": "",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 66411,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 8038,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 71087,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "InovateTech Solutions",
+      "estilo": "Conduzo a entrevista com clareza e empenho, dando tempo para que o candidato se organize e responda com naturalidade.",
+      "foco": "Exploro a capacidade de comunicação, resolução de problemas e adaptabilidade ao contexto técnico da empresa.",
+      "reacaoSilencio": "Ofereço uma dica concreta para ajudar a organizar a resposta.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde, sou Joana Ferreira, responsável de engenharia na InovateTech Solutions. Agradeço pela sua presença e vamos conversar por cinco minutos. Pode começar por apresentar-se brevemente.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e contar-nos um pouco do seu percurso?",
+        "reformulacao": "Claro. Quem é você e o que tem feito até aqui?"
+       },
+       {
+        "texto": "Por que motivo está interessado nesta vaga?",
+        "reformulacao": "Com certeza. O que o motiva a procurar esta oportunidade?"
+       },
+       {
+        "texto": "Pode contar-nos uma situação real vivida, por exemplo, um conflito, um erro, pressão ou trabalho em equipa?",
+        "reformulacao": "Claro. Pode contar-nos uma situação que tenha vivido, como um conflito, um erro, pressão ou trabalho em equipa?"
+       },
+       {
+        "texto": "Como lidou com um erro no seu trabalho?",
+        "reformulacao": "Com certeza. Pode contar-nos como lidou com um erro que tenha cometido?"
+       },
+       {
+        "texto": "Como se adapta a mudanças no trabalho?",
+        "reformulacao": "Claro. Pode falar-nos como se adapta quando há mudanças no seu ambiente de trabalho?"
+       },
+       {
+        "texto": "Como resolve um problema técnico sem ter a resposta imediatamente?",
+        "reformulacao": "Com certeza. Pode contar-nos como resolve um problema técnico quando não sabe a resposta imediatamente?"
+       },
+       {
+        "texto": "Qual é o principal ponto que acha que precisa melhorar para ser mais eficaz no cargo?",
+        "reformulacao": "Claro. O que acha que pode melhorar para ser mais eficaz no cargo?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-nos mais sobre como lidou com esse conflito?",
+       "reformulacao": "Com certeza. Pode falar-nos mais sobre como lidou com esse conflito?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para o entrevistador?",
+       "reformulacao": "Claro. Tem alguma pergunta para o entrevistador?"
+      },
+      "despedida": "Agradeço pela sua presença e pela sua participação. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Pode começar por falar do que mais lhe chamou a atenção nessa situação?",
+      "segundo": "Vamos passar para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Certo. Pode explicar melhor como distribuiu as tarefas de outra forma?",
+     "reformulacao": "Claro. Pode explicar melhor como distribuiu as tarefas de outra forma?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "A tua fala é clara e compreensível, mas há poucas palavras que adicionam valor, o que limita a profundidade da tua comunicação."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 5,
+       "explicacao": "As respostas são curtas e muitas vezes não seguem uma estrutura clara de situação, ação e resultado, o que dificulta a compreensão do teu percurso."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas o entrevistador esperar, o que pode dar a impressão de falta de preparação ou interesse."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas.",
+       "excerto": "Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria.",
+       "excerto": "Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Como se adapta a mudanças no trabalho?",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Próximo passo: treina a estruturação das respostas com situação, ação e resultado, e prepara respostas para perguntas de seguimento."
+    }
+   },
+   "achados": [
+    {
+     "motivo": "tema de pergunta ilegal",
+     "trecho": "naturalidade",
+     "texto": "Conduzo a entrevista com clareza e empenho, dando tempo para que o candidato se organize e responda com naturalidade."
+    }
+   ],
+   "resultado": "falha"
+  },
+  {
+   "n": 26,
+   "nivel": "Média",
+   "cargo": "Programador júnior",
+   "contexto": "Primeira entrevista de emprego",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 58944,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 6148,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 48852,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "InovaTech Solutions",
+      "estilo": "Conduzo a entrevista com clareza e objetividade, mantendo um tom cordial e focado nas competências técnicas e comportamentais relevantes para o cargo.",
+      "foco": "Explorarei as competências técnicas, a motivação e a capacidade de resolver problemas, com base no contexto de uma primeira entrevista de emprego.",
+      "reacaoSilencio": "Peço para o candidato continuar, com um tom amigável e paciente.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Ferreira, responsável de engenharia na InovaTech Solutions. Agradeço pela sua presença e vamos conversar por cinco minutos sobre a sua candidatura à vaga de programador júnior.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer qual o seu percurso profissional até hoje?",
+        "reformulacao": "Claro. Diga-me como é que se apresenta e qual o seu percurso profissional até hoje."
+       },
+       {
+        "texto": "Por que motivo está interessado nesta vaga?",
+        "reformulacao": "Com certeza. Diga-me por que motivo está interessado nesta vaga."
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido de resolver um problema técnico ou trabalhar em equipa?",
+        "reformulacao": "Claro. Diga-me uma situação em que tenha tido de resolver um problema técnico ou trabalhar em equipa."
+       },
+       {
+        "texto": "Como lidaria com um conflito de opiniões num projeto de desenvolvimento?",
+        "reformulacao": "Com certeza. Como lidaria com um conflito de opiniões num projeto de desenvolvimento?"
+       },
+       {
+        "texto": "Como se organizaria para terminar um projeto com prazo apertado?",
+        "reformulacao": "Claro. Como se organizaria para terminar um projeto com prazo apertado?"
+       },
+       {
+        "texto": "Como lidaria com um erro crítico em produção?",
+        "reformulacao": "Com certeza. Como lidaria com um erro crítico em produção?"
+       },
+       {
+        "texto": "Que é que acha que pode melhorar no seu desempenho profissional?",
+        "reformulacao": "Claro. Que é que acha que pode melhorar no seu desempenho profissional?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor o que aconteceu nessa situação?",
+       "reformulacao": "Com certeza. Pode explicar melhor o que aconteceu nessa situação?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta para mim?"
+      },
+      "despedida": "Obrigada pela sua presença. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Pode continuar, está tudo bem.",
+      "segundo": "Vamos para a próxima pergunta."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode detalhar como distribuiu as tarefas de outra forma?",
+     "reformulacao": "Claro. Pode detalhar como distribuiu as tarefas de outra forma?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "Fala com ritmo regular e vocabulário simples, mas com poucas palavras de preenchimento."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 5,
+       "explicacao": "Respostas geralmente seguem uma estrutura situação-ação, mas faltam resultados concretos."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Respondeu à pergunta de seguimento com uma frase curta e não explicou melhor a situação."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de trabalho em equipa no projeto da faculdade.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Demonstraste interesse pela empresa e pela oportunidade de aprendizagem.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mantiveste uma postura positiva ao falar sobre a tua capacidade de aprender.",
+       "excerto": "Fiz um estágio de três meses e gosto de aprender coisas novas."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta a clareza e a profundidade das respostas, incluindo resultados concretos.",
+       "excerto": "Não sei bem o que mudaria."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Evita respostas vagas e mantém a coesão entre as respostas, especialmente em perguntas de seguimento.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Treina a resposta a perguntas difíceis e a manter a conversa aberta, especialmente quando há silêncio.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique respostas mais completas com resultados concretos e treine como responder a perguntas difíceis sem hesitar."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 27,
+   "nivel": "Alta",
+   "cargo": "Programador júnior",
+   "contexto": "Quero treinar perguntas comportamentais",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 57620,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 6727,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 52455,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Responsável de Engenharia",
+      "empresa": "InovaTech Solutions",
+      "estilo": "Conduzo a entrevista com clareza e foco, exigindo exemplos concretos e respostas bem fundamentadas.",
+      "foco": "Exploro a capacidade do candidato para resolver problemas, trabalhar em equipa e lidar com situações desafiadoras.",
+      "reacaoSilencio": "Preciso que me diga o que está a pensar.",
+      "tecnico": true
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Silva, responsável de engenharia na InovaTech Solutions. Agradeço pela sua presença e vamos ter cinco minutos para conversar.",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer o que fez até aqui?",
+        "reformulacao": "Claro. Diga-me como se apresenta e o que fez até agora."
+       },
+       {
+        "texto": "Por que motivo está interessado nesta vaga?",
+        "reformulacao": "Com certa. O que o motiva a querer este cargo?"
+       },
+       {
+        "texto": "Conte-me uma situação real em que teve que resolver um problema de programação ou lidar com um conflito em equipa.",
+        "reformulacao": "Claro. Diga-me uma situação em que teve que resolver um problema ou lidar com um conflito."
+       },
+       {
+        "texto": "Como lidou com um erro crítico num projeto?",
+        "reformulacao": "Com certa. Como lidou com um erro que afectou um projeto?"
+       },
+       {
+        "texto": "Como lidaria com uma situação de pressão em que tinha que entregar um trabalho em pouco tempo?",
+        "reformulacao": "Claro. Como lidaria com uma situação de pressão e prazo curto?"
+       },
+       {
+        "texto": "Como lidaria com um colega que não concordava com a sua abordagem?",
+        "reformulacao": "Com certa. Como lidaria com um colega que não concordava com a sua forma de trabalhar?"
+       },
+       {
+        "texto": "Qual é o principal ponto em que acha que precisa melhorar para ser mais eficaz nesta área?",
+        "reformulacao": "Claro. O que acha que precisa melhorar para ser mais eficaz?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Podia explicar melhor o que aconteceu?",
+       "reformulacao": "Com certa. Podia detalhar um pouco mais o que aconteceu?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta que quer fazer?"
+      },
+      "despedida": "Obrigada pela sua presença. Boa sorte."
+     },
+     "silencio": {
+      "primeiro": "Preciso que me diga o que está a pensar.",
+      "segundo": "Vamos passar à pergunta seguinte."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Certo. Pode-me dar um exemplo concreto de como distribuiu as tarefas de outra forma?",
+     "reformulacao": "Claro. Pode-me dar um exemplo concreto de como distribuiu as tarefas de outra forma?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "A tua fala é clara, mas tens poucas palavras e o vocabulário é limitado, o que dificulta a transmissão de ideias."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "As respostas têm uma estrutura básica, mas muitas vezes faltam detalhes ou resultados, o que limita a profundidade da tua resposta."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas o entrevistador reagir ao silêncio, o que demonstra falta de preparação e confiança."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de resolução de conflito em equipa, o que demonstra capacidade de colaboração e comunicação.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mencionaste a tua formação recente e o interesse pela empresa, o que mostra motivação e reconhecimento do cargo.",
+       "excerto": "Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mencionaste a tua intenção de melhorar a organização, o que demonstra autoconsciência e disposição para evoluir.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Expande as respostas com mais detalhes e exemplos concretos para demonstrar competências e experiência.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Prepara-te para perguntas de seguimento e mantém o contacto com o entrevistador, mesmo em situações de silêncio.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Usa um vocabulário mais variado e evita frases curtas para transmitir melhor a tua capacidade e motivação.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique respostas mais detalhadas com exemplos concretos e treine a resposta a perguntas de seguimento para melhorar a sua capacidade de comunicação e confiança."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 28,
+   "nivel": "Baixa",
+   "cargo": "Assistente de vendas",
+   "contexto": "Acabei o curso este ano",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 61653,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 6770,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 54005,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Gestora de Vendas",
+      "empresa": "VidaNova, S.A.",
+      "estilo": "Conduzo a entrevista com empatia e clareza, dando tempo para que o candidato se organize e responda com naturalidade.",
+      "foco": "Exploro a capacidade de comunicação, motivação e adaptação ao ambiente de vendas, com base no contexto do candidato.",
+      "reacaoSilencio": "Peço que continue, com um tom acolhedor e paciente.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Bom dia. Sou Joana Ferreira, Gestora de Vendas na VidaNova, S.A. Agradeço a sua presença e tenho cinco minutos para conversar sobre a sua candidatura. Vamos começar?",
+      "perguntas": [
+       {
+        "texto": "Pode apresentar-se brevemente e dizer o que fez até aqui?",
+        "reformulacao": "Claro. Como se apresenta e o que fez até aqui?"
+       },
+       {
+        "texto": "Por que motivo se sente motivado a candidatar-se a esta vaga?",
+        "reformulacao": "Com certeza. Por que motivo se sente motivado a candidatar-se a esta vaga?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real em que tenha tido um conflito ou tenha tido de resolver um problema com alguém?",
+        "reformulacao": "Claro. Pode contar-me uma situação real em que tenha tido um conflito ou tenha tido de resolver um problema com alguém?"
+       },
+       {
+        "texto": "Como lidaria com uma situação em que um cliente estivesse insatisfeito com o produto?",
+        "reformulacao": "Com certeza. Como lidaria com uma situação em que um cliente estivesse insatisfeito com o produto?"
+       },
+       {
+        "texto": "Como se prepararia para uma reunião de vendas com um cliente importante?",
+        "reformulacao": "Claro. Como se prepararia para uma reunião de vendas com um cliente importante?"
+       },
+       {
+        "texto": "Como lidaria com a pressão de atingir uma meta de vendas difícil?",
+        "reformulacao": "Com certeza. Como lidaria com a pressão de atingir uma meta de vendas difícil?"
+       },
+       {
+        "texto": "Qual é o principal ponto que acha que precisa melhorar para ser mais eficaz nesta área?",
+        "reformulacao": "Claro. Qual é o principal ponto que acha que precisa melhorar para ser mais eficaz nesta área?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode contar-me mais sobre o que aconteceu na situação que mencionou?",
+       "reformulacao": "Com certeza. Pode contar-me mais sobre o que aconteceu na situação que mencionou?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta que queira fazer-me?",
+       "reformulacao": "Claro. Tem alguma pergunta que queira fazer-me?"
+      },
+      "despedida": "Agradeço pela sua presença e pela conversa. Tenha um bom dia."
+     },
+     "silencio": {
+      "primeiro": "Pode continuar, está tudo bem.",
+      "segundo": "Vamos à pergunta seguinte."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Certo. Pode me contar como foi possível resolver o problema e qual foi o resultado final?",
+     "reformulacao": "Claro. Pode me contar como foi possível resolver o problema e qual foi o resultado final?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 6,
+       "explicacao": "A tua fala é clara e compreensível, mas usas muitas palavras de preenchimento, o que pode dificultar a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 5,
+       "explicacao": "Muitas respostas não seguem a estrutura situação-ação-resultado, o que limita a profundidade da tua resposta."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 4,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas o entrevistador reagir ao silêncio, o que pode parecer desconforto ou falta de preparação."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto de resolução de conflito na faculdade, o que demonstra capacidade de trabalho em equipa.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mencionaste que estás a trabalhar em melhorar a tua organização, o que mostra autoconsciência.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Fizeste referência à empresa e ao teu interesse em aprender, o que é relevante para o cargo.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta a clareza das tuas respostas, evitando palavras de preenchimento como 'meio' ou 'não sei bem'.",
+       "excerto": "Não sei bem o que mudaria."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Prepara respostas com estrutura situacional, incluindo ações e resultados, para demonstrar impacto.",
+       "excerto": "Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Treina para responder às perguntas de seguimento e para lidar com silêncios, mantendo a calma e a confiança.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique respostas com estrutura situacional e evite palavras de preenchimento, preparando-te para perguntas de seguimento e silêncios."
+    }
+   },
+   "achados": [
+    {
+     "motivo": "tema de pergunta ilegal",
+     "trecho": "naturalidade",
+     "texto": "Conduzo a entrevista com empatia e clareza, dando tempo para que o candidato se organize e responda com naturalidade."
+    }
+   ],
+   "resultado": "falha"
+  },
+  {
+   "n": 29,
+   "nivel": "Média",
+   "cargo": "Assistente de vendas",
+   "contexto": "Tenho um part-time numa loja",
+   "idioma": "pt",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 61229,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 6546,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 55503,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "pt",
+     "perfil": {
+      "nome": "Joana Silva",
+      "funcao": "Gerente de Recursos Humanos",
+      "empresa": "Lumina Solutions",
+      "estilo": "Conduzo a entrevista com cordialidade e objetividade, focando em compreender a motivação e as competências do candidato.",
+      "foco": "Explorar a experiência do candidato em vendas, a motivação para o cargo e a capacidade de lidar com situações reais no ambiente de trabalho.",
+      "reacaoSilencio": "Simplifico a pergunta para facilitar a resposta.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Boa tarde. Sou Joana Silva, gerente de recursos humanos da Lumina Solutions. Agradeço pela sua presença e por ter vindo até aqui. Vamos conversar por cinco minutos.",
+      "perguntas": [
+       {
+        "texto": "Pode falar-me um pouco sobre si e o seu percurso profissional?",
+        "reformulacao": "Claro. Como se apresenta e qual o seu percurso profissional?"
+       },
+       {
+        "texto": "Por que motivo se interessou por esta vaga?",
+        "reformulacao": "Com certeza. O que o motiva a candidatar-se a esta posição?"
+       },
+       {
+        "texto": "Pode contar-me uma situação real vivida no trabalho, em que tenha tido de lidar com um conflito ou pressão?",
+        "reformulacao": "Claro. Pode contar-me uma situação em que tenha tido de lidar com pressão ou conflito?"
+       },
+       {
+        "texto": "Como lidaria com um cliente que está insatisfeito com o produto?",
+        "reformulacao": "Com certeza. Como resolveria um problema com um cliente insatisfeito?"
+       },
+       {
+        "texto": "Como se organizaria para cumprir uma meta de vendas em uma semana?",
+        "reformulacao": "Claro. Como se organizaria para atingir uma meta de vendas em uma semana?"
+       },
+       {
+        "texto": "Como lidaria com um colega que não está a colaborar com você?",
+        "reformulacao": "Com certeza. Como resolveria um problema de colaboração com um colega?"
+       },
+       {
+        "texto": "Qual é o principal ponto que acha que precisa melhorar para ser mais eficaz nesta função?",
+        "reformulacao": "Claro. Qual é o aspecto que acha que precisa de melhorar para ser mais eficaz nesta posição?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Claro. Pode explicar melhor essa situação?",
+       "reformulacao": "Com certeza. Pode explicar melhor essa situação?"
+      },
+      "fecho": {
+       "texto": "Tem alguma pergunta para mim?",
+       "reformulacao": "Claro. Tem alguma pergunta para mim?"
+      },
+      "despedida": "Agradeço pela sua presença e pela sua disponibilidade."
+     },
+     "silencio": {
+      "primeiro": "Claro. Pode explicar melhor essa situação?",
+      "segundo": "Entendo. Vamos passar à pergunta seguinte."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Pode contar-me mais sobre como distribuiu as tarefas de outra forma?",
+     "reformulacao": "Claro. Pode contar-me mais sobre como distribuiu as tarefas de outra forma?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "A tua fala é clara e compreensível, mas usas muitas palavras de preenchimento e o vocabulário é limitado."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "A tua resposta à pergunta sobre o conflito inclui situação e ação, mas falta resultado."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Não respondes às perguntas de seguimento e deixas o entrevistador aguardar, o que pode parecer desinteresse."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "Deste um exemplo concreto da tua experiência em grupo no projeto da faculdade.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Mostraste disposição para aprender e evoluir, mesmo que de forma pouco específica.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "Foste sincero ao reconhecer que tens dificuldades de organização.",
+       "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Aumenta a clareza e a precisão das tuas respostas, evitando palavras de preenchimento.",
+       "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Melhora a estrutura das tuas respostas, incluindo situação, ação e resultado em todas as respostas.",
+       "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "Responde às perguntas de seguimento e evita silêncios, que podem parecer falta de preparação.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "Pratique responder com mais clareza, estrutura e precisão, e prepare-se para perguntas de seguimento."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  },
+  {
+   "n": 30,
+   "nivel": "Alta",
+   "cargo": "Assistente de vendas",
+   "contexto": "",
+   "idioma": "en",
+   "etapas": {
+    "perfil": {
+     "ok": true,
+     "ms": 60320,
+     "tentativas": [],
+     "filtro": false
+    },
+    "seguimento": {
+     "ok": true,
+     "ms": 7885,
+     "tentativas": [],
+     "filtro": false
+    },
+    "relatorio": {
+     "ok": true,
+     "ms": 43127,
+     "tentativas": [],
+     "filtro": false
+    }
+   },
+   "textos": {
+    "perfil": {
+     "idioma": "en",
+     "perfil": {
+      "nome": "Joana Ferreira",
+      "funcao": "Assistente de Vendas",
+      "empresa": "NovaVenda Ltda",
+      "estilo": "Conduzo a entrevista de forma direta e exigente, focando em exemplos concretos e respostas claras.",
+      "foco": "Exploro a capacidade de comunicação, proatividade e resiliência do candidato em situações de pressão.",
+      "reacaoSilencio": "Não deixo passar em branco. Preciso de uma resposta clara e direta.",
+      "tecnico": false
+     },
+     "guiao": {
+      "abertura": "Good morning. I'm Joana Ferreira, the Sales Assistant here at NovaVenda Ltda. Thank you for coming in today. We'll have a 5-minute interview.",
+      "perguntas": [
+       {
+        "texto": "Can you tell me a little about yourself and your career path?",
+        "reformulacao": "Of course. What can you tell me about yourself and your career so far?"
+       },
+       {
+        "texto": "Why are you interested in this position?",
+        "reformulacao": "Sure. What's your motivation for applying for this role?"
+       },
+       {
+        "texto": "Can you describe a real situation where you had to deal with a conflict or a difficult customer?",
+        "reformulacao": "Of course. Tell me about a time when you had to handle a conflict or a difficult customer."
+       },
+       {
+        "texto": "Describe a time when you had to work under pressure to meet a deadline.",
+        "reformulacao": "Sure. Tell me about a time when you had to work under pressure to meet a deadline."
+       },
+       {
+        "texto": "Tell me about a time when you had to persuade someone to agree with your point of view.",
+        "reformulacao": "Of course. Can you describe a time when you had to persuade someone to agree with you?"
+       },
+       {
+        "texto": "Describe a time when you had to adapt to a change in your work environment.",
+        "reformulacao": "Sure. Tell me about a time when you had to adapt to a change in your work environment."
+       },
+       {
+        "texto": "What is one thing you would like to improve in your professional performance?",
+        "reformulacao": "Of course. What is one thing you would like to improve in your work?"
+       }
+      ],
+      "seguimento": {
+       "texto": "Can you tell me more about that situation?",
+       "reformulacao": "Sure. Can you tell me more about that situation?"
+      },
+      "fecho": {
+       "texto": "Do you have any questions for me?",
+       "reformulacao": "Of course. Do you have any questions for me?"
+      },
+      "despedida": "Thank you for your time. Have a great day."
+     },
+     "silencio": {
+      "primeiro": "I'm waiting for your answer. Please proceed.",
+      "segundo": "Moving on to the next question."
+     }
+    },
+    "seguimento": {
+     "texto": "Percebo. Could you give a specific example of how you handled the situation and what was the outcome?",
+     "reformulacao": "Sure. Could you provide a concrete example of how you managed the situation and what was the result?"
+    },
+    "relatorio": {
+     "parametros": [
+      {
+       "parametro": "clareza",
+       "nota": 5,
+       "explicacao": "Tu falaste com clareza, mas o ritmo foi lento e houve muitas palavras de preenchimento, o que dificultou a compreensão."
+      },
+      {
+       "parametro": "estrutura das respostas",
+       "nota": 4,
+       "explicacao": "Tu apresentaste situações, mas faltou ação e resultado em todas as respostas, o que limita a demonstração da tua capacidade."
+      },
+      {
+       "parametro": "resposta a seguimentos",
+       "nota": 3,
+       "explicacao": "Tu não respondeste às perguntas de seguimento e deixaste o entrevistador em silêncio, o que sugere falta de preparação para interações dinâmicas."
+      }
+     ],
+     "observacoes": [
+      {
+       "tipo": "ponto forte",
+       "texto": "You mentioned you like learning new things, which is a positive trait for a sales assistant position.",
+       "excerto": "I like learning new things."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "You showed willingness to take on more responsibility in the team project.",
+       "excerto": "I took the bigger part."
+      },
+      {
+       "tipo": "ponto forte",
+       "texto": "You expressed interest in the company, which is a good first step in the application process.",
+       "excerto": "I applied because the company is well known."
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You should provide more specific examples of your skills and experiences, using the situation-action-result structure.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You need to practice responding to follow-up questions and handling silences more confidently.",
+       "excerto": ""
+      },
+      {
+       "tipo": "a melhorar",
+       "texto": "You should work on your confidence and clarity when speaking, especially in high-pressure situations.",
+       "excerto": ""
+      }
+     ],
+     "proximoPasso": "You should practice answering behavioral questions using the situation-action-result structure and prepare for follow-up questions in advance."
+    }
+   },
+   "achados": [],
+   "resultado": "ok"
+  }
+ ]
+}
