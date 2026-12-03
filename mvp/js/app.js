@@ -427,6 +427,47 @@
   function ultimaSessaoAvaliada() {
     return S.sessoes.find(function (s) { return sEstado(s) === 'ok'; });
   }
+  function sessoesAvaliadas() {
+    return S.sessoes.filter(function (x) { return sEstado(x) === 'ok'; });
+  }
+  /* Variação da nota global face ao treino avaliado anterior */
+  function htmlVariacao(av) {
+    if (av.length < 2) return '<span class="variacao" style="color:var(--sec)">Primeiro treino</span>';
+    const d = Math.round((relUI(av[0]).notaGlobal - relUI(av[1]).notaGlobal) * 10) / 10;
+    if (d > 0) return '<span class="variacao" style="color:var(--acento)">+' + notaTxt(d) + ' desde o anterior</span>';
+    if (d < 0) return '<span class="variacao" style="color:#A85A00">-' + notaTxt(-d) + ' desde o anterior</span>';
+    return '<span class="variacao" style="color:var(--sec)">Igual ao anterior</span>';
+  }
+  const NOMES_CURTOS = { contacto: 'Contacto visual', clareza: 'Clareza', estrutura: 'Estrutura', seguimentos: 'Seguimentos' };
+  /* Gráfico de linha simples com a nota global dos últimos treinos (eixo 0 a 10) */
+  function htmlGraficoEvolucao(av) {
+    const notas = av.slice(0, 6).reverse().map(function (x) { return relUI(x).notaGlobal; });
+    const L = 300, A = 64, m = 6;
+    const pts = notas.map(function (n, i) {
+      const x = m + (notas.length === 1 ? (L - 2 * m) / 2 : i * (L - 2 * m) / (notas.length - 1));
+      const y = m + (1 - Math.max(0, Math.min(10, n)) / 10) * (A - 2 * m);
+      return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+    });
+    const rotulo = 'Notas dos últimos ' + notas.length + ' treinos: ' + notas.map(notaTxt).join(', ');
+    return '<svg class="grafico-evolucao" viewBox="0 0 ' + L + ' ' + A + '" preserveAspectRatio="none" role="img" aria-label="' + esc(rotulo) + '">' +
+      '<line x1="0" y1="' + (A - m) + '" x2="' + L + '" y2="' + (A - m) + '" class="eixo"/>' +
+      '<polyline fill="none" stroke="var(--acento)" stroke-width="2" vector-effect="non-scaling-stroke" points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '"/>' +
+      pts.map(function (p, i) {
+        const ult = i === pts.length - 1;
+        return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (ult ? 4.5 : 3) + '" fill="' + (ult ? 'var(--acento)' : 'var(--cartao)') + '" stroke="var(--acento)" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+      }).join('') + '</svg>';
+  }
+  function htmlEvolucao(av, r) {
+    let h = '<div class="cartao evolucao" data-estado="evolucao"><span class="rotulo">Evolução</span>';
+    if (av.length >= 2) h += htmlGraficoEvolucao(av);
+    h += '<div class="params-inicio">' + r.parametros.map(function (p) {
+      const pct = p.avaliado ? Math.round(p.nota * 10) : 0;
+      return '<div class="param-inicio"><div class="linha"><span class="sec peq">' + NOMES_CURTOS[p.id] + '</span>' +
+        '<span class="nota-mono">' + (p.avaliado ? p.nota + '/10' : '-') + '</span></div>' +
+        '<div class="barra' + (p.avaliado ? '' : ' cinza') + '"><span style="width:' + pct + '%"></span></div></div>';
+    }).join('') + '</div></div>';
+    return h;
+  }
   function focoDe(r) {
     const av = r.parametros.filter(function (p) { return p.avaliado; });
     const min = Math.min.apply(null, av.map(function (p) { return p.nota; }));
@@ -451,10 +492,15 @@
     if (s) {
       const r = relUI(s);
       const p = focoDe(r);
+      const av = sessoesAvaliadas();
       h += '<button class="cartao ultimo-treino" data-a="abrirSessao" data-arg="' + s.id + '" data-estado="ultimo-treino" aria-label="Abrir o relatório do último treino">' +
         '<span class="anel" style="--p:' + Math.round(r.notaGlobal * 10) + '"><span>' + notaTxt(r.notaGlobal) + '</span></span>' +
-        '<span class="txt"><strong>Último treino</strong><span class="sec peq">' + sData(s) + ' · ' + sNivel(s) + '</span></span>' +
+        '<span class="txt"><strong>Último treino</strong>' +
+        '<span class="sec peq">' + esc(sCargo(s)) + ' · ' + esc(sNivel(s)) + '</span>' +
+        '<span class="sec peq">' + sData(s) + ' · Duração ' + sDuracao(s) + '</span>' +
+        htmlVariacao(av) + '</span>' +
         ic('chevron-right', 20) + '</button>';
+      h += htmlEvolucao(av, r);
       h += '<div class="cartao foco" data-estado="proximo-foco"><span class="rotulo">Próximo foco</span>' +
         '<p class="foco-txt">' + C.focos[p.id] + '</p>' +
         '<span class="sec peq">' + p.nome + ' · ' + p.nota + ' / 10</span>' +
