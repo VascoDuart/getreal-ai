@@ -264,8 +264,25 @@
   <h2>Solução implementada</h2>
   <p>Aplicação web para o browser do telemóvel, em HTML, CSS e JavaScript sem dependências, com os quatro casos de uso. A entrevista usa a voz do browser (síntese e reconhecimento), legendas, temporizador, pausa, reação ao silêncio por nível e o botão "Reformular pergunta". O contacto visual é medido no telemóvel com a câmara frontal, sem guardar imagem.</p>
   <p>O utilizador escolhe a duração no E04 (3, 5 ou 10 minutos; 5 por omissão) e o temporizador conta só o tempo das respostas; o E05 mostra uma estimativa (3 minutos, cerca de 5 perguntas; 5 minutos, cerca de 7; 10 minutos, todas as do guião) e o retrato do entrevistador do peito para cima. No relatório (E07), o utilizador revê cada pergunta com a sua resposta (secção "As tuas respostas"), vê a variação de cada parâmetro face ao treino anterior e pode "Treinar o próximo passo" ou "Repetir esta entrevista". O ecrã inicial (E03) mostra a evolução da nota global dos últimos treinos e as notas por parâmetro do último. A duração aparece no relatório e no histórico.</p>
+  <figure>
+    <div class="grelha">
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/02_E10_criar_conta.png"><strong>Criar conta (UC-004).</strong> Idade mínima de 16 anos.</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/06_E04_configurar.png"><strong>Configurar (UC-002).</strong> Cargo, nível, duração e contexto.</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/10_E06_a_ouvir.png"><strong>Entrevista (UC-001).</strong> Legendas e transcrição ao vivo.</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/15_E07_relatorio.png"><strong>Relatório (UC-003).</strong> Notas por parâmetro e variação.</div>
+    </div>
+    <figcaption>Figura 6 - Os quatro casos de uso no MVP (capturas de <code>docs/capturas_mvp/</code>)</figcaption>
+  </figure>
   <h2>Persistência de dados</h2>
   <p>Supabase (PostgreSQL com autenticação e regras de acesso por linha), com um modo browser para desenvolvimento. Guardar: conta, consentimento, configurações, sessões, respostas em texto e relatórios. Consultar: ecrã inicial (último treino e próximo foco), histórico e relatórios antigos. A duração fica guardada na configuração (coluna <code>duracao</code>) e a evolução é consultada a partir das sessões e relatórios já guardados. Atualizar: reutilizar e alterar configurações. Apagar: transcrição e conta. Se a gravação falhar, a sessão fica numa fila no telemóvel e é enviada quando a ligação volta.</p>
+  <figure>
+    <div class="grelha tres">
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/19_E03_inicio_evolucao.png"><strong>Consultar.</strong> Último treino, evolução e próximo foco.</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/21_E08_historico.png"><strong>Consultar.</strong> Histórico das sessões guardadas.</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/22_E08_apagar_transcricao.png"><strong>Apagar.</strong> A transcrição de uma sessão (RGPD).</div>
+    </div>
+    <figcaption>Figura 7 - Persistência: dados guardados no Supabase, consultados e apagados</figcaption>
+  </figure>
   <h2>Integração com a IA generativa</h2>
   <table>
     <thead><tr><th style="width:22%">Operação</th><th>Entrada e resultado</th><th style="width:24%">Proteções</th></tr></thead>
@@ -277,6 +294,15 @@
     </tbody>
   </table>
   <p>Modelo: <code>qwen3:8b</code> sem raciocínio, no Ollama do computador do grupo, acedido pela função <code>ia</code> do Supabase através de um túnel. Se a IA falhar, a entrevista continua com perguntas base e o relatório fica "pendente" com "Tentar novamente".</p>
+  <figure>
+    <div class="grelha">
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/08_E05_resumo.png"><strong>Antes.</strong> Perfil e guião gerados (cerca de 40 s).</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/11_E06_seguimento_ia.png"><strong>Durante.</strong> Seguimento a partir da resposta (cerca de 3 s).</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/17_E07_pontos_fortes.png"><strong>Depois.</strong> Relatório com excertos da transcrição (cerca de 27 s).</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/24_E05_ia_indisponivel.png"><strong>Erro.</strong> IA indisponível: perguntas base.</div>
+    </div>
+    <figcaption>Figura 8 - Integração com a IA; o texto é o do <code>qwen3:8b</code> na medição de 3 dez (prompt v8), com as respostas de teste</figcaption>
+  </figure>
   <h2>Publicação</h2>
   <p>Site em <a href="https://getreal-ai-mei.netlify.app">https://getreal-ai-mei.netlify.app</a>, publicado no Netlify com a CLI; o <code>js/config.js</code> é gerado na cópia publicada a partir de variáveis do site, pelo que as chaves ficam fora do repositório. A proteção "Team login" fica só nas pré-visualizações e o selo do Netlify está escondido. Base de dados e autenticação no projeto Supabase <code>getreal-ai</code>, na região eu-west-1 (Irlanda), com a função <code>ia</code> no prompt v8; a IA corre no computador do grupo, acedido por um túnel da Cloudflare protegido por uma palavra secreta. Problema encontrado e corrigido: os projetos novos do Supabase já não dão permissões às tabelas por omissão, e a app não conseguia ler os dados depois de criar a conta; o esquema passou a ter permissões explícitas (quem tem sessão lê e escreve, limitado pelas regras de acesso por linha; nada para o acesso anónimo).</p>
   <h2>Desvios ao desenho</h2>
@@ -317,7 +343,7 @@
   <h1>9. Relatório de usabilidade</h1>
   <p class="nota">Guião, tarefas, folhas de registo e SUS: <code>docs/11_testes_usabilidade.md</code>.</p>
   <h2>Método</h2>
-  <p>Testes moderados com <span class="falta">[N]</span> participantes (mínimo 5), um de cada vez, com o MVP no telemóvel e a IA real. Um elemento do grupo modera e outro regista. Pensar em voz alta; no fim, questionário SUS e três perguntas abertas. Datas: <span class="falta">[datas]</span>. Acesso à IA: <span class="falta">[link publicado ou túnel, decisão T3]</span>.</p>
+  <p>Testes moderados com <span class="falta">[N]</span> participantes (mínimo 5), um de cada vez, com o MVP no telemóvel e a IA real. Um elemento do grupo modera e outro regista. Pensar em voz alta; no fim, questionário SUS e três perguntas abertas. Datas: <span class="falta">[datas]</span>. Acesso: pelo link publicado (<a href="https://getreal-ai-mei.netlify.app">getreal-ai-mei.netlify.app</a>), com a IA no computador do grupo através da função <code>ia</code> e do túnel (decisão T3).</p>
   <h2>Participantes</h2>
   <table>
     <thead><tr><th>#</th><th>Perfil</th><th>Idade</th><th>Já fez entrevistas?</th><th>Língua da entrevista</th></tr></thead>
