@@ -70,7 +70,7 @@ Prioridade MoSCoW: **M** (must, obrigatório no MVP), **S** (should). Os requisi
 | RF-07 | Se o perfil não puder ser gerado, o utilizador pode tentar de novo ou usar perguntas base. | UC-002 | O1 | M |
 | RF-08 | O utilizador escolhe a duração da entrevista: 3, 5 ou 10 minutos (5 por omissão). Acrescentado depois dos testes do MVP (3 dez 2026). | UC-002 | O3 | S |
 | **UC-001 Realizar simulação de entrevista** | | | | |
-| RF-10 | O sistema inicia uma sessão com a duração e a configuração escolhidas (5 minutos por omissão). | UC-001 | O1 | M |
+| RF-10 | O sistema inicia uma sessão com a duração e a configuração escolhidas (5 minutos por omissão); a duração conta só o tempo das respostas. | UC-001 | O1 | M |
 | RF-11 | O entrevistador faz cada pergunta com vídeo e voz do avatar e com legendas por baixo do avatar. | UC-001 | O1 | M |
 | RF-12 | Enquanto a IA prepara a pergunta, o avatar mostra uma animação de espera e o temporizador não conta. | UC-001 | O5 | M |
 | RF-13 | O utilizador responde por voz numa janela de resposta, e a resposta é transcrita pela aplicação (reconhecimento de voz do browser). | UC-001 | O1, O4 | M |
