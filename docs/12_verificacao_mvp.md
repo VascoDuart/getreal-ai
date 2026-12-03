@@ -83,6 +83,7 @@ sequenceDiagram
 | Transcrição no dispositivo (D2) | Reconhecimento de voz do browser; no Chrome, um serviço da Google | Decisão do grupo (D2 revista, 25 nov 2026): o GetReal AI não recebe nem guarda áudio |
 | Contestar uma avaliação (Meta 2) | Retirado | Fora do catálogo RF-30 a RF-36 desde o relatório da Meta 2 |
 | Acesso à IA só pela função `ia`, que verifica a sessão e os limites | Nos testes de usabilidade, pela função `ia` (plano principal); se o site publicado não estiver pronto, pelo túnel direto, sem palavra secreta (plano de recurso) | Decisão T3 (2 dez 2026, a confirmar pelo grupo; `mvp/LEIAME.md`). O plano de recurso deixa a IA do computador do João acessível a quem souber o endereço enquanto o túnel estiver aberto, sem dados de outras pessoas expostos |
+| Estilo escuro do mockup v2 | Redesign "A claro": interface clara por omissão e o entrevistador no topo do E06, em toda a largura, como numa videochamada | Proposta do João (2 dez 2026, a confirmar pelo grupo): mais legível e com o entrevistador como elemento principal, coerente com o vídeo fotorrealista do produto. Contraste, áreas de toque e testes de ponta a ponta verificados de novo |
 
 ## 3. Requisitos funcionais
 
