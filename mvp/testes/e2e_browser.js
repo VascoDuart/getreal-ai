@@ -150,6 +150,10 @@ export async function fase1() {
   ok($('[data-estado="aviso-treino"]').textContent.includes('Não é uma avaliação de recrutamento'), 'RNF-Q03: aviso de relatório de treino');
   ok($('[data-param="contacto"]').textContent.includes('Não avaliado'), 'contacto visual não avaliado sem medição');
   ok(!$('[data-a="contestar"]'), 'contestar já não existe');
+  ok($('[data-estado="relatorio"] p.sec.peq').textContent.includes('Duração'), 'E07: o cabeçalho mostra "Duração"');
+  const itensResp = $$('[data-estado="resposta-item"]');
+  ok(itensResp.length > 0 && Object.values(respostas).some((t) => itensResp[0].textContent.includes(t)), 'E07: rever as respostas (a primeira mostra a resposta escrita)');
+  ok(!!$('button[data-a="treinarFoco"]') && !!$('button[data-a="repetirSessao"]'), 'E07: botões "Treinar o próximo passo" e "Repetir esta entrevista"');
   return linhas;
 }
 
@@ -282,6 +286,16 @@ export async function fase6() {
   } finally {
     ia.gerarRelatorio = original;
   }
+  G().acoes.irInicio();
+  await espera(300);
+  ok(await ecra('E03'), 'E07 > E03 (início)');
+  const evo = $('[data-estado="evolucao"]');
+  ok(!!evo, 'E03 mostra o cartão "Evolução"');
+  ok(!!evo && !!evo.querySelector('svg[role="img"]'), 'com 2 sessões avaliadas, "Evolução" tem o gráfico das notas');
+  const ult = $('[data-estado="ultimo-treino"]');
+  const tu = ult ? ult.textContent : '';
+  ok(tu.includes('desde o anterior') || tu.includes('Igual ao anterior'), '"Último treino" mostra a variação face ao treino anterior');
+  ok(tu.includes('Duração'), '"Último treino" mostra a duração');
   return linhas;
 }
 

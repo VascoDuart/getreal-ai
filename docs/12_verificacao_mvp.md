@@ -127,6 +127,9 @@ Testes:
 | RF-34 Histórico | E08 | e2e fase 2 | Cumprido |
 | RF-35 Último treino e próximo foco | E03 | e2e fase 2 | Cumprido |
 | RF-36 Exportar ou partilhar | PDF (impressão), copiar texto, partilha do sistema | Revisão | Implementado |
+| RF-37 Rever as respostas | E07, secção "As tuas respostas" (uma pergunta por cartão que abre e fecha) | e2e fase 1 | Cumprido |
+| RF-38 Evolução e variação | E03, cartão "Evolução" e variação no último treino; E07, variação por parâmetro | e2e fase 6 | Cumprido |
+| RF-39 Continuar o treino | E07, "Treinar o próximo passo" e "Repetir esta entrevista" | e2e fase 1 | Cumprido |
 | RF-G02 Apagar a transcrição | `apagar_transcricao` (RI16, RI17) | e2e fases 2 e 3, SQL | Cumprido |
 | RF-C01 Criar conta | E10 | e2e fase 1 | Cumprido |
 | RF-C02 Entrar | E09 | e2e fase 4 | Cumprido |
