@@ -114,7 +114,7 @@ const HEX = { fundo: 'F4F6F8', escuro: '0E1116', acento: '0B7A71', acentoClaro: 
     { text: ' ', options: { breakLine: true, fontSize: 8 } },
     { text: 'É treino: não substitui apoio psicológico nem é uma ferramenta de seleção.' }
   ], { x: 8.3, y: 3.4, w: 4.0, h: 2.6, fontSize: 17, color: C.background1 });
-  s.addNotes('As personas vêm da Fase I. O foco em competências, e não em ansiedade, segue a indicação da docente. A anti-persona Sofia (procura apoio psicológico) aparece mais à frente.');
+  s.addNotes('As personas vêm da Fase I. O foco em competências, e não em ansiedade, segue a indicação do docente. A anti-persona Sofia (procura apoio psicológico) aparece mais à frente.');
 
   // =========================================================
   // 3. MVP e casos de uso
@@ -144,8 +144,8 @@ const HEX = { fundo: 'F4F6F8', escuro: '0E1116', acento: '0B7A71', acentoClaro: 
   const caixas = [
     ['Telemóvel · Netlify', 'Aplicação GetReal AI', 'HTML, CSS e JavaScript. Voz e legendas do browser. Contacto visual medido no telemóvel.'],
     ['Supabase · UE (Irlanda)', 'Conta e dados', 'Autenticação e PostgreSQL com regras de acesso por linha: cada pessoa só vê os seus dados.'],
-    ['Função ia (Supabase)', 'Porta da IA', 'Verifica a sessão e o limite de 10 entrevistas por dia; segue por um túnel com palavra secreta.'],
-    ['Computador do grupo', 'Ollama · qwen3:8b', 'Gera o entrevistador, o seguimento e o relatório; valida e filtra o texto antes de o mostrar.']
+    ['Função ia (Supabase)', 'Porta da IA', [{ text: 'Verifica a sessão e o limite de 10 entrevistas por dia; segue por um túnel protegido por um ' }, { text: 'secret', options: { italic: true } }, { text: '.' }]],
+    ['Máquina local', 'Ollama · qwen3:8b', 'Gera o entrevistador, o seguimento e o relatório; valida e filtra o texto antes de o mostrar.']
   ];
   caixas.forEach((c, i) => {
     const x = 0.6 + i * 3.12;
@@ -155,12 +155,12 @@ const HEX = { fundo: 'F4F6F8', escuro: '0E1116', acento: '0B7A71', acentoClaro: 
     texto(s, c[2], { x: x + 0.25, y: 2.95, w: 2.3, h: 1.65, fontSize: 14, color: C.accent5 });
     if (i < 3) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + 2.8, y: 3.05, w: 0.27, h: 0.4, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: 'Seta ' + i });
   });
-  [['0 €', 'custo da IA: modelo aberto no computador do grupo'], ['UE', 'conta e dados na Irlanda (RNF-P05)'], ['0', 'ficheiros de áudio ou vídeo guardados (decisão D2)']].forEach((e, i) => {
+  [['0 €', 'custo da IA: modelo aberto numa máquina local'], ['UE', 'conta e dados na Irlanda (RNF-P05)'], ['0', 'ficheiros de áudio ou vídeo guardados (decisão D2)']].forEach((e, i) => {
     const x = 0.6 + i * 4.15;
     texto(s, e[0], { x, y: 5.1, w: 3.9, h: 0.85, fontSize: 44, bold: true, color: C.accent1 });
     texto(s, e[1], { x, y: 5.95, w: 3.9, h: 0.6, fontSize: 15, color: C.accent5 });
   });
-  s.addNotes('Publicado em getreal-ai-mei.netlify.app. Sem o computador do grupo ligado, a aplicação continua com perguntas base e o relatório fica pendente. Diagrama de componentes DS-C2 no diapositivo seguinte.');
+  s.addNotes('Publicado em getreal-ai-mei.netlify.app. Sem a máquina local ligada, a aplicação continua com perguntas base e o relatório fica pendente. Diagrama de componentes DS-C2 no diapositivo seguinte.');
 
   // =========================================================
   // 5. Diagramas de sequência
@@ -184,14 +184,22 @@ const HEX = { fundo: 'F4F6F8', escuro: '0E1116', acento: '0B7A71', acentoClaro: 
   cartao(s, 0.6, 1.7, 6.6, 5.15, 'Moldura do MD-01', { semSombra: true });
   const hMD = 4.95, wMD = hMD * 4000 / 3182;
   s.addImage({ path: path.join(__dirname, 'imagens', 'MD-01_alta.png'), x: 0.6 + (6.6 - wMD) / 2, y: 1.8, w: wMD, h: hMD, altText: 'Diagrama MD-01: modelo de domínio do GetReal AI', objectName: 'Diagrama MD-01' });
-  [['Conta', 'Utilizador, Consentimento'], ['Treino', 'Configuração, PerfilEntrevistador, Sessão, Pergunta, Resposta, ReaçãoSilêncio, EventoSessão, PerguntaBase'], ['Feedback', 'Relatório, AvaliaçãoParâmetro, Observação']].forEach((g, i) => {
-    const y = 1.75 + i * 1.12;
-    texto(s, g[0].toUpperCase(), { x: 7.6, y, w: 5.1, h: 0.3, fontSize: 12, bold: true, charSpacing: 1, color: C.accent1 });
-    texto(s, g[1], { x: 7.6, y: y + 0.3, w: 5.1, h: 0.75, fontSize: 15 });
+  [['Uma conta, muitos treinos', 'O Utilizador aceita o consentimento (com versão e data) e guarda configurações que pode reutilizar.'],
+   ['Cada sessão é uma entrevista', 'Guarda uma cópia do perfil usado, as perguntas pela ordem, as respostas, os silêncios e as pausas.'],
+   ['O relatório nasce da sessão', 'Nota de 0 a 10 por parâmetro e observações com excertos; a nota global é calculada pela aplicação.'],
+   ['Privacidade no próprio modelo', 'Não existe entidade de gravação: só texto. Apagar a transcrição limpa as respostas e mantém as notas.']].forEach((g, i) => {
+    const y = 1.75 + i * 1.13;
+    circuloNumero(s, i + 1, 7.55, y + 0.02, 0.5);
+    texto(s, g[0], { x: 8.25, y, w: 4.45, h: 0.38, fontSize: 18, bold: true });
+    texto(s, g[1], { x: 8.25, y: y + 0.4, w: 4.45, h: 0.68, fontSize: 14, color: C.accent5 });
   });
-  texto(s, '22', { x: 7.6, y: 5.15, w: 1.2, h: 0.9, fontSize: 48, bold: true, color: C.accent1 });
-  texto(s, 'regras de integridade, na aplicação e no esquema SQL. Por exemplo: a nota global é calculada pela aplicação (RI14); um relatório gerado não é substituído (RI15).', { x: 8.85, y: 5.2, w: 3.85, h: 1.5, fontSize: 14, color: C.accent5 });
-  s.addNotes('A sessão copia o perfil usado; cada pergunta guarda a origem (IA ou base) e a latência. Diagramas MD-01 a MD-04 em docs/07.');
+  texto(s, [{ text: '22 regras de integridade', options: { bold: true, color: C.accent1 } }, { text: ' (RI01 a RI22), aplicadas na aplicação e no esquema SQL.' }], { x: 7.55, y: 6.35, w: 5.15, h: 0.4, fontSize: 14 });
+  s.addNotes('Guião (cerca de 1 minuto): "O modelo de domínio tem 13 entidades em três grupos: conta, treino e feedback. ' +
+    'Primeiro, uma conta tem muitos treinos: o utilizador aceita um consentimento com versão e data, e as configurações que guarda podem ser reutilizadas. ' +
+    'Segundo, cada sessão é uma entrevista completa: guarda uma cópia do perfil do entrevistador, para que editar a configuração não mude sessões passadas (RI07), e as perguntas pela ordem, com as respostas, os silêncios e as pausas. ' +
+    'Terceiro, o relatório nasce da sessão: uma avaliação de 0 a 10 por parâmetro e observações com excertos da transcrição; a nota global é a média, calculada pela aplicação e não pelo modelo de IA (RI14). ' +
+    'Por fim, a privacidade está no próprio modelo: não há entidade de gravação, porque o áudio e o vídeo não se guardam; apagar a transcrição limpa o texto das respostas e mantém as notas (RI16). ' +
+    'Ao todo são 22 regras de integridade, aplicadas na aplicação e no esquema da base de dados." Detalhe: docs/07_modelo_dominio.md, diagramas MD-01 a MD-04.');
 
   // =========================================================
   // 7. Persistência
@@ -365,7 +373,7 @@ const HEX = { fundo: 'F4F6F8', escuro: '0E1116', acento: '0B7A71', acentoClaro: 
   s = slide('Fecho');
   kicker(s, 'Utilização de IA no projeto');
   titulo(s, 'O que a IA fez e o que o grupo decidiu');
-  texto(s, '64', { x: 0.6, y: 1.8, w: 2.6, h: 1.3, fontSize: 80, bold: true, color: C.accent1 });
+  texto(s, '68', { x: 0.6, y: 1.8, w: 2.6, h: 1.3, fontSize: 80, bold: true, color: C.accent1 });
   texto(s, 'pedidos registados em docs/registo_ia.md, com o texto integral do pedido, o que a IA fez e os ficheiros alterados.', { x: 0.6, y: 3.15, w: 3.4, h: 1.9, fontSize: 15, color: C.accent5 });
   [['A IA propôs', 'Documentos, diagramas, código, testes automáticos e as medições com o modelo real.'],
    ['O grupo decidiu', 'O âmbito (não gravar áudio nem vídeo), o estilo visual, o modelo local e o que entra no MVP.'],
@@ -385,7 +393,7 @@ const HEX = { fundo: 'F4F6F8', escuro: '0E1116', acento: '0B7A71', acentoClaro: 
   kicker(s, 'Limitações e trabalho futuro');
   titulo(s, 'O que falta para passar de MVP a produto');
   [['Avatar fotorrealista', 'No MVP, um avatar simples. É o compromisso central do modelo i*: realismo contra latência e custo.'],
-   ['IA na nuvem', 'Hoje a IA depende do computador do grupo. Um serviço na nuvem dava latência estável, com custo.'],
+   ['IA na nuvem', 'Hoje a IA depende de uma máquina local. Um serviço na nuvem dava latência estável, com custo.'],
    ['Medições em telemóveis', '8 RNF por medir: voz, câmara e olhar em Android e iPhone, abertura com 4G, texto a 200 %.'],
    ['Qualidade do texto', 'Erros de acentuação do modelo e notas mais baixas no nível Alta para as mesmas respostas.']].forEach((l, i) => {
     const x = 0.6 + (i % 2) * 6.15;
