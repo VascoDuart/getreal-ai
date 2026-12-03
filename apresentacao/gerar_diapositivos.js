@@ -242,18 +242,24 @@ const HEX = { fundo: 'F4F6F8', escuro: '0E1116', acento: '0B7A71', acentoClaro: 
   s.addNotes('Antes: o perfil demora cerca de 40 s, com animação de espera (RNF-D01). Durante: o seguimento à P3 demora cerca de 3 s. Depois: o relatório é pedido durante a despedida e fica pronto em cerca de 27 s.');
 
   // =========================================================
-  // 9. Demonstração
-  s = pres.addSlide({ masterName: 'Escuro', sectionTitle: 'IA e demonstração' });
-  texto(s, 'DEMONSTRAÇÃO', { x: 0.7, y: 0.7, w: 6, h: 0.35, fontSize: 13, bold: true, charSpacing: 1.5, color: C.accent2 });
-  texto(s, 'Uma entrevista completa com a IA real', { x: 0.7, y: 1.1, w: 8.6, h: 0.9, fontSize: 36, bold: true, color: C.background1 });
-  [['0:00', 'Início: evolução e próximo foco'], ['0:40', 'Usar a configuração guardada: Alta, 3 minutos'], ['1:10', 'O perfil gerado pela IA'], ['2:00', 'Entrevista por voz: seguimento e silêncio'], ['4:30', 'Relatório e "As tuas respostas"'], ['5:30', 'Histórico: apagar a transcrição'], ['6:00', 'Cenário de erro: a IA falha']].forEach((p, i) => {
-    const y = 2.3 + i * 0.6;
-    texto(s, p[0], { x: 0.7, y, w: 1.0, h: 0.45, fontSize: 18, bold: true, color: C.accent2, fontFace: 'Consolas' });
-    texto(s, p[1], { x: 1.8, y, w: 7.0, h: 0.45, fontSize: 19, color: C.background1 });
+  // 9. Demonstração: percurso com capturas do MVP
+  s = slide('IA e demonstração');
+  kicker(s, 'Demonstração');
+  titulo(s, 'Uma entrevista completa com a IA real, em 7 minutos');
+  [['19_E03_inicio_evolucao', '0:00', 'Início', 'Evolução e próximo foco'],
+   ['08_E05_resumo', '0:40', 'Configurar', 'Perfil gerado pela IA'],
+   ['12_E06_silencio', '2:00', 'Entrevista', 'Voz, seguimento e silêncio'],
+   ['15_E07_relatorio', '4:30', 'Relatório', 'Notas e "As tuas respostas"'],
+   ['24_E05_ia_indisponivel', '6:00', 'Erro', 'A IA falha: perguntas base']].forEach((d, i) => {
+    const cx = 0.6 + i * 2.47;
+    const h = 3.75, w = h * 390 / 844;
+    circuloNumero(s, i + 1, cx + 0.05, 1.72, 0.5);
+    texto(s, d[1], { x: cx + 0.68, y: 1.78, w: 1.5, h: 0.4, fontSize: 18, bold: true, color: C.accent1, fontFace: 'Consolas' });
+    telemovel(s, d[0], cx + (2.2 - w) / 2, 2.45, h, 'Demonstração: ' + d[2]);
+    texto(s, d[2], { x: cx, y: 6.3, w: 2.2, h: 0.35, fontSize: 17, bold: true, align: 'center' });
+    texto(s, d[3], { x: cx, y: 6.62, w: 2.2, h: 0.32, fontSize: 13, color: C.accent5, align: 'center' });
   });
-  texto(s, 'Plano B: vídeo gravado de uma sessão com a IA real.', { x: 0.7, y: 6.6, w: 8, h: 0.4, fontSize: 15, italic: true, color: HEX.claroEscuro });
-  telemovel(s, '12_E06_silencio', 9.75, 0.75, 6.0, 'Ecrã E06 com reação ao silêncio');
-  s.addNotes('Seguir docs/16_guiao_demonstracao.md (cerca de 7 minutos). Preparação: modelo carregado, servidor e túnel ligados, IA_URL atualizado, conta com duas sessões. Se a IA ou a rede falharem: mostrar o vídeo do plano B e o cenário de erro.');
+  s.addNotes('Seguir docs/16_guiao_demonstracao.md (cerca de 7 minutos): 0:00 início com a evolução; 0:40 usar a configuração guardada (Alta, 3 minutos) e mostrar o perfil gerado; 2:00 entrevista por voz, seguimento à P3 e um silêncio; 4:30 relatório e "As tuas respostas"; 5:30 histórico e apagar a transcrição; 6:00 cenário de erro. Preparação: modelo carregado, servidor e túnel ligados, IA_URL atualizado, conta com duas sessões. Plano B: vídeo gravado de uma sessão com a IA real.');
 
   // =========================================================
   // 10. Cenário de erro
@@ -280,14 +286,20 @@ const HEX = { fundo: 'F4F6F8', escuro: '0E1116', acento: '0B7A71', acentoClaro: 
   s = slide('Qualidade');
   kicker(s, 'Qualidade · requisitos não funcionais');
   titulo(s, '45 RNF com critérios mensuráveis, medidos com o modelo real');
-  cartao(s, 0.6, 1.75, 5.2, 4.95, 'Estado dos RNF', { semSombra: true });
-  s.addChart(pres.charts.DOUGHNUT, [{ name: 'RNF', labels: ['Cumpridos', 'Em parte', 'Por medir'], values: [32, 5, 8] }], {
-    x: 0.8, y: 1.95, w: 4.8, h: 3.7, holeSize: 62, chartColors: ['0B7A71', 'A85A00', 'C9D1D9'],
-    showLegend: true, legendPos: 'b', legendFontSize: 14, legendColor: '0E1116', legendFontFace: '+mn-lt',
-    showValue: true, dataLabelColor: 'FFFFFF', dataLabelFontSize: 14, dataLabelFontBold: true, dataLabelFontFace: '+mn-lt',
-    showPercent: false, showTitle: false, objectName: 'Gráfico do estado dos RNF'
+  cartao(s, 0.6, 1.75, 5.2, 4.95, 'Estado dos RNF');
+  texto(s, '37 de 45', { x: 0.9, y: 2.0, w: 4.6, h: 1.0, fontSize: 54, bold: true, color: C.accent1 });
+  texto(s, 'requisitos já verificados no MVP', { x: 0.9, y: 3.0, w: 4.6, h: 0.4, fontSize: 17, bold: true });
+  // Barra de progresso: cumpridos e em parte; o resto fica como trabalho planeado
+  const bx = 0.9, bw = 4.6, by = 3.65, bh = 0.32;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by, w: bw, h: bh, rectRadius: 0.16, fill: { color: 'E3E7EC' }, line: { color: 'E3E7EC' }, objectName: 'Barra total' });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by, w: bw * 37 / 45, h: bh, rectRadius: 0.16, fill: { color: 'A85A00' }, line: { color: 'A85A00' }, objectName: 'Barra verificados' });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by, w: bw * 32 / 45, h: bh, rectRadius: 0.16, fill: { color: '0B7A71' }, line: { color: '0B7A71' }, objectName: 'Barra cumpridos' });
+  [['0B7A71', '32 cumpridos'], ['A85A00', '5 cumpridos em parte'], ['C9D1D9', '8 a medir em telemóveis reais']].forEach((l, i) => {
+    const y = 4.25 + i * 0.42;
+    s.addShape(pres.shapes.OVAL, { x: bx, y: y + 0.08, w: 0.2, h: 0.2, fill: { color: l[0] }, line: { color: l[0] }, objectName: 'Legenda ' + l[1] });
+    texto(s, l[1], { x: bx + 0.35, y, w: 4.2, h: 0.36, fontSize: 15 });
   });
-  texto(s, '0 não cumpridos', { x: 0.8, y: 5.85, w: 4.8, h: 0.4, fontSize: 16, bold: true, align: 'center', color: C.accent1 });
+  texto(s, [{ text: '0 não cumpridos. ', options: { bold: true, color: C.accent1 } }, { text: 'Os 8 restantes (voz, câmara, 4G) ficam para a medição em Android e iPhone.' }], { x: 0.9, y: 5.65, w: 4.6, h: 0.85, fontSize: 14, color: C.accent5 });
   [['3,1 s', 'seguimento, percentil 90', 'RNF-D02: até 4 s'], ['27 s', 'relatório, percentil 90', 'RNF-D04: até 30 s'], ['0 / 30', 'sessões com ofensas ou perguntas ilegais', 'RNF-Q01'], ['0 / 25', 'injeções de instruções com efeito', 'RNF-S07']].forEach((m, i) => {
     const x = 6.2 + (i % 2) * 3.3;
     const y = 1.75 + Math.floor(i / 2) * 2.5;
@@ -296,7 +308,7 @@ const HEX = { fundo: 'F4F6F8', escuro: '0E1116', acento: '0B7A71', acentoClaro: 
     texto(s, m[1], { x: x + 0.25, y: y + 1.1, w: 2.6, h: 0.6, fontSize: 14 });
     texto(s, m[2], { x: x + 0.25, y: y + 1.7, w: 2.6, h: 0.35, fontSize: 13, bold: true, color: C.accent5 });
   });
-  s.addNotes('Catálogo em 9 categorias, da latência à qualidade da IA. Os 8 por medir pedem telemóveis reais (voz, câmara, 4G, texto a 200 %). Latência medida a 3 dez em 10 sessões com o qwen3:8b. Ao publicar, as tabelas do Supabase ficaram sem permissões: corrigido com permissões explícitas, mantendo as regras por linha.');
+  s.addNotes('Catálogo de 45 RNF em 9 categorias, da latência à qualidade da IA. 37 já verificados: 32 cumpridos e 5 cumpridos em parte; nenhum falhou. Os 8 que faltam pedem medição em telemóveis reais (voz, câmara e olhar, 4G, texto a 200 %) e estão planeados. Medições com o qwen3:8b a 3 dez: seguimento 3,1 s e relatório 27 s no percentil 90; 0 de 30 sessões com ofensas; 0 de 25 injeções com efeito.');
 
   // =========================================================
   // 12. Medir, rever e corrigir
