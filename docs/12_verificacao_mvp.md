@@ -185,7 +185,7 @@ Estado:
 | RNF-P02 Apagar a conta remove tudo | SQL e e2e fase 4 | 0 registos depois de apagar | Cumprido |
 | RNF-P03 Pedidos à IA sem e-mail nem identificação | Núcleo | Conforme | Cumprido |
 | RNF-P04 O fornecedor de IA não treina com os dados | Revisão | Modelo local: nenhum fornecedor de IA recebe os dados | Cumprido |
-| RNF-P05 Dados na UE | Configuração | Região do projeto Supabase, escolhida ao criar | Por configurar |
+| RNF-P05 Dados na UE | Configuração | Projeto Supabase publicado (base de dados, autenticação e API) na região eu-west-1, Irlanda (verificado a 3 dez) | Cumprido |
 | RNF-P06 Consentimento com versão, data e retirável | e2e fase 4 | Versão v3 guardada com data; retirável em E12; versão antiga pede de novo | Cumprido |
 | RNF-P07 Idade mínima de 16 anos | e2e fase 1 | Sem confirmação, a conta não é criada | Cumprido |
 | RNF-C01 Chrome Android 10+ e Safari iOS 16+, 360 a 430 px | Medição a 360 x 740 e 430 x 932 | Nada sai do ecrã; botões fixos visíveis | Em parte (telemóveis reais por testar) |
@@ -195,11 +195,11 @@ Estado:
 | RNF-Q03 Relatório de treino, não de recrutamento | e2e | Aviso no relatório e no ficheiro exportado | Cumprido |
 
 **Resumo dos 45 requisitos:**
-- 31 cumpridos (o RNF-D02 e o RNF-D04 passam a cumpridos com o prompt v8, medição de 3 dez);
+- 32 cumpridos (o RNF-D02 e o RNF-D04 passam a cumpridos com o prompt v8, medição de 3 dez; o RNF-P05 com a publicação na Irlanda, 3 dez);
 - 5 em parte;
 - 0 não cumpridos;
 - 8 por medir (4 deles, RNF-U01 a RNF-U04, nos testes de usabilidade);
-- 1 por configurar (RNF-P05). O RNF-S08 também depende de configuração, mas está contado em "em parte".
+- 0 por configurar. O RNF-S08 (limite de criação de contas) também depende de configuração, mas está contado em "em parte".
 
 Os "por medir" dependem do Ollama real, de telemóveis reais ou dos testes com utilizadores.
 
@@ -288,4 +288,4 @@ A sessão 10 demorou mais (seguimento 25,3 s e relatório 40,7 s) porque um proc
 | Voz, câmara e olhar em telemóveis Android e iPhone; texto a 200 %; abertura com 4G | RF-13, RF-18, RNF-A04, RNF-C01, RNF-D05, RNF-P01 | Vasco | Depois de publicar |
 | Erro de palavras em 20 respostas | RNF-F07 | Vasco | Com os testes |
 | Testes com 5 utilizadores | RNF-U01 a RNF-U05 | Grupo | Até 3 de dezembro |
-| HTTPS, região UE e limite de criação de contas | RNF-S02, RNF-P05, RNF-S08 | Vasco | Ao publicar |
+| Limite de criação de contas no Supabase publicado (HTTPS e região UE já confirmados a 3 dez) | RNF-S08 | João | Depois de publicar |

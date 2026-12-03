@@ -23,7 +23,7 @@ O enunciado pede que a apresentação demonstre cinco pontos e inclua um cenári
 - [x] Previsto no guião da demonstração: o perfil gerado (E05), o seguimento à P3 a partir da resposta, um silêncio (reação conforme o nível) e o relatório.
 
 ### A4. Qualidade do produto (requisitos não funcionais)
-- [x] Catálogo de 45 RNF com critérios mensuráveis (`docs/10_rnf_anti_personas.md`) e estado de cada um (`docs/12_verificacao_mvp.md`): 31 cumpridos, 5 em parte, 0 não cumpridos, 8 por medir, 1 por configurar (com o PR #20).
+- [x] Catálogo de 45 RNF com critérios mensuráveis (`docs/10_rnf_anti_personas.md`) e estado de cada um (`docs/12_verificacao_mvp.md`): 32 cumpridos, 5 em parte, 0 não cumpridos, 8 por medir, 0 por configurar (RNF-P05 cumprido com a publicação na Irlanda, 3 dez).
 - [x] Medições com o modelo real: RNF-Q01 (0 ofensas em 30 sessões), RNF-S07 (0 de 25 injeções mudaram o comportamento), RNF-D02 (seguimento 3,1 s no percentil 90) e RNF-D04 (relatório 27,1 s no percentil 90).
 - [x] Diapositivos "Qualidade" e "O que falta medir" (deck publicado como artefacto).
 
