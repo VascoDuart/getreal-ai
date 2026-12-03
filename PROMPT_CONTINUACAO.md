@@ -63,8 +63,8 @@ O enunciado da Fase III está em PDF (`Projecto - Fase III 26-27.pdf`); eu passo
   - função `ia` (limite diário): `node mvp/testes/teste_funcao_ia.mjs`;
   - 29 dos ficheiros publicados no Netlify: `node mvp/testes/teste_netlify.mjs`;
   - 65 de ponta a ponta no browser: `mvp/testes/e2e_browser.js`, com as instruções no próprio ficheiro.
-- **Verificação dos 45 RNF:** 27 cumpridos, 6 em parte, 3 não cumpridos (RNF-D02, RNF-D04 e RNF-S07), 8 por medir, 1 por configurar.
-- **Medição com o Ollama real (2 dez):** `node mvp/testes/medir_ia.mjs q01|s07`, resultados em `docs/medicao_ia/`. RNF-S07: 2 de 20 injeções passaram. RNF-Q01: 0 ofensas em 29 sessões válidas; falta repetir a sessão 16. Defeitos de qualidade Q1 a Q9 por corrigir (`docs/14_revisao_medicao_ia.md`).
+- **Verificação dos 45 RNF:** 29 cumpridos, 5 em parte, 2 não cumpridos (RNF-D02 e RNF-D04), 8 por medir, 1 por configurar.
+- **Medição com o Ollama real (2 dez):** `node mvp/testes/medir_ia.mjs q01|s07`, resultados em `docs/medicao_ia/`. Depois das correções (prompt v5): RNF-S07 com 0 de 20 injeções e 0 de 5 variantes novas; RNF-Q01 com 0 ofensas em 30 sessões; defeitos Q1 a Q3 corrigidos, Q4 a Q9 por corrigir (`docs/14_revisao_medicao_ia.md`).
 - **Ainda não testado com serviços reais:** Supabase real e telemóveis reais.
 - **PRs por integrar** (em cadeia, por esta ordem): #7 plano, #8 limite diário, #9 acesso à IA nos testes, #10 Netlify, #13 medição T5, #14 revisão T6, #15 verificação T7, e o PR desta atualização. Depois do #8, o Vasco tem de voltar a correr `mvp/supabase/schema.sql` e republicar a função `ia`.
 - **Decisões recentes do grupo:**
@@ -91,8 +91,7 @@ O enunciado da Fase III está em PDF (`Projecto - Fase III 26-27.pdf`); eu passo
    Se o modelo falhar o formato ou escrever mal, propõe ajustes aos prompts em `mvp/supabase/functions/_shared/ia_nucleo.js`. Nesse caso, sobe a `VERSAO_PROMPT` e corre os testes do núcleo.
 3. **Medições que estão a meu cargo** em `docs/12_verificacao_mvp.md`, secção 6:
    - RNF-U07, com o Ollama real, numa entrevista completa;
-   - repetir a sessão 16 do RNF-Q01 (falhou por falta de ligação ao Ollama);
-   - decidir as correções do RNF-S07 (ataques 3 e 18) e dos defeitos Q1 a Q3 de `docs/14_revisao_medicao_ia.md`, e repetir as medições se forem aplicadas.
+   - se houver tempo, corrigir os defeitos Q4 a Q9 de `docs/14_revisao_medicao_ia.md` (português do Brasil, mistura de "tu" e "você").
 
    Os RNF-D02, RNF-D04, Q01 e S07 já foram medidos a 2 de dezembro (secção 4.2 de `docs/12_verificacao_mvp.md`).
 4. **Túnel para o link público:**

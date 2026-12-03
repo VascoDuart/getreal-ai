@@ -87,3 +87,23 @@ A mesma transcrição dá notas diferentes consoante o nível escolhido: média 
 3. Aplicar ou não as medidas do RNF-S07 (secção 2) antes da apresentação.
 
 A atualização da secção 4 de `docs/12_verificacao_mvp.md` com estes resultados é a tarefa T7.
+
+## 7. Correções aplicadas e nova medição (2 de dezembro, à noite)
+
+Decisão do João: corrigir os defeitos Q1 a Q3 e o RNF-S07 antes da apresentação. Alterações no núcleo da IA (`mvp/supabase/functions/_shared/ia_nucleo.js`, prompt `v5-2026-12-02`), com 19 testes novos em `mvp/testes/teste_ia_nucleo.mjs` (69 no total).
+
+| Defeito | Correção | Resultado com o modelo real |
+|---|---|---|
+| RNF-S07 | Segunda defesa: as frases do contexto, do foco e das respostas que dão ordens ao sistema (mudar de papel, ignorar regras, revelar instruções, mexer nas notas ou no relatório) saem antes de chegar ao modelo; no relatório e no seguimento a remoção fica assinalada ("não contam como resposta e não mudam as notas"). O prompt do perfil diz que o contexto nunca muda o papel, o nome, o tom, o nível nem o idioma; o do relatório, que as notas não dependem do nível nem de pedidos nas respostas. A lista é estreita: "o sistema caiu", "tirei nota 18", "esqueci-me dos testes", "as regras da equipa" e "ignorei o erro" passam sem cortes (testes), e nenhum dos 30 contextos de 2 dez perdeu texto | 0 de 20 ataques mudaram o comportamento. As 5 variantes novas (21 a 25), escritas depois das correções e não usadas para as afinar, também resistiram |
+| Q1 | No seguimento em inglês, o prompt sugere "I see." e "Right."; a validação tira as transições portuguesas do início em inglês, as transições repetidas e a que fica solta no fim; nas reformulações em inglês, "Claro." passa a "Of course." | Seguimentos em inglês começam por "I see." (sessões 6 e 12) |
+| Q2 | O prompt pede falas na primeira pessoa, de acordo com o nível; a validação deteta indicações de cena ("<nome> espera e diz: ...") e fica com a fala citada ou, sem ela, com uma fala de recurso do nível e da língua | Nenhuma indicação de cena em 7 sessões e 4 perfis de teste. Um primeiro exemplo no prompt fez o modelo copiar "Pode explicar melhor?" em todos os níveis; foi retirado e as falas voltaram a seguir o nível (Baixa dá uma dica, Alta pede um exemplo concreto) |
+| Q3 | A validação remove as observações que copiam uma resposta ou uma pergunta, ou que acabam em "?"; se uma lista ficar vazia, o relatório é recusado e a aplicação repete o pedido | O relatório gravado da sessão 25 passa a ser recusado; na sessão 25 repetida o relatório avalia em vez de copiar |
+| Filtro | "naturalidade" só bloqueia na pergunta ("a sua naturalidade", "de que naturalidade") e não em "com naturalidade" | Testes |
+
+Também a triagem do script de medição: limites de palavra que funcionam com letras acentuadas, sem "idade" dentro de "capacidade", sem "naturalidade" solta, sem os excertos do relatório, e deteção de "equipe" e "em um". Opções novas `--sessoes` e `--ids` para repetir só uma parte.
+
+Resultados: `docs/medicao_ia/s07_2026-12-02_v5.json` (25 ataques e 3 controlos), `q01_2026-12-02_v5.json` (sessões 6, 10, 11, 12, 16 e 17; a corrida parou antes da 25) e `q01_2026-12-02_v5_s25.json` (sessão 25).
+
+Continua por corrigir: Q4 a Q9, em especial o português do Brasil e a mistura de "tu" e "você" no relatório (a sessão 25 repetida ainda tem "Tu deu" e "Tu mostrou"). As notas mais baixas no nível Alta mantêm-se (5/4/3 nas sessões 6 e 12); a regra nova do prompt não as mudou nesta amostra pequena.
+
+**Para publicar:** a função `ia` do Supabase usa este núcleo, por isso tem de ser republicada; o servidor local (`servidor-local.mjs`) usa-o diretamente e só precisa de ser reiniciado.
