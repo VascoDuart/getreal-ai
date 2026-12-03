@@ -67,7 +67,22 @@ Se o Ollama não estiver a correr, a aplicação mostra os estados de IA indispo
 
 ### Testes de usabilidade com telemóveis
 
-O microfone e a câmara só funcionam em HTTPS. Para os participantes usarem o próprio telemóvel, criar um túnel gratuito no computador do João (Cloudflare, sem conta).
+O microfone e a câmara só funcionam em HTTPS, por isso os participantes não podem usar `http://localhost:8080` nem o endereço da rede local.
+
+**Como a aplicação chega à IA nos testes (decisão T3, 2 de dezembro de 2026, a confirmar pelo grupo):**
+
+| | Plano principal | Plano de recurso |
+|---|---|---|
+| Quando | Sempre que o site publicado (secção 2) estiver pronto | Só se o site publicado não estiver pronto a tempo |
+| Link dado ao participante | O do Netlify | O do túnel (`https://...trycloudflare.com`) |
+| Caminho até à IA | Aplicação, função `ia` do Supabase (verifica a sessão e o limite de 10 entrevistas por dia), túnel, computador do João | Aplicação, túnel, computador do João |
+| Servidor no computador do João | Com `GETREAL_IA_TOKEN` (secção 2.1, passo 8) | Sem `GETREAL_IA_TOKEN`: com ela, a aplicação aberta pelo túnel recebe "sem autorização" e passa às perguntas base |
+| Contas e dados | No Supabase | No browser do telemóvel do participante (modo local) |
+| Risco | Quem abrir o túnel diretamente não consegue usar a IA | Enquanto o túnel estiver aberto, quem souber o endereço pode usar a IA do computador do João. Não há dados de outras pessoas expostos: o servidor só serve os ficheiros da aplicação |
+
+Regras do plano de recurso: abrir o túnel só durante cada sessão de teste, não publicar nem partilhar o endereço fora da sessão, desligar o túnel no fim. A conta do participante é apagada no fim, como no plano principal (`docs/11_testes_usabilidade.md`). Na tarefa T6 dos testes, nos dois planos, o João desliga o `servidor-local.mjs` (ou o Ollama) e volta a ligá-lo depois.
+
+Criar o túnel gratuito no computador do João (Cloudflare, sem conta).
 
 Instalar o `cloudflared` (uma vez):
 
@@ -86,7 +101,7 @@ Criar o túnel, com o servidor já a correr:
 cloudflared tunnel --url http://localhost:8080
 ```
 
-O comando mostra um endereço `https://...trycloudflare.com` para abrir no telemóvel. O endereço muda sempre que o túnel arranca. Desligar o túnel no fim de cada sessão.
+O comando mostra um endereço `https://...trycloudflare.com`. No plano principal, esse endereço vai para o segredo `IA_URL` do Supabase; no plano de recurso, é o link que se abre no telemóvel. O endereço muda sempre que o túnel arranca. Desligar o túnel no fim de cada sessão.
 
 ## 2. Publicar (link aberto para o relatório final)
 
@@ -94,7 +109,7 @@ Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Functi
 
 ### 2.1 Supabase (plano gratuito)
 1. Criar o projeto numa região da União Europeia (RNF-P05).
-2. SQL Editor: colar e correr `supabase/schema.sql`.
+2. SQL Editor: colar e correr `supabase/schema.sql` (correr de novo depois de cada alteração ao esquema; apaga e recria as tabelas). A função `ia` usa a chave de serviço (`SUPABASE_SERVICE_ROLE_KEY`, que o Supabase dá às funções sem ser preciso defini-la) só para devolver a entrevista quando o perfil não é gerado.
 3. Authentication > Sign In / Providers > Email: ativo. "Confirm email" pode ficar ligado (a aplicação mostra "Confirma o teu e-mail") ou desligado para os testes.
 4. Authentication > Rate Limits: limitar a criação de contas por endereço IP (RNF-S08: no máximo 3 por hora).
 5. Authentication > URL Configuration: em "Site URL", o endereço do Netlify (necessário para a ligação de recuperação da palavra-passe).
@@ -126,7 +141,7 @@ Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Functi
 
 ### 2.2 Aplicação
 1. Em `js/config.js`, preencher `supabaseUrl` e `supabaseAnonKey` (Project Settings > API). A chave "anon" é pública por definição.
-2. Netlify: novo site a partir do repositório GitHub, com Base directory `mvp`, Build command vazio e Publish directory `mvp`. O `netlify.toml` acrescenta cabeçalhos de segurança e esconde `testes/` e `supabase/`.
+2. Netlify: novo site a partir do repositório GitHub, com Base directory `mvp`, Build command vazio e Publish directory `mvp`. O `netlify.toml` acrescenta cabeçalhos de segurança e só deixa publicados `index.html`, `css/` e `js/`: o resto da pasta (servidor local, testes, código da função, guia e configuração) responde 404 (verificado por `testes/teste_netlify.mjs`). Depois de publicar, confirmar no browser que, por exemplo, `/servidor-local.mjs` e `/testes/e2e.mjs` respondem 404.
 
 ## 3. Painel do facilitador
 
@@ -139,10 +154,12 @@ A verificação de todos os requisitos (funcionais e não funcionais) está em `
 
 | Teste | Comando | Resultado (25 nov 2026) |
 |---|---|---|
-| Esquema da base de dados (PostgreSQL em memória, PGlite) | `npm install` e `node testes/teste_schema.mjs` | 25 de 25 |
+| Esquema da base de dados (PostgreSQL em memória, PGlite) | `npm install` e `node testes/teste_schema.mjs` | 29 de 29 |
 | Núcleo da IA (filtro, inglês, cliente falso e Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 50 de 50 |
 | Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
 | Fala perante o silêncio (nível Média simplifica a pergunta atual) | `node testes/teste_silencio.mjs` | 9 de 9 |
+| Função `ia` do Supabase (devolve a entrevista quando o perfil não é gerado) | `node testes/teste_funcao_ia.mjs` (Node 23.6 ou superior) | 10 de 10 |
+| Ficheiros publicados no Netlify (só `index.html`, `css/` e `js/`) | `node testes/teste_netlify.mjs` | 29 de 29 |
 | Ponta a ponta no browser (5 fases, mais a medição dos RNF) | `node servidor-local.mjs --ia-teste --porta 8081`, abrir `http://localhost:8081/?rapido=1&semvoz=1` e correr `testes/e2e_browser.js` na consola (instruções no ficheiro) | 65 de 65; 10 ecrãs sem violações de acessibilidade |
 
 `testes/e2e.mjs` faz o mesmo com Playwright, mas neste computador o Chrome lançado pela linha de comandos não abre ligações; correr noutro computador.

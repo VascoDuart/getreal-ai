@@ -50,13 +50,15 @@ Os resultados validam os requisitos de usabilidade RNF-U01 a RNF-U04 (`docs/10_r
 
 **Material**
 - O telemóvel do participante (Chrome em Android ou Safari em iOS) com o link do MVP. Se o participante não quiser usar o seu, um telemóvel do grupo.
-- Computador do João com o Ollama, o `servidor-local.mjs` e o túnel a correr (`mvp/LEIAME.md`, secções 1 e 2).
+  - Plano principal: o link do Netlify, com a IA pela função `ia` do Supabase.
+  - Plano de recurso, só se o site publicado não estiver pronto: o link do túnel. Ver a decisão T3 em `mvp/LEIAME.md` ("Testes de usabilidade com telemóveis").
+- Computador do João com o Ollama, o `servidor-local.mjs` e o túnel a correr (`mvp/LEIAME.md`, secções 1 e 2). No plano principal, com `GETREAL_IA_TOKEN`; no de recurso, sem ela.
 - Um local calmo, porque o reconhecimento de voz é sensível ao ruído.
 - Por participante: uma cópia da folha de observação (Anexo A) e do questionário SUS (Anexo B).
 - Cronómetro (telemóvel do observador).
 
 **Antes do primeiro participante (uma vez)**
-1. Arrancar o Ollama e o servidor no computador do João e atualizar o segredo `IA_URL` no Supabase com o endereço do túnel.
+1. Arrancar o Ollama e o servidor no computador do João. No plano principal, atualizar o segredo `IA_URL` no Supabase com o endereço do túnel.
 2. Fazer uma entrevista completa de ensaio no telemóvel de teste e confirmar que o entrevistador e o relatório são gerados.
 3. Anotar o modelo usado (por exemplo `qwen3:8b`) e se o computador do João tem placa gráfica.
 

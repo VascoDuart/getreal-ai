@@ -1155,6 +1155,7 @@
         if (!erro) fimFala();
       }, e.idioma);
       if (e.tts) e.faseDur = e.faseEst * 2.5 + 4000;                  // limite de segurança se o fim da fala não chegar
+      if (e.tts && !e.vozRegistada) { e.vozRegistada = true; log('Voz usada: ' + VOZ.vozUsada); }
     }
     log('Entrevistador: ' + it.texto);
     render();

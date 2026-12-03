@@ -49,10 +49,15 @@ window.VOZ = (function () {
     falar: function (texto, aoFim, idioma) {
       if (!temTTS || !api.ligada) return false;
       speechSynthesis.cancel();
+      // Escolhe a voz na lista atual antes de cada fala: a lista pode estar vazia quando a página abre, e o Safari
+      // ignora objetos de voz de uma lista anterior (lê então com a voz por omissão, no Mac inglesa).
+      escolherVoz();
       const u = new SpeechSynthesisUtterance(texto);
       const voz = idioma === 'en' ? vozEn : vozPt;
       u.lang = voz ? voz.lang : (idioma === 'en' ? 'en-GB' : 'pt-PT');
       if (voz) u.voice = voz;
+      api.vozUsada = (voz ? voz.name + ' (' + voz.lang + ')' : 'nenhuma voz ' + u.lang + ': voz do browser por omissão') +
+        ', ' + speechSynthesis.getVoices().length + ' vozes no browser';
       u.rate = 1;
       let feito = false;
       function fim(e) { if (!feito) { feito = true; aoFim && aoFim(e || null); } }
