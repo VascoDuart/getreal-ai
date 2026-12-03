@@ -133,8 +133,8 @@
       <ul>
         <li>Entrevista Júnior/Estágio, em português ou inglês, no browser do telemóvel.</li>
         <li>UC-001 Realizar simulação, UC-002 Configurar oponente, UC-003 Receber relatório, UC-004 Gerir conta.</li>
-        <li>Três níveis de exigência, reação ao silêncio, pausa, seguimento gerado a partir da resposta.</li>
-        <li>Relatório com nota por parâmetro (incluindo contacto visual), histórico e "Próximo foco".</li>
+        <li>Três níveis de exigência, duração escolhida (3, 5 ou 10 minutos), reação ao silêncio, pausa, seguimento gerado a partir da resposta.</li>
+        <li>Relatório com nota por parâmetro (incluindo contacto visual) e revisão das respostas; histórico, evolução das notas e "Próximo foco".</li>
         <li>Consentimento, apagar transcrição e apagar conta (RGPD).</li>
       </ul>
     </div>
@@ -190,8 +190,8 @@
     <thead><tr><th style="width:26%">Caso de uso</th><th>Objetivo e fluxo principal</th><th style="width:26%">Requisitos</th></tr></thead>
     <tbody>
       <tr><td>UC-001 Realizar simulação de entrevista (core)</td><td>O entrevistador pergunta com voz e legendas; o utilizador responde por voz numa janela com temporizador; pausa, continua e termina. Alternativas: silêncio prolongado (por nível), fim antecipado, falha da IA (perguntas base), permissões revogadas.</td><td>RF-10 a RF-20</td></tr>
-      <tr><td>UC-002 Configurar oponente de IA</td><td>Cargo, nível de exigência, língua e contexto; perfil e guião gerados; guardar e reutilizar configurações.</td><td>RF-01 a RF-06</td></tr>
-      <tr><td>UC-003 Receber relatório de feedback</td><td>Nota por parâmetro, pontos fortes, a melhorar e próximo passo; exportar; apagar a transcrição.</td><td>RF-30 a RF-36</td></tr>
+      <tr><td>UC-002 Configurar oponente de IA</td><td>Cargo, nível de exigência, língua, contexto e duração (3, 5 ou 10 minutos); perfil e guião gerados; guardar e reutilizar configurações.</td><td>RF-01 a RF-08</td></tr>
+      <tr><td>UC-003 Receber relatório de feedback</td><td>Nota por parâmetro, pontos fortes, a melhorar e próximo passo; rever as respostas; evolução face aos treinos anteriores; treinar o próximo passo ou repetir; exportar; apagar a transcrição.</td><td>RF-30 a RF-39</td></tr>
       <tr><td>UC-004 Gerir conta</td><td>Criar conta (16 anos ou mais), entrar, recuperar a palavra-passe, sair e apagar a conta.</td><td>RF-C01 a RF-C09</td></tr>
       <tr><td>Transversais</td><td>Consentimento e permissões.</td><td>RF-G01, RF-G02</td></tr>
     </tbody>
@@ -222,7 +222,7 @@
   <h1>5. Modelo de domínio</h1>
   <p class="nota">Detalhe: <code>docs/07_modelo_dominio.md</code> (Aula 10), com atributos, multiplicidades e regras de integridade; implementado em <code>mvp/supabase/schema.sql</code>.</p>
   <figure><img class="diag media" src="../docs/modelo_dominio/MD-01.png"><figcaption>Figura 5 - Modelo de domínio (vista geral)</figcaption></figure>
-  <p>Entidades principais: <strong>Utilizador</strong>, <strong>Consentimento</strong>, <strong>Configuração</strong>, <strong>PerfilEntrevistador</strong>, <strong>Sessão</strong>, <strong>Pergunta</strong>, <strong>Resposta</strong>, <strong>ReaçãoSilêncio</strong>, <strong>Relatório</strong>, <strong>AvaliaçãoParâmetro</strong> e <strong>Observação</strong>. Regras relevantes: um utilizador só lê e altera os seus dados (regras de acesso por linha); a nota global é a média das notas por parâmetro; apagar a transcrição remove o texto das respostas mas mantém o relatório; apagar a conta remove tudo.</p>
+  <p>Entidades principais: <strong>Utilizador</strong>, <strong>Consentimento</strong>, <strong>Configuração</strong>, <strong>PerfilEntrevistador</strong>, <strong>Sessão</strong>, <strong>Pergunta</strong>, <strong>Resposta</strong>, <strong>ReaçãoSilêncio</strong>, <strong>Relatório</strong>, <strong>AvaliaçãoParâmetro</strong> e <strong>Observação</strong>. Regras relevantes: um utilizador só lê e altera os seus dados (regras de acesso por linha); a nota global é a média das notas por parâmetro; o tempo da entrevista não passa da duração escolhida (3, 5 ou 10 minutos, no máximo 600 s) e só conta o tempo das respostas, não a fala do entrevistador, o "a pensar", as pausas nem os diálogos (RI04); apagar a transcrição remove o texto das respostas mas mantém o relatório; apagar a conta remove tudo.</p>
 </section>
 
 <!-- ============================ 6 ============================ -->
@@ -261,8 +261,9 @@
   <p class="nota">Código em <code>mvp/</code>; guia em <code>mvp/LEIAME.md</code>; arquitetura e desvios em <code>docs/12_verificacao_mvp.md</code>.</p>
   <h2>Solução implementada</h2>
   <p>Aplicação web para o browser do telemóvel, em HTML, CSS e JavaScript sem dependências, com os quatro casos de uso. A entrevista usa a voz do browser (síntese e reconhecimento), legendas, temporizador, pausa, reação ao silêncio por nível e o botão "Reformular pergunta". O contacto visual é medido no telemóvel com a câmara frontal, sem guardar imagem.</p>
+  <p>O utilizador escolhe a duração no E04 (3, 5 ou 10 minutos; 5 por omissão) e o temporizador conta só o tempo das respostas; o E05 mostra uma estimativa (3 minutos, cerca de 5 perguntas; 5 minutos, cerca de 7; 10 minutos, todas as do guião) e o retrato do entrevistador do peito para cima. No relatório (E07), o utilizador revê cada pergunta com a sua resposta (secção "As tuas respostas"), vê a variação de cada parâmetro face ao treino anterior e pode "Treinar o próximo passo" ou "Repetir esta entrevista". O ecrã inicial (E03) mostra a evolução da nota global dos últimos treinos e as notas por parâmetro do último. A duração aparece no relatório e no histórico.</p>
   <h2>Persistência de dados</h2>
-  <p>Supabase (PostgreSQL com autenticação e regras de acesso por linha), com um modo browser para desenvolvimento. Guardar: conta, consentimento, configurações, sessões, respostas em texto e relatórios. Consultar: ecrã inicial (último treino e próximo foco), histórico e relatórios antigos. Atualizar: reutilizar e alterar configurações. Apagar: transcrição e conta. Se a gravação falhar, a sessão fica numa fila no telemóvel e é enviada quando a ligação volta.</p>
+  <p>Supabase (PostgreSQL com autenticação e regras de acesso por linha), com um modo browser para desenvolvimento. Guardar: conta, consentimento, configurações, sessões, respostas em texto e relatórios. Consultar: ecrã inicial (último treino e próximo foco), histórico e relatórios antigos. A duração fica guardada na configuração (coluna <code>duracao</code>) e a evolução é consultada a partir das sessões e relatórios já guardados. Atualizar: reutilizar e alterar configurações. Apagar: transcrição e conta. Se a gravação falhar, a sessão fica numa fila no telemóvel e é enviada quando a ligação volta.</p>
   <h2>Integração com a IA generativa</h2>
   <table>
     <thead><tr><th style="width:22%">Operação</th><th>Entrada e resultado</th><th style="width:24%">Proteções</th></tr></thead>
@@ -274,6 +275,8 @@
     </tbody>
   </table>
   <p>Modelo: <code>qwen3:8b</code> sem raciocínio, no Ollama do computador do grupo, acedido pela função <code>ia</code> do Supabase através de um túnel. Se a IA falhar, a entrevista continua com perguntas base e o relatório fica "pendente" com "Tentar novamente".</p>
+  <h2>Publicação</h2>
+  <p>Site em <a href="https://getreal-ai-mei.netlify.app">https://getreal-ai-mei.netlify.app</a>, publicado no Netlify com a CLI; o <code>js/config.js</code> é gerado na cópia publicada a partir de variáveis do site, pelo que as chaves ficam fora do repositório. A proteção "Team login" fica só nas pré-visualizações e o selo do Netlify está escondido. Base de dados e autenticação no projeto Supabase <code>getreal-ai</code>, na região eu-west-1 (Irlanda), com a função <code>ia</code> no prompt v8; a IA corre no computador do grupo, acedido por um túnel da Cloudflare protegido por uma palavra secreta. Problema encontrado e corrigido: os projetos novos do Supabase já não dão permissões às tabelas por omissão, e a app não conseguia ler os dados depois de criar a conta; o esquema passou a ter permissões explícitas (quem tem sessão lê e escreve, limitado pelas regras de acesso por linha; nada para o acesso anónimo).</p>
   <h2>Desvios ao desenho</h2>
   <ul>
     <li><strong>Avatar desenhado em vez de vídeo fotorrealista</strong>: custo zero e sem latência de geração de vídeo; mantém-se o modo legendas.</li>
@@ -302,7 +305,7 @@
     </tbody>
   </table>
   <h2>Evolução do prompt</h2>
-  <p>A medição encontrou defeitos que foram corrigidos de forma iterativa, cada um com teste automático: injeção (v5), silêncios que repetiam a pergunta e formas do português do Brasil (v6), silêncios narrados na primeira pessoa e relatório em inglês misturado com português (v7), relatório e seguimento mais curtos para cumprir a latência (v8). Os 97 testes do núcleo da IA, o teste do esquema e os 72 passos do teste de ponta a ponta no browser passam no <code>main</code>.</p>
+  <p>A medição encontrou defeitos que foram corrigidos de forma iterativa, cada um com teste automático: injeção (v5), silêncios que repetiam a pergunta e formas do português do Brasil (v6), silêncios narrados na primeira pessoa e relatório em inglês misturado com português (v7), relatório e seguimento mais curtos para cumprir a latência (v8). Os 97 testes do núcleo da IA e o teste do esquema passam no <code>main</code> (<code>npm run testes</code>); no teste de ponta a ponta no browser, a fase 1 passa com 36 de 36 verificações e a fase 6 com 12 de 12, incluindo a duração, a revisão das respostas e a evolução.</p>
   <h2>Por medir</h2>
   <p>RNF-U01 a RNF-U04 (testes de usabilidade, secção 9); voz, câmara e olhar em telemóveis reais (RNF-C01, RNF-A04, RNF-D05); erro de transcrição (RNF-F07); região UE e limites no Supabase publicado (RNF-P05, RNF-S08).</p>
 </section>
@@ -356,11 +359,11 @@
     <thead><tr><th style="width:13%">Objetivo</th><th style="width:15%">Requisitos</th><th style="width:9%">Caso de uso</th><th style="width:12%">Diagramas</th><th style="width:16%">Entidades</th><th style="width:8%">Ecrãs</th><th>Funcionalidade no MVP</th></tr></thead>
     <tbody>
       <tr><td>O1 Treino realista</td><td>RF-02, RF-04, RF-10 a RF-14, RF-19, RF-20; RNF-Q01</td><td>UC-001, UC-002</td><td>DSS-01, DSS-02a, b, d</td><td>Sessão, Pergunta, ReaçãoSilêncio, Resposta, PerfilEntrevistador</td><td>E04 a E06</td><td>IA real, voz do browser, silêncio por nível; avatar desenhado (desvio)</td></tr>
-      <tr><td>O2 Feedback personalizado</td><td>RF-18, RF-30 a RF-36; RNF-Q02, RNF-Q03, RNF-D04</td><td>UC-003</td><td>DSS-03</td><td>Relatório, AvaliaçãoParâmetro, Observação</td><td>E03, E07</td><td>Relatório gerado e validado; olhar medido no telemóvel</td></tr>
-      <tr><td>O3 Controlo do utilizador</td><td>RF-01 a RF-03, RF-05, RF-06, RF-15 a RF-17</td><td>UC-001, UC-002</td><td>DSS-01, DSS-02b, c</td><td>Configuração</td><td>E04 a E06</td><td>Níveis, língua, pausa, reformular, terminar</td></tr>
+      <tr><td>O2 Feedback personalizado</td><td>RF-18, RF-30 a RF-39; RNF-Q02, RNF-Q03, RNF-D04</td><td>UC-003</td><td>DSS-03</td><td>Relatório, AvaliaçãoParâmetro, Observação</td><td>E03, E07</td><td>Relatório gerado e validado; olhar medido no telemóvel; rever as respostas</td></tr>
+      <tr><td>O3 Controlo do utilizador</td><td>RF-01 a RF-03, RF-05, RF-06, RF-08, RF-15 a RF-17</td><td>UC-001, UC-002</td><td>DSS-01, DSS-02b, c</td><td>Configuração</td><td>E04 a E06</td><td>Níveis, língua, duração, pausa, reformular, terminar</td></tr>
       <tr><td>O4 Privacidade e RGPD</td><td>RF-13, RF-G01, RF-G02, RF-C06, RF-C07, RF-C09; RNF-P, RNF-S</td><td>UC-001, UC-003, UC-004</td><td>DSS-00, DSS-03</td><td>Utilizador, Consentimento, Resposta</td><td>E01, E02, E07, E08, E12</td><td>Conta, consentimento, apagar transcrição e conta, regras por linha</td></tr>
       <tr><td>O5 Latência percebida baixa</td><td>RF-12, RF-20; RNF-D01, RNF-D02</td><td>UC-001</td><td>DSS-02a, DS-C1, DS-C2</td><td>Pergunta (latênciaMs)</td><td>E05, E06</td><td>Animação de espera; guião no início; seguimento 3,1 s (p90)</td></tr>
-      <tr><td>O6 Continuidade do treino</td><td>RF-06, RF-34, RF-35, RF-C01 a RF-C03</td><td>UC-002, UC-003, UC-004</td><td>DSS-01, DSS-03</td><td>Utilizador, Configuração, Sessão, Relatório</td><td>E03, E08 a E10</td><td>Histórico, "Próximo foco", configurações guardadas no Supabase</td></tr>
+      <tr><td>O6 Continuidade do treino</td><td>RF-06, RF-34, RF-35, RF-38, RF-39, RF-C01 a RF-C03</td><td>UC-002, UC-003, UC-004</td><td>DSS-01, DSS-03</td><td>Utilizador, Configuração, Sessão, Relatório</td><td>E03, E08 a E10</td><td>Histórico, evolução, "Próximo foco", treinar o próximo passo, configurações guardadas no Supabase</td></tr>
     </tbody>
   </table>
 </section>
@@ -379,7 +382,7 @@
 <!-- ============================ 12 ============================ -->
 <section class="secao quebra">
   <h1>12. Contribuições de IA e prompts</h1>
-  <p>Ferramenta: <strong>Claude</strong> (Claude Code), com os modelos <strong>Sonnet 5.5</strong> e <strong>Opus 5.5</strong>. Na Fase III houve 55 pedidos registados (registo completo, com o texto integral de cada prompt, em <code>docs/registo_ia.md</code>). A tabela agrupa-os por tarefa; os prompts estão editados quanto à forma. Todo o conteúdo foi revisto pelo grupo e as decisões foram do grupo, como indica a última coluna. Nenhuma chave nem palavra-passe foi dada à IA ou escrita no repositório.</p>
+  <p>Ferramenta: <strong>Claude</strong> (Claude Code), com os modelos <strong>Sonnet 5.5</strong> e <strong>Opus 5.5</strong>. Na Fase III houve 61 pedidos registados (registo completo, com o texto integral de cada prompt, em <code>docs/registo_ia.md</code>). A tabela agrupa-os por tarefa; os prompts estão editados quanto à forma. Todo o conteúdo foi revisto pelo grupo e as decisões foram do grupo, como indica a última coluna. Nenhuma chave nem palavra-passe foi dada à IA ou escrita no repositório.</p>
   <table>
     <thead><tr><th style="width:4%">#</th><th style="width:28%">Prompt</th><th style="width:36%">Contribuição da IA</th><th>Refinamento e decisão do grupo</th></tr></thead>
     <tbody>
@@ -396,7 +399,10 @@
       <tr><td class="num">47-48</td><td class="prompt">"Corrige Q1 a Q3 e o RNF-S07." "Corrige Q4 a Q9."</td><td>Prompts v5 e v6: segunda defesa contra injeção; silêncios, português do Brasil, relatório coerente.</td><td>Aceite depois de nova medição.</td></tr>
       <tr><td class="num">49-50</td><td class="prompt">"A voz está em inglês a falar português." "Odeio o design; encontra referências."</td><td>Correção da voz no Safari; pesquisa de referências e quatro direções visuais.</td><td>O João propôs o redesign "A claro" (a confirmar com o Vasco).</td></tr>
       <tr><td class="num">51-53</td><td class="prompt">"Mede o prompt v6." "Mede a latência." "E se usássemos um modelo mais fraco para o relatório?"</td><td>Defeitos Q10 a Q13 corrigidos (v7, v8); latência medida; modelo mais fraco testado (rápido, mas fraco na qualidade).</td><td>O grupo escolheu encurtar o relatório com o mesmo modelo (v8); RNF-D02 e RNF-D04 cumpridos.</td></tr>
-      <tr><td class="num">54-55</td><td class="prompt">"Analisa o enunciado e prepara uma checklist." "Faz os itens que conseguires sozinho."</td><td>Checklist da entrega, guião da demonstração, diapositivos e este rascunho do relatório.</td><td>O grupo completa os resultados dos testes e o link, e revê o relatório.</td></tr>
+      <tr><td class="num">54-55</td><td class="prompt">"Analisa o enunciado e prepara uma checklist." "Faz os itens que conseguires sozinho."</td><td>Checklist da entrega, guião da demonstração, diapositivos e este rascunho do relatório.</td><td>O grupo completa os resultados dos testes e revê o relatório (o link foi publicado a 3 dez).</td></tr>
+      <tr><td class="num">56-57</td><td class="prompt">"Quero que seja possível alterar a duração da entrevista e rever a imagem do entrevistador no resumo." "3 minutos, cerca de 3 perguntas, parece-me pouco."</td><td>Duração configurável no E04 (3, 5 ou 10 minutos; RF-08), guardada na configuração; retrato do E05 reenquadrado do peito para cima; três opções para o temporizador; RI04 e RF-10 revistos e estimativas de perguntas corrigidas.</td><td>O João escolheu "Tempo só das respostas": o temporizador deixa de contar enquanto o entrevistador fala.</td></tr>
+      <tr><td class="num">58</td><td class="prompt">"Analisa a nossa app e diz o que pode faltar para fazê-la ótima." "Faz todos os pontos." "Divide por agentes para acelerar."</td><td>Análise do início, do relatório e do histórico; implementação com dois subagentes em paralelo (E03 e E07): evolução das notas, variação por parâmetro, "As tuas respostas", "Treinar o próximo passo" e "Repetir esta entrevista" (RF-37 a RF-39).</td><td>O João pediu todos os pontos e a divisão por agentes; reviu o resultado depois dos testes.</td></tr>
+      <tr><td class="num">59-61</td><td class="prompt">"Vamos tratar de publicar a app." "Ao confirmar a conta abre 'Não foi possível carregar os teus dados.'" "Retira o 'powered by Netlify'."</td><td>Publicação no Netlify e no Supabase (eu-west-1), túnel da Cloudflare com palavra secreta e verificações de segurança; diagnóstico e correção das permissões das tabelas; selo do Netlify escondido.</td><td>O João autorizou instalar o <code>cloudflared</code>, fez o login no Netlify e autorizou abrir o endereço principal (sem "Team login"); as chaves e a palavra secreta ficaram fora do repositório.</td></tr>
     </tbody>
   </table>
   <p class="nota">Os números são os das linhas do registo. As linhas 1 a 18 correspondem à Fase II e estão no relatório da Meta 2.</p>
