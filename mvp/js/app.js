@@ -80,10 +80,11 @@
 
   /* Avatar (redesign A claro): figura simples num escritório claro, no lugar do vídeo fotorrealista (sem fotografia) */
   function avatarSVG(mini) {
-    const vb = mini ? '93 40 180 180' : '0 0 366 420';
-    const tam = mini ? 'width="56" height="56"' : 'width="366" height="420"';
+    // mini (E05): enquadramento do peito para cima, como no vídeo do E06, num quadrado de 64 px
+    const vb = mini ? '43 22 280 280' : '0 0 366 420';
+    const tam = mini ? 'width="64" height="64"' : 'width="366" height="420"';
     return '<svg class="avatar" ' + tam + ' viewBox="' + vb + '" role="img" aria-label="Avatar do entrevistador, do peito para cima">' +
-      (mini ? '<rect x="93" y="40" width="180" height="180" fill="#D7DCE1"/>' : '') +
+      (mini ? '<rect x="43" y="22" width="280" height="280" fill="#D7DCE1"/>' : '') +
       '<rect x="236" y="0" width="122" height="230" rx="6" fill="#EEF1F4"/>' +
       '<rect x="243" y="8" width="52" height="214" fill="#F7F9FA"/>' +
       '<rect x="12" y="150" width="90" height="8" fill="#BCC4CC"/>' +
@@ -116,7 +117,14 @@
   function f(ms) { return P.rapido ? Math.round(ms * 0.15) : ms; }
 
   function novoForm() {
-    return { cargo: '', nivel: 'Média', contexto: '', guardar: true, erroCargo: false, vemDeResumo: false };
+    return { cargo: '', nivel: 'Média', duracao: 5, contexto: '', guardar: true, erroCargo: false, vemDeResumo: false };
+  }
+  // Duração da entrevista em minutos (RF-08): 3, 5 ou 10; 5 por omissão e nas configurações antigas
+  const DURACOES = [3, 5, 10];
+  function durMin(c) { const d = c && Number(c.duracao); return DURACOES.indexOf(d) >= 0 ? d : 5; }
+  function durTexto(c) {
+    const d = durMin(c);
+    return d + ' minutos, ' + (d === 3 ? 'cerca de 3 perguntas.' : d === 5 ? 'cerca de 6 perguntas.' : 'todas as perguntas do guião (cerca de 8).');
   }
   function novoAuth(email) {
     return { email: email || '', pw: '', mostrar: false, idade: false, erros: {}, faixa: null, aCarregar: false, enviado: false, novaPw: false };
@@ -206,7 +214,7 @@
     // RNF-P06 e T39: um consentimento dado a outra versão do texto não conta; a aplicação pede-o de novo (E01)
     S.consentimento = d.consentimento && d.consentimento.versao === D.VERSAO_CONSENTIMENTO ? d.consentimento : null;
     S.configs = (d.configuracoes || []).map(function (c) {
-      return { id: c.id, cargo: c.cargo, nivel: c.nivel, contexto: c.contexto || '', perfil: c.perfil };
+      return { id: c.id, cargo: c.cargo, nivel: c.nivel, duracao: durMin(c), contexto: c.contexto || '', perfil: c.perfil };
     });
     S.sessoes = d.sessoes || [];
     S.contaInfo = d.conta || null;
@@ -456,7 +464,7 @@
         '<p class="sec">Faz a primeira entrevista. No fim, o relatório diz-te o que treinar a seguir.</p>' +
         '<ol class="passos-inicio">' +
         '<li><span class="num">1</span>' + ic('user', 18) + '<span>Escolhe o cargo e o estilo do entrevistador</span></li>' +
-        '<li><span class="num">2</span>' + ic('mic', 18) + '<span>Responde em voz alta durante 5 minutos</span></li>' +
+        '<li><span class="num">2</span>' + ic('mic', 18) + '<span>Responde em voz alta durante 3 a 10 minutos</span></li>' +
         '<li><span class="num">3</span>' + ic('file-text', 18) + '<span>Recebe as notas e o próximo foco</span></li>' +
         '</ol></div>';
     }
@@ -501,6 +509,11 @@
       ['Baixa', 'Média', 'Alta'].map(function (n) {
         return '<button role="radio" aria-checked="' + (fm.nivel === n) + '" class="' + (fm.nivel === n ? 'ativo' : '') + '" data-a="nivel" data-arg="' + n + '">' + n + '</button>';
       }).join('') + '</div><p class="sec peq">' + C.niveis[fm.nivel].descricao + '</p></div>';
+    h += '<div class="campo"><span class="legenda-campo" id="legDuracao">Duração</span><div class="segmentos" role="radiogroup" aria-labelledby="legDuracao">' +
+      DURACOES.map(function (d) {
+        const at = durMin(fm) === d;
+        return '<button role="radio" aria-checked="' + at + '" class="' + (at ? 'ativo' : '') + '" data-a="duracao" data-arg="' + d + '">' + d + ' min</button>';
+      }).join('') + '</div><p class="sec peq">Se as perguntas acabarem antes, a entrevista termina mais cedo.</p></div>';
     h += '<div class="campo"><label for="campoContexto">Contexto (opcional)</label>' +
       '<textarea id="campoContexto" class="entrada" rows="3" maxlength="500" data-input="contexto" placeholder="Ex.: Foco em perguntas comportamentais">' + esc(fm.contexto) + '</textarea>' +
       '<p class="sec peq">Não escrevas dados pessoais (nome, contactos, saúde): o contexto é enviado ao serviço de IA.</p>' +
@@ -527,7 +540,7 @@
       '<div class="linha-dado"><dt>Contexto</dt><dd>' + (c.contexto ? esc(c.contexto) : '<span class="sec">Sem contexto</span>') + '</dd></div>' +
       (c.foco ? '<div class="linha-dado" data-estado="foco-da-sessao"><dt>Foco</dt><dd>' + esc(c.foco) + '</dd></div>' : '') +
       (C.emIngles(c) ? '<div class="linha-dado" data-estado="entrevista-em-ingles"><dt>Idioma</dt><dd>Inglês (entrevistador, legendas e relatório)</dd></div>' : '') +
-      '<div class="linha-dado"><dt>Duração</dt><dd>5 minutos</dd></div></dl></div>';
+      '<div class="linha-dado" data-estado="duracao"><dt>Duração</dt><dd>' + durMin(c) + ' minutos</dd></div></dl></div>';
 
     h += '<div class="cartao"><span class="rotulo">O teu entrevistador</span>';
     if (S.perfilEstado === 'carregar') {
@@ -554,7 +567,7 @@
         '<div class="linha-dado"><dt>Estilo</dt><dd>' + esc(p.estilo) + '</dd></div>' +
         '<div class="linha-dado"><dt>Foco</dt><dd>' + esc(p.foco) + '</dd></div>' +
         '<div class="linha-dado"><dt>Perante o silêncio</dt><dd>' + esc(p.reacaoSilencio) + '</dd></div>' +
-        '<div class="linha-dado"><dt>Duração</dt><dd>5 minutos, cerca de 6 perguntas.</dd></div></dl>' +
+        '<div class="linha-dado"><dt>Duração</dt><dd>' + durTexto(c) + '</dd></div></dl>' +
         '<p class="sec peq" data-estado="origem-perfil">' + ic(p.origem === 'gerado por IA' ? 'check' : 'info', 14) + ' ' +
         (p.origem === 'gerado por IA' ? 'Gerado por IA para esta configuração.' : (base ? 'Perguntas base (sem IA).' : 'Conteúdo pré-definido (IA simulada).')) + '</p>';
     }
@@ -852,7 +865,7 @@
         h += '<div class="camada folha-camada" data-a="fecharFolhaFundo"><div class="folha" role="dialog" aria-modal="true" aria-label="Configurações guardadas" data-estado="folha-configuracoes"><div class="pega"></div><h2>Configurações guardadas</h2>' +
           S.configs.map(function (c) {
             return '<div class="cartao item-cfg"><div class="txt"><strong>' + esc(c.cargo) + '</strong>' +
-              '<div class="chips"><span class="chip">' + c.nivel + '</span>' + (c.contexto ? '<span class="chip">' + esc(c.contexto) + '</span>' : '') + '</div>' +
+              '<div class="chips"><span class="chip">' + c.nivel + '</span><span class="chip">' + durMin(c) + ' min</span>' + (c.contexto ? '<span class="chip">' + esc(c.contexto) + '</span>' : '') + '</div>' +
               '<span class="sec peq">Entrevistador: ' + esc(c.perfil ? c.perfil.nome : '-') + '</span></div>' +
               '<button class="btn-peq prim" data-a="usarConfig" data-arg="' + c.id + '" ' + (podeTreinar() ? '' : 'disabled') + '>Usar</button></div>';
           }).join('') + '<button class="btn sec" data-a="fecharFolha">Fechar</button></div></div>';
@@ -1076,7 +1089,7 @@
   function novaEntrevista() {
     const guiao = S.perfil.guiao;
     return {
-      restante: 300, fase: 'ligar', faseT: 0, faseDur: f(1500), faseEst: 0, item: null, chave: null,
+      restante: durMin(S.config) * 60, total: durMin(S.config) * 60, fase: 'ligar', faseT: 0, faseDur: f(1500), faseEst: 0, item: null, chave: null,
       silencios: {}, reformuladas: {}, respostas: 0, pausa: false, encerramento: false,
       modoLegendas: false, modoBase: !!guiao.base, faixa: null, micRevogado: false,
       pendente: null, espera: null, silencioT: 0, calmaT: 0, guiao: guiao,
@@ -1474,8 +1487,8 @@
     const cfgId = S.config.idGuardada || S.config.idSessao || (S.config.idSessao = D.uuid());
     const s = {
       id: D.uuid(), configuracaoId: cfgId,
-      configuracao: { id: cfgId, cargo: S.config.cargo, nivel: S.config.nivel, contexto: S.config.contexto || '', guardada: !!S.config.idGuardada },
-      dataInicio: e.inicio, dataFim: agora(), tempoEntrevista: Math.min(300, Math.round(300 - e.restante)),
+      configuracao: { id: cfgId, cargo: S.config.cargo, nivel: S.config.nivel, duracao: durMin(S.config), contexto: S.config.contexto || '', guardada: !!S.config.idGuardada },
+      dataInicio: e.inicio, dataFim: agora(), tempoEntrevista: Math.min(e.total, Math.round(e.total - e.restante)),
       estado: fim.estado, modo: e.modoBase ? 'perguntas base' : (e.modoLegendas ? 'modo legendas' : 'normal'), motivoFim: fim.motivoFim,
       camaraAtiva: !!e.olhar, transcricaoApagadaEm: null,
       perfil: JSON.parse(JSON.stringify(S.perfil)),                       // RI07: cópia do perfil usado
@@ -1590,13 +1603,13 @@
     if (S.ecra === 'E05') render();
   }
   async function guardarConfiguracao(cfg) {
-    const reg = { id: cfg.idGuardada || D.uuid(), cargo: cfg.cargo, nivel: cfg.nivel, contexto: cfg.contexto, guardada: true, perfil: S.perfil };
+    const reg = { id: cfg.idGuardada || D.uuid(), cargo: cfg.cargo, nivel: cfg.nivel, duracao: durMin(cfg), contexto: cfg.contexto, guardada: true, perfil: S.perfil };
     try {
       const id = await D.guardarConfig(reg);
       reg.id = id || reg.id;
       cfg.idGuardada = reg.id;
       const i = S.configs.findIndex(function (c) { return c.id === reg.id; });
-      const local = { id: reg.id, cargo: reg.cargo, nivel: reg.nivel, contexto: reg.contexto, perfil: reg.perfil };
+      const local = { id: reg.id, cargo: reg.cargo, nivel: reg.nivel, duracao: reg.duracao, contexto: reg.contexto, perfil: reg.perfil };
       if (i >= 0) S.configs[i] = local; else S.configs.unshift(local);
       S.e04Erro = null;
       log('Configuração guardada');
@@ -1720,7 +1733,7 @@
     treinarFoco: function (el, id) {
       const s = S.sessoes.find(function (x) { return x.id === id; });
       const p = focoDe(relUI(s));
-      S.config = { cargo: sCargo(s), nivel: sNivel(s), contexto: (s.configuracao && s.configuracao.contexto) || '', guardar: false, idGuardada: null, foco: C.focos[p.id] };
+      S.config = { cargo: sCargo(s), nivel: sNivel(s), duracao: durMin(s.configuracao), contexto: (s.configuracao && s.configuracao.contexto) || '', guardar: false, idGuardada: null, foco: C.focos[p.id] };
       S.modoBase = false;
       log('Treinar este ponto: ' + C.focos[p.id]);
       gerarPerfilAsync();
@@ -1730,7 +1743,7 @@
     novaEntrevista: function () { S.form = novoForm(); S.e04Erro = null; ir('E04'); },
     usarConfig: function (el, id) {
       const c = S.configs.find(function (x) { return x.id === id; });
-      S.config = { cargo: c.cargo, nivel: c.nivel, contexto: c.contexto, guardar: true, idGuardada: c.id };
+      S.config = { cargo: c.cargo, nivel: c.nivel, duracao: durMin(c), contexto: c.contexto, guardar: true, idGuardada: c.id };
       S.e04Erro = null;
       if (c.perfil && c.perfil.guiao) {                         // reutiliza o perfil guardado, sem nova chamada à IA (DSS-01)
         S.perfil = c.perfil;
@@ -1743,6 +1756,7 @@
     /* E04 */
     escolherSugestao: function (el, s) { S.form.cargo = s; S.form.erroCargo = false; S.sugestoesAbertas = false; render(); },
     nivel: function (el, n) { S.form.nivel = n; render(); },
+    duracao: function (el, d) { S.form.duracao = durMin({ duracao: d }); render(); },
     chipContexto: function (el, c) {
       const atual = S.form.contexto.trim();
       if (atual.indexOf(c) < 0) S.form.contexto = (atual ? atual + '; ' + c : c).slice(0, 500);
@@ -1764,7 +1778,7 @@
     tentarGuardarConfig: async function () { await guardarConfiguracao(S.config); render(); },
     /* E05 */
     editarConfig: function () {
-      S.form = { cargo: S.config.cargo, nivel: S.config.nivel, contexto: S.config.contexto, guardar: S.config.guardar, erroCargo: false, vemDeResumo: true };
+      S.form = { cargo: S.config.cargo, nivel: S.config.nivel, duracao: durMin(S.config), contexto: S.config.contexto, guardar: S.config.guardar, erroCargo: false, vemDeResumo: true };
       S.e04Erro = null;
       ir('E04');
     },
@@ -1945,9 +1959,9 @@
     const fm = S.form;
     S.e04Erro = null;
     const idAnterior = fm.vemDeResumo && S.config ? S.config.idGuardada : null;
-    S.config = { cargo: fm.cargo.trim(), nivel: fm.nivel, contexto: fm.contexto.trim(), guardar: fm.guardar, idGuardada: idAnterior };
+    S.config = { cargo: fm.cargo.trim(), nivel: fm.nivel, duracao: durMin(fm), contexto: fm.contexto.trim(), guardar: fm.guardar, idGuardada: idAnterior };
     S.modoBase = false;
-    log('Configuração: ' + S.config.cargo + ' · ' + S.config.nivel + (S.config.contexto ? ' · ' + S.config.contexto : ''));
+    log('Configuração: ' + S.config.cargo + ' · ' + S.config.nivel + ' · ' + durMin(S.config) + ' min' + (S.config.contexto ? ' · ' + S.config.contexto : ''));
     gerarPerfilAsync();
     if (fm.vemDeResumo) {
       S.pilha.pop();

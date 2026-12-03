@@ -106,7 +106,8 @@ Testes:
 | RF-05 Editar e gerar de novo | E05 "Editar" | Revisão (mesmo código do protótipo) | Implementado |
 | RF-06 Guardar e reutilizar sem nova geração | `guardar_configuracao`; "Usar" reutiliza o perfil e o guião guardados | e2e fase 1, SQL | Cumprido |
 | RF-07 Tentar de novo ou perguntas base | E05 estado "perfil indisponível" | e2e fases 3 e 5 | Cumprido |
-| RF-10 Sessão de 5 minutos | Temporizador de 300 s (RI04) | e2e fase 1 | Cumprido |
+| RF-08 Duração configurável | Escolha de 3, 5 ou 10 minutos no E04, guardada na configuração | e2e fase 1 | Cumprido |
+| RF-10 Sessão com a duração escolhida | Temporizador de 180, 300 ou 600 s (RI04) | e2e fase 1 | Cumprido |
 | RF-11 Avatar com vídeo e voz, legendas | Avatar desenhado e voz do browser; legendas | e2e (legendas) | Desvio |
 | RF-12 Animação de espera, temporizador parado | Estado "a pensar" | e2e (fases) | Cumprido |
 | RF-13 Resposta por voz transcrita | Reconhecimento de voz do browser; resposta escrita como alternativa | e2e (escrita); voz por testar no telemóvel | Implementado |

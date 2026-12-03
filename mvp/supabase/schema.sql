@@ -59,6 +59,7 @@ create table public.configuracao (
   utilizador_id   uuid not null default public.meu_utilizador() references public.utilizador (id) on delete cascade,
   cargo           text not null check (char_length(btrim(cargo)) between 2 and 80),            -- RI01
   nivel           text not null check (nivel in ('Baixa', 'Média', 'Alta')),                  -- RI02
+  duracao         smallint not null default 5 check (duracao in (3, 5, 10)),                  -- RF-08: minutos
   contexto        text check (contexto is null or char_length(contexto) <= 500),              -- RI01
   guardada        boolean not null default true,                                              -- RI18
   data_criacao    timestamptz not null default now(),
@@ -72,7 +73,7 @@ create table public.sessao (
   data_inicio            timestamptz not null,
   data_fim               timestamptz,
   duracao_prevista       integer not null default 300,
-  tempo_entrevista       integer not null default 0 check (tempo_entrevista between 0 and 300),   -- RI04
+  tempo_entrevista       integer not null default 0 check (tempo_entrevista between 0 and 600),   -- RI04 (até 10 minutos)
   estado                 text not null check (estado in ('em curso', 'em pausa', 'terminada', 'terminada antes do fim', 'interrompida')),
   modo                   text not null default 'normal' check (modo in ('normal', 'perguntas base', 'modo legendas')),
   motivo_fim             text check (motivo_fim in ('tempo esgotado', 'terminada pelo utilizador', 'falha de serviço')),
@@ -304,11 +305,12 @@ declare
   v_id uuid := coalesce(nullif(dados->>'id', '')::uuid, gen_random_uuid());
   v_perfil jsonb := dados->'perfil';
 begin
-  insert into configuracao (id, cargo, nivel, contexto, guardada, data_ultimo_uso)
-  values (v_id, btrim(dados->>'cargo'), dados->>'nivel', nullif(btrim(coalesce(dados->>'contexto', '')), ''),
+  insert into configuracao (id, cargo, nivel, duracao, contexto, guardada, data_ultimo_uso)
+  values (v_id, btrim(dados->>'cargo'), dados->>'nivel', coalesce((dados->>'duracao')::smallint, 5),
+          nullif(btrim(coalesce(dados->>'contexto', '')), ''),
           coalesce((dados->>'guardada')::boolean, true), now())
   on conflict (id) do update
-    set cargo = excluded.cargo, nivel = excluded.nivel, contexto = excluded.contexto,
+    set cargo = excluded.cargo, nivel = excluded.nivel, duracao = excluded.duracao, contexto = excluded.contexto,
         guardada = excluded.guardada, data_ultimo_uso = now();
 
   if v_perfil is not null and jsonb_typeof(v_perfil) = 'object' then
@@ -386,8 +388,8 @@ begin
 
   -- RI18: uma configuração não guardada existe só ligada à sua sessão
   if v_cfg_id is not null and not exists (select 1 from configuracao where id = v_cfg_id) and v_cfg is not null then
-    insert into configuracao (id, cargo, nivel, contexto, guardada, data_ultimo_uso)
-    values (v_cfg_id, btrim(v_cfg->>'cargo'), v_cfg->>'nivel', nullif(btrim(coalesce(v_cfg->>'contexto', '')), ''),
+    insert into configuracao (id, cargo, nivel, duracao, contexto, guardada, data_ultimo_uso)
+    values (v_cfg_id, btrim(v_cfg->>'cargo'), v_cfg->>'nivel', coalesce((v_cfg->>'duracao')::smallint, 5), nullif(btrim(coalesce(v_cfg->>'contexto', '')), ''),
             coalesce((v_cfg->>'guardada')::boolean, false), now());
   elsif v_cfg_id is not null then
     update configuracao set data_ultimo_uso = now() where id = v_cfg_id;
@@ -395,7 +397,7 @@ begin
 
   insert into sessao (id, configuracao_id, data_inicio, data_fim, tempo_entrevista, estado, modo, motivo_fim, camara_ativa, transcricao_apagada_em)
   values (v_sessao, v_cfg_id, (dados->>'dataInicio')::timestamptz, (dados->>'dataFim')::timestamptz,
-          least(300, greatest(0, coalesce((dados->>'tempoEntrevista')::int, 0))), dados->>'estado',
+          least(600, greatest(0, coalesce((dados->>'tempoEntrevista')::int, 0))), dados->>'estado',
           coalesce(dados->>'modo', 'normal'), dados->>'motivoFim', coalesce((dados->>'camaraAtiva')::boolean, false),
           (dados->>'transcricaoApagadaEm')::timestamptz);   -- a transcrição pode ter sido apagada enquanto estava na fila
 
@@ -462,7 +464,7 @@ language sql stable security invoker set search_path = public as $$
   select jsonb_build_object(
     'id', s.id,
     'configuracaoId', s.configuracao_id,
-    'configuracao', (select jsonb_build_object('id', c.id, 'cargo', c.cargo, 'nivel', c.nivel, 'contexto', c.contexto, 'guardada', c.guardada)
+    'configuracao', (select jsonb_build_object('id', c.id, 'cargo', c.cargo, 'nivel', c.nivel, 'duracao', c.duracao, 'contexto', c.contexto, 'guardada', c.guardada)
                        from configuracao c where c.id = s.configuracao_id),
     'dataInicio', s.data_inicio, 'dataFim', s.data_fim, 'tempoEntrevista', s.tempo_entrevista,
     'estado', s.estado, 'modo', s.modo, 'motivoFim', s.motivo_fim, 'camaraAtiva', s.camara_ativa,
@@ -501,7 +503,7 @@ language sql stable security invoker set search_path = public as $$
     'consentimento', (select jsonb_build_object('versao', c.versao_texto, 'dataAceitacao', c.data_aceitacao)
                         from consentimento c where c.data_revogacao is null order by c.data_aceitacao desc limit 1),
     'configuracoes', coalesce((select jsonb_agg(jsonb_build_object(
-        'id', c.id, 'cargo', c.cargo, 'nivel', c.nivel, 'contexto', coalesce(c.contexto, ''),
+        'id', c.id, 'cargo', c.cargo, 'nivel', c.nivel, 'duracao', c.duracao, 'contexto', coalesce(c.contexto, ''),
         'perfil', (select jsonb_build_object('nome', p.nome, 'funcao', p.funcao, 'empresa', p.empresa, 'estilo', p.estilo,
                             'foco', p.foco, 'reacaoSilencio', p.reacao_silencio, 'origem', p.origem, 'guiao', p.guiao)
                      from perfil_entrevistador p where p.configuracao_id = c.id))
