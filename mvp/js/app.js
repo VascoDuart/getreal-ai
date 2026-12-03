@@ -786,7 +786,7 @@
       // O cartão abre a sessão ao toque; para teclado e leitor de ecrã, o botão é o título (sem botões dentro de botões)
       h += '<div class="cartao item-sessao" data-a="abrirSessao" data-arg="' + s.id + '">' +
         '<div class="cartao-top"><button class="abrir-sessao" data-a="abrirSessao" data-arg="' + s.id + '" aria-label="Abrir a sessão de ' + sData(s) + '"><strong>' + sData(s) + '</strong></button>' + direita + '</div>' +
-        '<span class="meta">' + esc(sCargo(s)) + ' · ' + sNivel(s) + ' · ' + sDuracao(s) + '</span>' + etiqueta +
+        '<span class="meta">' + esc(sCargo(s)) + ' · ' + sNivel(s) + ' · Duração ' + sDuracao(s) + '</span>' + etiqueta +
         (acoes ? '<div class="acoes">' + acoes + '</div>' : '') + '</div>';
     });
     h += '</div>';
