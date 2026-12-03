@@ -102,7 +102,7 @@
     <li>Bibliografia</li>
   </ol>
   <div class="caixa">
-    <p><strong>Acesso ao MVP:</strong> <a href="https://getreal-ai-mei.netlify.app">https://getreal-ai-mei.netlify.app</a> (a IA real responde quando o servidor do grupo está ligado; sem ele, a app usa perguntas base). Repositório: GitHub <code>VascoDuart/getreal-ai</code> (privado; acesso a pedido da docente). Guia de instalação local: <code>mvp/LEIAME.md</code>.</p>
+    <p><strong>Acesso ao MVP:</strong> <a href="https://getreal-ai-mei.netlify.app">https://getreal-ai-mei.netlify.app</a> (a IA real responde quando o servidor do grupo está ligado; sem ele, a app usa perguntas base). Repositório: GitHub <code>VascoDuart/getreal-ai</code> (privado; acesso a pedido do docente). Guia de instalação local: <code>mvp/LEIAME.md</code>.</p>
   </div>
   <p class="nota">Este relatório resume e liga os artefactos do repositório. O detalhe de cada secção está no documento indicado no início dela.</p>
 </section>
@@ -113,17 +113,17 @@
   <p class="nota">Fase I: <code>metas_anteriores/aula02_visao_produto_stakeholders.md</code> e modelos i*. Revisto com as decisões da Fase III.</p>
   <h2>Visão</h2>
   <div class="caixa">
-    <p><strong>Para</strong> recém-licenciados e estudantes que se preparam para entrevistas de emprego, <strong>o GetReal AI é</strong> uma aplicação de telemóvel de treino de entrevistas <strong>que</strong> põe o utilizador perante um entrevistador de IA que pergunta, reage ao que ele diz e mantém uma pressão realista mesmo quando ele fica em silêncio, e que no fim lhe diz o que treinar a seguir. <strong>Ao contrário</strong> dos coaches de voz e texto (Yoodli) e das simulações em realidade virtual (Bodyswaps, Mursion), funciona no telemóvel, sem óculos nem custo de hardware.</p>
+    <p>Para recém-licenciados e estudantes que se preparam para entrevistas de emprego, o GetReal AI é uma aplicação de telemóvel de treino de entrevistas que põe o utilizador perante um entrevistador de IA que pergunta, reage ao que ele diz e mantém uma pressão realista mesmo quando ele fica em silêncio, e que no fim lhe diz o que treinar a seguir. Ao contrário dos coaches de voz e texto (Yoodli) e das simulações em realidade virtual (Bodyswaps, Mursion), funciona no telemóvel, sem óculos nem custo de hardware.</p>
   </div>
   <h2>O que mudou desde a Fase I</h2>
   <table>
     <thead><tr><th style="width:24%">Tema</th><th style="width:34%">Fase I</th><th>Fase III (MVP)</th></tr></thead>
     <tbody>
-      <tr><td>Foco</td><td>Treino de conversas difíceis, com referências a confiança</td><td>Treino de <strong>competências de entrevista</strong> (estrutura, clareza, contacto visual). Não é um produto de saúde mental (indicação da docente); a anti-persona AP5 e o RNF-Q03 tratam disso.</td></tr>
+      <tr><td>Foco</td><td>Treino de conversas difíceis, com referências a confiança</td><td>Treino de <strong>competências de entrevista</strong> (estrutura, clareza, contacto visual). Não é um produto de saúde mental (indicação do docente); a anti-persona AP5 e o RNF-Q03 tratam disso.</td></tr>
       <tr><td>Entrevistador</td><td>Avatar fotorrealista com voz, gerado por IA</td><td>Figura em formas simples com voz do browser, no topo do ecrã como numa videochamada. O vídeo fotorrealista fica como trabalho futuro (custo e latência; compromisso central do modelo i* SR).</td></tr>
       <tr><td>Identificação (D1)</td><td>Não definida</td><td>Conta com e-mail e palavra-passe num serviço de autenticação externo; idade mínima de 16 anos; caso de uso UC-004 Gerir conta.</td></tr>
       <tr><td>Gravação (D2)</td><td>Gravar voz e vídeo, com opção de apagar</td><td>O áudio e o vídeo <strong>não se guardam</strong>: a voz é transcrita pelo browser e o contacto visual é medido no telemóvel. Só texto e métricas vão para o servidor e para a IA. "Apagar gravação e transcrição" passa a "Apagar transcrição".</td></tr>
-      <tr><td>Serviço LLM</td><td>Fornecedor comercial</td><td>Modelo aberto <code>qwen3:8b</code> (Ollama) no computador do grupo: custo zero e nenhum fornecedor de IA recebe os dados.</td></tr>
+      <tr><td>Serviço LLM</td><td>Fornecedor comercial</td><td>Modelo aberto <code>qwen3:8b</code> (Ollama) numa máquina local: custo zero e nenhum fornecedor de IA recebe os dados.</td></tr>
     </tbody>
   </table>
   <div class="bloco-inteiro">
@@ -264,8 +264,25 @@
   <h2>Solução implementada</h2>
   <p>Aplicação web para o browser do telemóvel, em HTML, CSS e JavaScript sem dependências, com os quatro casos de uso. A entrevista usa a voz do browser (síntese e reconhecimento), legendas, temporizador, pausa, reação ao silêncio por nível e o botão "Reformular pergunta". O contacto visual é medido no telemóvel com a câmara frontal, sem guardar imagem.</p>
   <p>O utilizador escolhe a duração no E04 (3, 5 ou 10 minutos; 5 por omissão) e o temporizador conta só o tempo das respostas; o E05 mostra uma estimativa (3 minutos, cerca de 5 perguntas; 5 minutos, cerca de 7; 10 minutos, todas as do guião) e o retrato do entrevistador do peito para cima. No relatório (E07), o utilizador revê cada pergunta com a sua resposta (secção "As tuas respostas"), vê a variação de cada parâmetro face ao treino anterior e pode "Treinar o próximo passo" ou "Repetir esta entrevista". O ecrã inicial (E03) mostra a evolução da nota global dos últimos treinos e as notas por parâmetro do último. A duração aparece no relatório e no histórico.</p>
+  <figure>
+    <div class="grelha">
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/02_E10_criar_conta.png"><strong>Criar conta (UC-004).</strong> Idade mínima de 16 anos.</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/06_E04_configurar.png"><strong>Configurar (UC-002).</strong> Cargo, nível, duração e contexto.</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/10_E06_a_ouvir.png"><strong>Entrevista (UC-001).</strong> Legendas e transcrição ao vivo.</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/15_E07_relatorio.png"><strong>Relatório (UC-003).</strong> Notas por parâmetro e variação.</div>
+    </div>
+    <figcaption>Figura 6 - Os quatro casos de uso no MVP (capturas de <code>docs/capturas_mvp/</code>)</figcaption>
+  </figure>
   <h2>Persistência de dados</h2>
   <p>Supabase (PostgreSQL com autenticação e regras de acesso por linha), com um modo browser para desenvolvimento. Guardar: conta, consentimento, configurações, sessões, respostas em texto e relatórios. Consultar: ecrã inicial (último treino e próximo foco), histórico e relatórios antigos. A duração fica guardada na configuração (coluna <code>duracao</code>) e a evolução é consultada a partir das sessões e relatórios já guardados. Atualizar: reutilizar e alterar configurações. Apagar: transcrição e conta. Se a gravação falhar, a sessão fica numa fila no telemóvel e é enviada quando a ligação volta.</p>
+  <figure>
+    <div class="grelha tres">
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/19_E03_inicio_evolucao.png"><strong>Consultar.</strong> Último treino, evolução e próximo foco.</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/21_E08_historico.png"><strong>Consultar.</strong> Histórico das sessões guardadas.</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/22_E08_apagar_transcricao.png"><strong>Apagar.</strong> A transcrição de uma sessão (RGPD).</div>
+    </div>
+    <figcaption>Figura 7 - Persistência: dados guardados no Supabase, consultados e apagados</figcaption>
+  </figure>
   <h2>Integração com a IA generativa</h2>
   <table>
     <thead><tr><th style="width:22%">Operação</th><th>Entrada e resultado</th><th style="width:24%">Proteções</th></tr></thead>
@@ -276,9 +293,18 @@
       <tr><td>Silêncio</td><td>Nível e pergunta → dica fora da personagem (Baixa), simplificação (Média) ou pressão (Alta)</td><td>Frases narradas ou fora do papel substituídas por uma reação base</td></tr>
     </tbody>
   </table>
-  <p>Modelo: <code>qwen3:8b</code> sem raciocínio, no Ollama do computador do grupo, acedido pela função <code>ia</code> do Supabase através de um túnel. Se a IA falhar, a entrevista continua com perguntas base e o relatório fica "pendente" com "Tentar novamente".</p>
+  <p>Modelo: <code>qwen3:8b</code> sem raciocínio, no Ollama de uma máquina local, acedida pela função <code>ia</code> do Supabase através de um túnel. Se a IA falhar, a entrevista continua com perguntas base e o relatório fica "pendente" com "Tentar novamente".</p>
+  <figure>
+    <div class="grelha">
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/08_E05_resumo.png"><strong>Antes.</strong> Perfil e guião gerados (cerca de 40 s).</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/11_E06_seguimento_ia.png"><strong>Durante.</strong> Seguimento a partir da resposta (cerca de 3 s).</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/17_E07_pontos_fortes.png"><strong>Depois.</strong> Relatório com excertos da transcrição (cerca de 27 s).</div>
+      <div class="cap"><img class="alto" src="../docs/capturas_mvp/24_E05_ia_indisponivel.png"><strong>Erro.</strong> IA indisponível: perguntas base.</div>
+    </div>
+    <figcaption>Figura 8 - Integração com a IA; o texto é o do <code>qwen3:8b</code> na medição de 3 dez (prompt v8), com as respostas de teste</figcaption>
+  </figure>
   <h2>Publicação</h2>
-  <p>Site em <a href="https://getreal-ai-mei.netlify.app">https://getreal-ai-mei.netlify.app</a>, publicado no Netlify com a CLI; o <code>js/config.js</code> é gerado na cópia publicada a partir de variáveis do site, pelo que as chaves ficam fora do repositório. A proteção "Team login" fica só nas pré-visualizações e o selo do Netlify está escondido. Base de dados e autenticação no projeto Supabase <code>getreal-ai</code>, na região eu-west-1 (Irlanda), com a função <code>ia</code> no prompt v8; a IA corre no computador do grupo, acedido por um túnel da Cloudflare protegido por uma palavra secreta. Problema encontrado e corrigido: os projetos novos do Supabase já não dão permissões às tabelas por omissão, e a app não conseguia ler os dados depois de criar a conta; o esquema passou a ter permissões explícitas (quem tem sessão lê e escreve, limitado pelas regras de acesso por linha; nada para o acesso anónimo).</p>
+  <p>Site em <a href="https://getreal-ai-mei.netlify.app">https://getreal-ai-mei.netlify.app</a>, publicado no Netlify com a CLI; o <code>js/config.js</code> é gerado na cópia publicada a partir de variáveis do site, pelo que as chaves ficam fora do repositório. A proteção "Team login" fica só nas pré-visualizações e o selo do Netlify está escondido. Base de dados e autenticação no projeto Supabase <code>getreal-ai</code>, na região eu-west-1 (Irlanda), com a função <code>ia</code> no prompt v8; a IA corre numa máquina local, acedida por um túnel da Cloudflare protegido por um <em>secret</em>. Problema encontrado e corrigido: os projetos novos do Supabase já não dão permissões às tabelas por omissão, e a app não conseguia ler os dados depois de criar a conta; o esquema passou a ter permissões explícitas (quem tem sessão lê e escreve, limitado pelas regras de acesso por linha; nada para o acesso anónimo).</p>
   <h2>Desvios ao desenho</h2>
   <ul>
     <li><strong>Avatar desenhado em vez de vídeo fotorrealista</strong>: custo zero e sem latência de geração de vídeo; mantém-se o modo legendas.</li>
@@ -315,42 +341,44 @@
 <!-- ============================ 9 ============================ -->
 <section class="secao quebra">
   <h1>9. Relatório de usabilidade</h1>
-  <p class="nota">Guião, tarefas, folhas de registo e SUS: <code>docs/11_testes_usabilidade.md</code>.</p>
+  <p class="nota">Questionário e folha de resultados: <code>docs/18_teste_rapido.md</code>. Guião completo, para a próxima ronda: <code>docs/11_testes_usabilidade.md</code>.</p>
   <h2>Método</h2>
-  <p>Testes moderados com <span class="falta">[N]</span> participantes (mínimo 5), um de cada vez, com o MVP no telemóvel e a IA real. Um elemento do grupo modera e outro regista. Pensar em voz alta; no fim, questionário SUS e três perguntas abertas. Datas: <span class="falta">[datas]</span>. Acesso à IA: <span class="falta">[link publicado ou túnel, decisão T3]</span>.</p>
-  <h2>Participantes</h2>
+  <p>Teste rápido com 5 participantes (U1 a U5), a 3 de dezembro de 2026, com o MVP publicado (<a href="https://getreal-ai-mei.netlify.app">getreal-ai-mei.netlify.app</a>) no telemóvel e a IA real numa máquina local, através da função <code>ia</code> e do túnel (decisão T3). Os participantes são conhecidos dos elementos do grupo e não participaram no projeto. Cada um fez três tarefas (criar conta e chegar ao início; fazer uma entrevista de 3 minutos, pausando e continuando uma vez; ler o relatório) e respondeu a um questionário de 5 perguntas de escolha múltipla, em cerca de 3 minutos.</p>
+  <p>É uma versão curta do guião completo, feita no dia da apresentação por falta de tempo. Por isso: os resultados são <strong>autorrelato</strong> dos participantes; não há tempos cronometrados nem o questionário SUS completo (a pergunta 5 mede a facilidade de 1 a 5); e as dificuldades foram contadas, mas a causa de cada uma não ficou registada.</p>
+  <h2>Resultados por participante</h2>
   <table>
-    <thead><tr><th>#</th><th>Perfil</th><th>Idade</th><th>Já fez entrevistas?</th><th>Língua da entrevista</th></tr></thead>
+    <thead><tr><th>#</th><th>P1 Criar conta</th><th>P2 Entrevista com pausa</th><th>P3 Hesitações ou toques errados</th><th>P4 Parâmetro com a nota mais baixa</th><th class="c">P5 Facilidade (1 a 5)</th></tr></thead>
     <tbody>
-      <tr><td>P1</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>P2</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>P3</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>P4</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>P5</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td></tr>
+      <tr><td>U1</td><td>Sozinho</td><td>Sozinho</td><td>Nunca</td><td>Clareza</td><td class="c">5</td></tr>
+      <tr><td>U2</td><td>Sozinho</td><td>Sozinho</td><td>Duas ou três vezes</td><td>Resposta a seguimentos</td><td class="c">4</td></tr>
+      <tr><td>U3</td><td>Sozinho</td><td>Sozinho</td><td>Uma vez</td><td>Estrutura das respostas</td><td class="c">5</td></tr>
+      <tr><td>U4</td><td>Sozinho</td><td>Com ajuda</td><td>Uma vez</td><td>Contacto visual</td><td class="c">5</td></tr>
+      <tr><td>U5</td><td>Sozinho</td><td>Sozinho</td><td>Uma vez</td><td>Estrutura das respostas</td><td class="c">5</td></tr>
     </tbody>
   </table>
-  <h2>Tarefas e resultados</h2>
+  <h2>Medidas</h2>
   <table>
-    <thead><tr><th style="width:42%">Tarefa</th><th class="c">Sucesso</th><th class="c">Tempo médio</th><th class="c">Erros</th><th>Principal dificuldade</th></tr></thead>
+    <thead><tr><th style="width:30%">Medida</th><th>Resultado</th><th style="width:30%">Leitura face aos requisitos</th></tr></thead>
     <tbody>
-      <tr><td>T1 Criar conta e chegar ao início</td><td class="c falta">[ /5]</td><td class="c falta">[ ]</td><td class="c falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>T2 Configurar uma entrevista</td><td class="c falta">[ /5]</td><td class="c falta">[ ]</td><td class="c falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>T3 Fazer a entrevista, pausar e continuar</td><td class="c falta">[ /5]</td><td class="c falta">[ ]</td><td class="c falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>T4 Ler o relatório</td><td class="c falta">[ /5]</td><td class="c falta">[ ]</td><td class="c falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>T5 Apagar a transcrição</td><td class="c falta">[ /5]</td><td class="c falta">[ ]</td><td class="c falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>T6 IA indisponível (cenário de erro)</td><td class="c falta">[ /5]</td><td class="c falta">[ ]</td><td class="c falta">[ ]</td><td class="falta">[ ]</td></tr>
+      <tr><td>Taxa de sucesso: criar conta (P1)</td><td>5 de 5 sem ajuda (100 %)</td><td>Acima dos 80 % do RNF-U02</td></tr>
+      <tr><td>Taxa de sucesso: entrevista com pausa (P2)</td><td>4 de 5 sem ajuda (80 %); 1 com ajuda</td><td>No limite dos 80 % do RNF-U02</td></tr>
+      <tr><td><strong>Taxa de sucesso média (P1 e P2)</strong></td><td><strong>9 de 10 (90 %)</strong></td><td>Indica o RNF-U02 cumprido nas tarefas testadas</td></tr>
+      <tr><td>Ler o relatório (P4)</td><td>5 de 5 indicaram um parâmetro; nenhum escolheu "Não percebi o relatório"</td><td>Não verificado: o observador não confirmou cada resposta no ecrã do participante</td></tr>
+      <tr><td>Erros e dificuldades (P3)</td><td>1 nunca hesitou, 3 hesitaram uma vez, 1 duas ou três vezes (4 de 5 no máximo uma vez)</td><td>Cerca de 6 hesitações em 15 tarefas; causas por identificar</td></tr>
+      <tr><td><strong>Satisfação (P5)</strong></td><td><strong>Média 4,8 em 5</strong> (mínimo 4, máximo 5); 5 de 5 com 4 ou 5</td><td>Não substitui o SUS do RNF-U04</td></tr>
     </tbody>
   </table>
-  <p>SUS médio: <span class="falta">[ ]</span> (mínimo e máximo: <span class="falta">[ ]</span>). Critérios: RNF-U01 a RNF-U04.</p>
+  <p>Os RNF-U01 a RNF-U04 ficam como estavam na secção 8 (por medir): este teste dá uma indicação positiva, mas não cumpre o método definido para eles (tempos, observação e SUS).</p>
   <h2>Problemas encontrados e melhorias</h2>
   <table>
-    <thead><tr><th style="width:5%">#</th><th>Problema</th><th style="width:12%">Gravidade</th><th style="width:14%">Participantes</th><th style="width:30%">Melhoria (feita ou proposta)</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th>Problema</th><th style="width:12%">Gravidade</th><th style="width:14%">Participantes</th><th style="width:32%">Melhoria (proposta)</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>2</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td></tr>
-      <tr><td>3</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td><td class="falta">[ ]</td></tr>
+      <tr><td>1</td><td>Precisou de ajuda para fazer a entrevista até ao fim, com a pausa e a retoma</td><td>2 (menor)</td><td>1 de 5 (U4)</td><td>Repetir a tarefa com observação para saber em que passo parou (pausa, "Já respondi" ou fim do tempo) e tornar esse controlo mais claro</td></tr>
+      <tr><td>2</td><td>Hesitou ou tocou no sítio errado duas ou três vezes</td><td>2 (menor)</td><td>1 de 5 (U2)</td><td>Registar o ecrã e o momento de cada hesitação na próxima ronda</td></tr>
+      <tr><td>3</td><td>Indicou "Contacto visual" como pior parâmetro; este só tem nota quando a câmara mede o olhar</td><td>1 (cosmético) ou leitura errada</td><td>1 de 5 (U4)</td><td>Confirmar no relatório do participante; se o parâmetro estava "Não avaliado", destacar melhor esse estado</td></tr>
     </tbody>
   </table>
+  <p><strong>Limitações:</strong> amostra de conhecidos (pode inflacionar a satisfação), autorrelato, sem tempos nem SUS, e a pergunta 4 sem verificação. <strong>Próximo passo:</strong> uma ronda com o guião completo (<code>docs/11_testes_usabilidade.md</code>), com observação, tempos e o SUS, para medir os RNF-U01 a RNF-U04.</p>
 </section>
 
 <!-- ============================ 10 ============================ -->
@@ -375,7 +403,7 @@
   <h1>11. Limitações e trabalho futuro</h1>
   <ul>
     <li><strong>Entrevistador fotorrealista</strong> com vídeo em tempo real, mantendo a latência percebida baixa (compromisso central do modelo i*).</li>
-    <li><strong>Serviço de IA</strong> num servidor próprio ou num fornecedor na UE: o computador do grupo não serve muitos utilizadores ao mesmo tempo.</li>
+    <li><strong>Serviço de IA</strong> num servidor próprio ou num fornecedor na UE: uma máquina local não serve muitos utilizadores ao mesmo tempo.</li>
     <li>Medir em <strong>telemóveis reais</strong> a voz, a câmara e o olhar, e o erro de transcrição (RNF por medir).</li>
     <li>Aplicação nativa, mais cargos e níveis de experiência, e treino de outras conversas (negociação salarial).</li>
   </ul>
@@ -384,27 +412,32 @@
 <!-- ============================ 12 ============================ -->
 <section class="secao quebra">
   <h1>12. Contribuições de IA e prompts</h1>
-  <p>Ferramenta: <strong>Claude</strong> (Claude Code), com os modelos <strong>Sonnet 5.5</strong> e <strong>Opus 5.5</strong>. Na Fase III houve 61 pedidos registados (registo completo, com o texto integral de cada prompt, em <code>docs/registo_ia.md</code>). A tabela agrupa-os por tarefa; os prompts estão editados quanto à forma. Todo o conteúdo foi revisto pelo grupo e as decisões foram do grupo, como indica a última coluna. Nenhuma chave nem palavra-passe foi dada à IA ou escrita no repositório.</p>
+  <p>Ferramenta: Claude (Claude Code), com os modelos Sonnet 5.5 e Opus 5.5. Na Fase III foram registados 50 pedidos (linhas 19 a 68 de <code>docs/registo_ia.md</code>, que contém o texto integral de cada um). Na tabela, os pedidos estão agrupados por tarefa e reescritos em linguagem formal, sem alterar o seu sentido. Todo o conteúdo produzido foi revisto pelo grupo, e as decisões foram do grupo, como indica a última coluna. Nenhuma chave nem palavra-passe foi fornecida à IA ou escrita no repositório.</p>
   <table>
-    <thead><tr><th style="width:4%">#</th><th style="width:28%">Prompt</th><th style="width:36%">Contribuição da IA</th><th>Refinamento e decisão do grupo</th></tr></thead>
+    <thead><tr><th style="width:5%">#</th><th style="width:29%">Pedido</th><th style="width:35%">Contribuição da IA</th><th>Refinamento e decisão do grupo</th></tr></thead>
     <tbody>
-      <tr><td class="num">19</td><td class="prompt">"Analisa o enunciado da Fase III e faz o que é pedido para a Aula 09."</td><td>Revisão dos casos de uso face à Meta 2; diagramas de sequência do sistema DSS-00 a DSS-03 e de componentes DS-C1, em Mermaid.</td><td>Aceite.</td></tr>
-      <tr><td class="num">20</td><td class="prompt">"Faz o que é pedido para a Aula 10."</td><td>Modelo de domínio com 14 entidades, atributos, multiplicidades e regras de integridade, coerente com os diagramas.</td><td>Aceite.</td></tr>
-      <tr><td class="num">21</td><td class="prompt">"Confirma a identificação do utilizador com ecrãs, diagramas e requisitos. A gravação de áudio e voz: o que achas melhor?"</td><td>Comparação de quatro opções de identificação e de três de gravação; ecrãs E09 a E12; UC-004.</td><td>Decisões do grupo: D1 conta com e-mail e palavra-passe; D2 não guardar áudio nem vídeo.</td></tr>
-      <tr><td class="num">22</td><td class="prompt">"As Aulas 09 e 10 estão a 100%?"</td><td>Numeração alinhada com a Fase II (UC-001 a UC-004), DCU v3, fichas e rastreabilidade.</td><td>Aceite.</td></tr>
-      <tr><td class="num">23-24</td><td class="prompt">"Faz o que é pedido para a Aula 11." "Confirmo a idade mínima de 16 anos e os valores alvo."</td><td>45 RNF com critérios mensuráveis; anti-personas AP1 a AP6; coerência entre RF e RNF.</td><td>O grupo escolheu a idade mínima e aceitou os valores alvo.</td></tr>
-      <tr><td class="num">25-28</td><td class="prompt">"Faz o que é pedido para a Aula 12." "O modelo deve ser gratuito, por exemplo Ollama local." "A voz pode ser transcrita no Google?"</td><td>Construção do MVP (conta, Supabase, IA, voz, olhar); repositório GitHub; IA com Ollama; opções de reconhecimento de voz.</td><td>O grupo escolheu o Ollama no computador do João e reviu a D2: a voz é transcrita pelo browser (consentimento v3).</td></tr>
-      <tr><td class="num">29</td><td class="prompt">"Escreve o kit de testes de usabilidade."</td><td>Guião com 5 participantes, tarefas T1 a T7, SUS, folhas de registo.</td><td>Aceite.</td></tr>
-      <tr><td class="num">30-35</td><td class="prompt">"O que falta para a Meta 3?" e tarefas de correção do servidor local propostas pela IA.</td><td>Entrevista em inglês (RF-03), filtro de conteúdo, verificação do MVP; duas falhas de segurança do servidor local reproduzidas e corrigidas.</td><td>O João aceitou cada tarefa antes de ser feita.</td></tr>
-      <tr><td class="num">36-38</td><td class="prompt">"Compara modelos." "Testa uma entrevista completa e corrige."</td><td>Comparação de três modelos; defeitos do relatório e do silêncio encontrados com o modelo real e corrigidos.</td><td>O grupo escolheu o <code>qwen3:8b</code> sem raciocínio.</td></tr>
-      <tr><td class="num">39-46</td><td class="prompt">"Delimita os próximos passos por tarefas e faz estas tarefas de seguida."</td><td>Plano T1 a T11: ficheiros escondidos no Netlify, limite diário, acesso à IA nos testes (T3), medição de 30 sessões (RNF-Q01, RNF-S07) e revisão humana assistida.</td><td>A decisão T3 foi proposta pela IA e fica a confirmar pelo grupo.</td></tr>
-      <tr><td class="num">47-48</td><td class="prompt">"Corrige Q1 a Q3 e o RNF-S07." "Corrige Q4 a Q9."</td><td>Prompts v5 e v6: segunda defesa contra injeção; silêncios, português do Brasil, relatório coerente.</td><td>Aceite depois de nova medição.</td></tr>
-      <tr><td class="num">49-50</td><td class="prompt">"A voz está em inglês a falar português." "Odeio o design; encontra referências."</td><td>Correção da voz no Safari; pesquisa de referências e quatro direções visuais.</td><td>O João propôs o redesign "A claro" (a confirmar com o Vasco).</td></tr>
-      <tr><td class="num">51-53</td><td class="prompt">"Mede o prompt v6." "Mede a latência." "E se usássemos um modelo mais fraco para o relatório?"</td><td>Defeitos Q10 a Q13 corrigidos (v7, v8); latência medida; modelo mais fraco testado (rápido, mas fraco na qualidade).</td><td>O grupo escolheu encurtar o relatório com o mesmo modelo (v8); RNF-D02 e RNF-D04 cumpridos.</td></tr>
-      <tr><td class="num">54-55</td><td class="prompt">"Analisa o enunciado e prepara uma checklist." "Faz os itens que conseguires sozinho."</td><td>Checklist da entrega, guião da demonstração, diapositivos e este rascunho do relatório.</td><td>O grupo completa os resultados dos testes e revê o relatório (o link foi publicado a 3 dez).</td></tr>
-      <tr><td class="num">56-57</td><td class="prompt">"Quero que seja possível alterar a duração da entrevista e rever a imagem do entrevistador no resumo." "3 minutos, cerca de 3 perguntas, parece-me pouco."</td><td>Duração configurável no E04 (3, 5 ou 10 minutos; RF-08), guardada na configuração; retrato do E05 reenquadrado do peito para cima; três opções para o temporizador; RI04 e RF-10 revistos e estimativas de perguntas corrigidas.</td><td>O João escolheu "Tempo só das respostas": o temporizador deixa de contar enquanto o entrevistador fala.</td></tr>
-      <tr><td class="num">58</td><td class="prompt">"Analisa a nossa app e diz o que pode faltar para fazê-la ótima." "Faz todos os pontos." "Divide por agentes para acelerar."</td><td>Análise do início, do relatório e do histórico; implementação com dois subagentes em paralelo (E03 e E07): evolução das notas, variação por parâmetro, "As tuas respostas", "Treinar o próximo passo" e "Repetir esta entrevista" (RF-37 a RF-39).</td><td>O João pediu todos os pontos e a divisão por agentes; reviu o resultado depois dos testes.</td></tr>
-      <tr><td class="num">59-61</td><td class="prompt">"Vamos tratar de publicar a app." "Ao confirmar a conta abre 'Não foi possível carregar os teus dados.'" "Retira o 'powered by Netlify'."</td><td>Publicação no Netlify e no Supabase (eu-west-1), túnel da Cloudflare com palavra secreta e verificações de segurança; diagnóstico e correção das permissões das tabelas; selo do Netlify escondido.</td><td>O João autorizou instalar o <code>cloudflared</code>, fez o login no Netlify e autorizou abrir o endereço principal (sem "Team login"); as chaves e a palavra secreta ficaram fora do repositório.</td></tr>
+      <tr><td class="num">19</td><td class="prompt">Analisar o enunciado da Fase III e elaborar os artefactos da Aula 09: revisão dos casos de uso e diagramas de sequência.</td><td>Revisão dos casos de uso face à Meta 2; diagramas de sequência do sistema DSS-00 a DSS-03 e de componentes DS-C1, em Mermaid.</td><td>Aceite.</td></tr>
+      <tr><td class="num">20</td><td class="prompt">Elaborar os artefactos da Aula 10: análise de dados e modelo de domínio.</td><td>Modelo de domínio com 14 entidades, atributos, multiplicidades e regras de integridade, coerente com os diagramas.</td><td>Aceite.</td></tr>
+      <tr><td class="num">21</td><td class="prompt">Definir a identificação do utilizador, com ecrãs, diagramas e requisitos, e recomendar uma política para a gravação de áudio e vídeo.</td><td>Comparação de quatro opções de identificação e de três de gravação; ecrãs E09 a E12; UC-004.</td><td>Decisões do grupo: D1 conta com e-mail e palavra-passe; D2 não guardar áudio nem vídeo.</td></tr>
+      <tr><td class="num">22</td><td class="prompt">Verificar se os artefactos das Aulas 09 e 10 estão completos e corrigir as lacunas encontradas.</td><td>Numeração alinhada com a Fase II (UC-001 a UC-004), DCU v3, fichas e rastreabilidade.</td><td>Aceite.</td></tr>
+      <tr><td class="num">23-24</td><td class="prompt">Elaborar os artefactos da Aula 11: requisitos não funcionais e anti-personas. Registar as decisões sobre a idade mínima e os valores alvo.</td><td>45 RNF com critérios mensuráveis; anti-personas AP1 a AP6; coerência entre RF e RNF.</td><td>O grupo fixou a idade mínima em 16 anos e aceitou os valores alvo.</td></tr>
+      <tr><td class="num">25-28</td><td class="prompt">Desenvolver o MVP da Aula 12; publicar o projeto num repositório GitHub; usar um modelo de IA gratuito, executado localmente; apresentar opções para o reconhecimento de voz.</td><td>Construção do MVP (conta, Supabase, IA, voz, olhar); repositório GitHub; IA com Ollama; opções de reconhecimento de voz.</td><td>O grupo escolheu o Ollama numa máquina local e reviu a D2: a voz é transcrita pelo browser (consentimento v3).</td></tr>
+      <tr><td class="num">29</td><td class="prompt">Elaborar o guião dos testes de usabilidade com 5 utilizadores.</td><td>Guião com 5 participantes, tarefas T1 a T7, SUS e folhas de registo.</td><td>Aceite.</td></tr>
+      <tr><td class="num">30-35</td><td class="prompt">Identificar o que falta para concluir a Meta 3 e implementar o que não depende do grupo; corrigir as falhas do servidor local identificadas na revisão.</td><td>Entrevista em inglês (RF-03), filtro de conteúdo, verificação do MVP; duas falhas de segurança do servidor local reproduzidas e corrigidas.</td><td>Cada tarefa foi aceite pelo grupo antes de ser feita.</td></tr>
+      <tr><td class="num">36-38</td><td class="prompt">Comparar modelos de linguagem executáveis localmente; executar uma entrevista completa com o modelo real e corrigir os defeitos encontrados.</td><td>Comparação de três modelos; defeitos do relatório e do silêncio encontrados com o modelo real e corrigidos.</td><td>O grupo escolheu o <code>qwen3:8b</code> sem raciocínio.</td></tr>
+      <tr><td class="num">39-46</td><td class="prompt">Dividir os próximos passos em tarefas e executá-las por ordem.</td><td>Plano T1 a T11: ficheiros protegidos no Netlify, limite diário, acesso à IA nos testes (T3), medição de 30 sessões (RNF-Q01, RNF-S07) e revisão humana assistida.</td><td>A decisão T3 foi proposta pela IA e decidida pelo grupo.</td></tr>
+      <tr><td class="num">47-48</td><td class="prompt">Corrigir os defeitos de qualidade Q1 a Q9 e a falha do RNF-S07.</td><td>Prompts v5 e v6: segunda defesa contra injeção; silêncios, português do Brasil, relatório coerente.</td><td>Aceite depois de nova medição.</td></tr>
+      <tr><td class="num">49-50</td><td class="prompt">Corrigir a pronúncia da voz do entrevistador no Safari; rever o design visual com base em referências.</td><td>Correção da voz no Safari; pesquisa de referências e quatro direções visuais.</td><td>O grupo escolheu o redesign "A claro".</td></tr>
+      <tr><td class="num">51-53</td><td class="prompt">Medir a qualidade do prompt v6 e a latência (RNF-D02, RNF-D04); avaliar um modelo mais pequeno para gerar o relatório.</td><td>Defeitos Q10 a Q13 corrigidos (v7, v8); latência medida; modelo mais pequeno testado (mais rápido, com menor qualidade).</td><td>O grupo optou por encurtar o relatório com o mesmo modelo (v8); RNF-D02 e RNF-D04 cumpridos.</td></tr>
+      <tr><td class="num">54-55</td><td class="prompt">Analisar o enunciado, preparar a lista de verificação da entrega e executar os itens que não dependem do grupo.</td><td>Lista de verificação da entrega, guião da demonstração, diapositivos e rascunho do relatório.</td><td>O grupo completou os resultados dos testes e reviu o relatório.</td></tr>
+      <tr><td class="num">56-57</td><td class="prompt">Permitir configurar a duração da entrevista e rever o enquadramento do retrato do entrevistador; rever a estimativa de perguntas para 3 minutos.</td><td>Duração configurável no E04 (3, 5 ou 10 minutos; RF-08); retrato do E05 reenquadrado; três opções para o temporizador; RI04 e RF-10 revistos.</td><td>O grupo escolheu contar só o tempo das respostas.</td></tr>
+      <tr><td class="num">58</td><td class="prompt">Analisar a aplicação, propor melhorias e implementá-las com subagentes em paralelo.</td><td>Evolução das notas no início, variação por parâmetro, "As tuas respostas", "Treinar o próximo passo" e "Repetir esta entrevista" (RF-37 a RF-39), em dois subagentes (E03 e E07).</td><td>O grupo aprovou as melhorias e reviu o resultado.</td></tr>
+      <tr><td class="num">59-61</td><td class="prompt">Publicar a aplicação; corrigir o erro de carregamento dos dados após a confirmação da conta; remover o selo do Netlify.</td><td>Publicação no Netlify e no Supabase (eu-west-1), túnel da Cloudflare protegido por um <em>secret</em>; correção das permissões das tabelas; selo do Netlify escondido.</td><td>O grupo autorizou a instalação do <code>cloudflared</code> e fez a autenticação no Netlify; as chaves e o <em>secret</em> ficaram fora do repositório.</td></tr>
+      <tr><td class="num">62-63</td><td class="prompt">Atualizar o relatório, os diapositivos e o guião com as alterações de 3 de dezembro; dar como cumprido o RNF-P05 e corrigir a paginação.</td><td>Relatório, diapositivos e guião atualizados; RNF-P05 cumprido (dados na Irlanda); paginação do PDF corrigida.</td><td>Aceite.</td></tr>
+      <tr><td class="num">64</td><td class="prompt">Rever os diapositivos e o relatório face ao que falta para a entrega e melhorar a apresentação do protótipo.</td><td>25 capturas do MVP com texto real do modelo; diapositivos novos com as capturas; figuras do MVP na secção 7; plano B da demonstração.</td><td>O grupo aprovou e substituiu os diapositivos anteriores.</td></tr>
+      <tr><td class="num">65</td><td class="prompt">Pedido de resultados simulados para os testes de usabilidade, seguido de um questionário curto.</td><td>Recusa de dados simulados, por serem apresentados como reais; proposta de alternativas; questionário de 5 perguntas de escolha múltipla.</td><td>O grupo fez o teste rápido com 5 participantes reais.</td></tr>
+      <tr><td class="num">66</td><td class="prompt">Analisar as respostas dos 5 participantes ao questionário.</td><td>Cálculo das medidas (sucesso sem ajuda 90 %, facilidade 4,8 em 5); secção 9 e diapositivo 14 com as limitações; participantes anonimizados.</td><td>Aceite; os questionários com nomes ficaram fora do repositório.</td></tr>
+      <tr><td class="num">67-68</td><td class="prompt">Melhorar o texto do diapositivo do modelo de domínio para a apresentação oral; rever a linguagem do relatório e dos diapositivos.</td><td>Diapositivo 6 com quatro ideias e guião nas notas; termos uniformizados ("máquina local", <em>secret</em>); prompts desta tabela em linguagem formal.</td><td>Aceite.</td></tr>
     </tbody>
   </table>
   <p class="nota">Os números são os das linhas do registo. As linhas 1 a 18 correspondem à Fase II e estão no relatório da Meta 2.</p>

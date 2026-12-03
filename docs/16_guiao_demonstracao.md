@@ -26,7 +26,10 @@ Link publicado: **https://getreal-ai-mei.netlify.app** (Netlify; conta e dados n
    ```
 6. Abrir o link publicado no telemóvel (ou no Chrome com a vista de telemóvel, 390 x 844). Para o cenário de erro com o painel do facilitador, ter também `http://localhost:8080/?painel=1` aberto noutro separador (modo local, com os mesmos ecrãs).
 7. Ter a conta de demonstração já criada, com **pelo menos duas sessões com relatório** (o cartão "Evolução" do início só mostra o gráfico a partir da segunda) e **uma configuração guardada**. Fazer as duas sessões no ensaio, com 3 minutos.
-8. Plano B: capturas de ecrã de uma sessão completa com a IA real (início com evolução, perfil, entrevista, relatório com "As tuas respostas") numa pasta à mão, para o caso de a IA ou a rede falharem.
+8. Plano B, em duas camadas, para o caso de a IA, o túnel ou a rede falharem:
+   - **Vídeo gravado** (a fazer no ensaio, no computador do João): uma entrevista completa de 3 minutos com a IA real, do E03 ao relatório, com som. No Mac: `Cmd + Shift + 5` > "Gravar a parte selecionada" sobre a janela do Chrome na vista de telemóvel; ou a gravação de ecrã do próprio telemóvel. Guardar o ficheiro no ambiente de trabalho e testá-lo no projetor.
+   - **Capturas já prontas** em `docs/capturas_mvp/` (25 ecrãs, texto real do `qwen3:8b` da medição de 3 dez): início com evolução, configurar, perfil, entrevista a falar e a ouvir, seguimento, silêncio, relatório, "As tuas respostas", histórico, conta e o cenário de erro. Os diapositivos 3, 7, 8 e 10 já as mostram.
+   - Se a demonstração ao vivo falhar a meio: dizer o que falhou (é um cenário de erro real), mostrar que a app passa às perguntas base e continuar com o vídeo.
 
 ## 2. Percurso da demonstração
 

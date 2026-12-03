@@ -10,7 +10,7 @@ O enunciado pede que a apresentação demonstre cinco pontos e inclua um cenári
 - [x] MVP funcional em `mvp/` com UC-001 a UC-004 (entrevista, configuração, relatório, conta).
 - [x] PR #20 (prompt v8, latência) integrado no `main`.
 - [ ] Ensaio completo da demonstração no computador do João: Ollama com `qwen3:8b` carregado antes, Mac ligado à corrente, o `carval` fechado por completo, servidor local ou site publicado a responder. Responsável: João.
-- [~] Plano B se a IA falhar: perguntas base (implementado). Falta guardar capturas de uma sessão com IA real (no ensaio).
+- [~] Plano B se a IA falhar: perguntas base (implementado) e 25 capturas do MVP com texto real do modelo em `docs/capturas_mvp/` (3 dez). Falta gravar o vídeo de uma sessão com a IA real (no ensaio).
 - [x] Guião da demonstração com tempos, percurso e perguntas prováveis: `docs/16_guiao_demonstracao.md`.
 
 ### A2. Persistência de dados (guardar, consultar e atualizar)
@@ -29,7 +29,7 @@ O enunciado pede que a apresentação demonstre cinco pontos e inclua um cenári
 
 ### A5. Usabilidade (testes com utilizadores, problemas e melhorias)
 - [x] Guião, tarefas T1 a T7, SUS e folhas de registo (`docs/11_testes_usabilidade.md`).
-- [ ] **Fazer os testes com 5 participantes** (mínimo do enunciado): taxa de sucesso por tarefa, erros, dificuldades e SUS. Responsável: grupo.
+- [~] Teste rápido com 5 participantes feito a 3 dez (`docs/18_teste_rapido.md`): sucesso sem ajuda 90 %, facilidade 4,8 em 5, hesitações contadas. Autorrelato, sem tempos nem SUS; o guião completo fica para uma próxima ronda.
 - [ ] Preencher o Anexo C de `docs/11_testes_usabilidade.md` (resultados consolidados).
 - [ ] Escolher 2 ou 3 problemas encontrados e, se houver tempo, corrigir um pequeno para mostrar como melhoria introduzida.
 - [~] Diapositivo "Usabilidade" com o método; faltam os números (marcados com [__]).
@@ -39,6 +39,7 @@ O enunciado pede que a apresentação demonstre cinco pontos e inclua um cenári
 - [~] Escolhido (falha da IA pelo painel do facilitador, perguntas base; guião, secção 2). Falta ensaiá-lo.
 
 ### A7. Diapositivos
+- [x] Versão nova em `apresentacao/GetReal_AI_Apresentacao_Fase_III.pptx` e `.pdf` (3 dez): 17 diapositivos com capturas do MVP, letra de pelo menos 13 pt, gráfico do estado dos RNF e código QR do link. Gerador: `apresentacao/gerar_diapositivos.js`. Falta: os números da usabilidade (diapositivo 14, campos a tracejado laranja).
 - [x] 17 diapositivos publicados como artefacto, com a estrutura proposta: problema e personas (1), MVP e casos de uso (1), arquitetura e diagramas de sequência (1), modelo de domínio e persistência (1), demonstração (6 a 8 minutos), RNF e medições (1), anti-personas (1), usabilidade (1 a 2), utilização de IA (1), limitações e trabalho futuro (1).
 - [x] Estilo do mockup (fundo escuro, acento `#2EC4B6`, Figtree). O deck descarrega-se em .pptx ou PDF para entregar no Moodle.
 
