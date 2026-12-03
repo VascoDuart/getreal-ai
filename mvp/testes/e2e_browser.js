@@ -96,6 +96,9 @@ export async function fase1() {
   await clicar('button[data-a="iniciarEntrevista"]');
   ok(await ecra('E06'), 'E05 > E06');
   ok(S().ent.total === 600 && S().ent.restante > 590, 'RF-10: temporizador com a duração escolhida (10 min)');
+  await ate(() => S().ent.fase === 'falar', 5000);
+  const r0 = S().ent.restante; await espera(150);
+  ok(S().ent.fase !== 'falar' || S().ent.restante === r0, 'RI04: o tempo não conta enquanto o entrevistador fala');
   const respostas = {
     P1: 'Acabei a licenciatura em engenharia informática e fiz um projeto final em equipa com uma aplicação web.',
     P2: 'Gosto de trabalhar em equipas pequenas e quero aprender com programadores mais experientes.',

@@ -106,7 +106,7 @@ Tipos: `texto`, `inteiro`, `decimal`, `booleano`, `data e hora`, `duração` (se
 | RI01 | O cargo é obrigatório, com 2 a 80 caracteres. O contexto, se existir, tem no máximo 500 caracteres. | Configuração | E04 ("Indica o cargo para continuar") e servidor |
 | RI02 | O nível de agressividade tem de ser Baixa, Média ou Alta. | Configuração | E04 e servidor |
 | RI03 | Só se cria uma sessão se o utilizador tiver um consentimento ativo (sem dataRevogação) na versão atual do texto e o microfone autorizado. | Sessão, Consentimento | Início da sessão (DSS-00) |
-| RI04 | O tempo de entrevista não passa da duração escolhida na configuração (3, 5 ou 10 minutos; no máximo 600 segundos). O tempo "a pensar", as pausas e os diálogos não contam. | Sessão | Temporizador da aplicação |
+| RI04 | O tempo de entrevista não passa da duração escolhida na configuração (3, 5 ou 10 minutos; no máximo 600 segundos). Só conta o tempo das respostas: o tempo "a pensar", a fala do entrevistador, as pausas e os diálogos não contam. | Sessão | Temporizador da aplicação |
 | RI05 | Transições de estado permitidas: em curso para em pausa e de volta; em curso ou em pausa para terminada, terminada antes do fim ou interrompida. Os três estados finais não mudam. | Sessão | Aplicação e servidor |
 | RI06 | dataFim existe se e só se a sessão estiver num estado final, e é posterior a dataInício. | Sessão | Servidor |
 | RI07 | A sessão guarda uma cópia do perfil usado. Editar ou regenerar a configuração depois não altera sessões passadas nem os seus relatórios. | Sessão, Perfil | Criação da sessão |

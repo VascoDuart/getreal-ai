@@ -124,7 +124,7 @@
   function durMin(c) { const d = c && Number(c.duracao); return DURACOES.indexOf(d) >= 0 ? d : 5; }
   function durTexto(c) {
     const d = durMin(c);
-    return d + ' minutos, ' + (d === 3 ? 'cerca de 3 perguntas.' : d === 5 ? 'cerca de 6 perguntas.' : 'todas as perguntas do guião (cerca de 8).');
+    return d + ' minutos de respostas, ' + (d === 3 ? 'cerca de 5 perguntas.' : d === 5 ? 'cerca de 7 perguntas.' : 'todas as perguntas do guião, com tempo para respostas longas.');
   }
   function novoAuth(email) {
     return { email: email || '', pw: '', mostrar: false, idade: false, erros: {}, faixa: null, aCarregar: false, enviado: false, novaPw: false };
@@ -513,7 +513,7 @@
       DURACOES.map(function (d) {
         const at = durMin(fm) === d;
         return '<button role="radio" aria-checked="' + at + '" class="' + (at ? 'ativo' : '') + '" data-a="duracao" data-arg="' + d + '">' + d + ' min</button>';
-      }).join('') + '</div><p class="sec peq">Se as perguntas acabarem antes, a entrevista termina mais cedo.</p></div>';
+      }).join('') + '</div><p class="sec peq">Conta só o tempo das tuas respostas. Se as perguntas acabarem antes, a entrevista termina mais cedo.</p></div>';
     h += '<div class="campo"><label for="campoContexto">Contexto (opcional)</label>' +
       '<textarea id="campoContexto" class="entrada" rows="3" maxlength="500" data-input="contexto" placeholder="Ex.: Foco em perguntas comportamentais">' + esc(fm.contexto) + '</textarea>' +
       '<p class="sec peq">Não escrevas dados pessoais (nome, contactos, saúde): o contexto é enviado ao serviço de IA.</p>' +
@@ -1246,9 +1246,8 @@
         e.faseT += dt;
         if (e.faseT >= e.faseDur) falar({ tipo: 'abertura', texto: e.guiao.itens.abertura.texto, rotulo: 'LEGENDAS', origem: e.guiao.itens.abertura.origem });
         break;
-      case 'falar':
+      case 'falar':                                              // o tempo do entrevistador a falar não conta (RI04)
         e.faseT += dt;
-        descontar(dt);
         if (e.faseT >= e.faseDur) { if (e.tts) VOZ.calar(); fimFala(); }
         else atualizarLegenda(e);
         break;
