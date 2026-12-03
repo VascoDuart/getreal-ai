@@ -160,7 +160,7 @@ A verificação de todos os requisitos (funcionais e não funcionais) está em `
 | Fala perante o silêncio (nível Média simplifica a pergunta atual) | `node testes/teste_silencio.mjs` | 9 de 9 |
 | Função `ia` do Supabase (devolve a entrevista quando o perfil não é gerado) | `node testes/teste_funcao_ia.mjs` (Node 23.6 ou superior) | 10 de 10 |
 | Ficheiros publicados no Netlify (só `index.html`, `css/` e `js/`) | `node testes/teste_netlify.mjs` | 29 de 29 |
-| Ponta a ponta no browser (5 fases, mais a medição dos RNF) | `node servidor-local.mjs --ia-teste --porta 8081`, abrir `http://localhost:8081/?rapido=1&semvoz=1` e correr `testes/e2e_browser.js` na consola (instruções no ficheiro) | 65 de 65; 10 ecrãs sem violações de acessibilidade |
+| Ponta a ponta no browser (5 fases, mais a medição dos RNF) | `node servidor-local.mjs --ia-teste --porta 8081`, abrir `http://localhost:8081/?rapido=1&semvoz=1` e correr `testes/e2e_browser.js` na consola (instruções no ficheiro) | 65 de 65, mais 7 de 7 na fase 6 (entrevista até ao fim, corrida depois da fase 1); 10 ecrãs sem violações de acessibilidade |
 
 `testes/e2e.mjs` faz o mesmo com Playwright, mas neste computador o Chrome lançado pela linha de comandos não abre ligações; correr noutro computador.
 

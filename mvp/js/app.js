@@ -1366,7 +1366,7 @@
   }
   function seguirDepoisDaResposta() {
     const e = S.ent;
-    if (e.item.tipo === 'fecho' || e.chave === '8') { pensarEntao(itemDespedida()); return; }
+    if (e.item.tipo === 'fecho' || e.chave === '8') { relatorioCedo(); pensarEntao(itemDespedida()); return; }
     if (e.encerramento) { pensarEntao(pergunta('8')); return; }
     const prox = proxima(false);
     // Seguimento adaptado à resposta (gerarPergunta): só com IA real e fora do modo de perguntas base
@@ -1499,6 +1499,31 @@
   }
 
   /* ---------- Geração do relatório (analisarSessão, DSS-03) ---------- */
+  function dadosRelatorio(s) {
+    return {
+      cargo: sCargo(s), nivel: sNivel(s), olharMedido: olharMedido(s), idioma: s.perfil && s.perfil.guiao && s.perfil.guiao.idioma === 'en' ? 'en' : 'pt',
+      // A despedida não tem resposta nem conta para o relatório; sem ela, os dados pedidos durante a despedida são os mesmos do fim
+      perguntas: s.perguntas.filter(function (p) { return p.tipo !== 'despedida'; }).map(function (p) {
+        return {
+          codigo: p.codigo, tipo: p.tipo, texto: p.texto, reformulada: !!p.textoReformulado, silencios: p.reacoes.length,
+          resposta: p.resposta ? p.resposta.texto : null, duracaoSegundos: p.resposta ? p.resposta.duracaoSegundos : null,
+          percentagemOlhar: p.resposta ? p.resposta.percentagemOlhar : null
+        };
+      })
+    };
+  }
+  /* RNF-D04 (medição de 3 dez): o pedido do relatório parte quando acaba a resposta ao fecho, enquanto o
+     entrevistador se despede; gerarRelatorio usa este pedido se os dados forem os mesmos */
+  function relatorioCedo() {
+    const e = S.ent;
+    S.relCedo = null;
+    if (!e.respostas) return;
+    const dados = dadosRelatorio({ configuracao: { cargo: S.config.cargo, nivel: S.config.nivel }, camaraAtiva: !!e.olhar, perfil: S.perfil, perguntas: e.perguntas });
+    const pedido = IA.gerarRelatorio(dados);
+    pedido.catch(function () {});
+    S.relCedo = { chave: JSON.stringify(dados), pedido: pedido };
+    log('Relatório pedido durante a despedida');
+  }
   async function gerarRelatorio(s, silencioso) {
     if (s.aGerar) return;
     s.aGerar = true;
@@ -1508,19 +1533,12 @@
     if (!silencioso && visivel()) render();
     const anim = setInterval(function () { if (s.passo < 2) { s.passo += 1; if (visivel()) render(); } }, f(2500));
     const tentativas = ((s.relatorio && s.relatorio.tentativas) || 0) + 1;
-    const olhar = olharMedido(s);
     let rel;
     try {
-      const r = await IA.gerarRelatorio({
-        cargo: sCargo(s), nivel: sNivel(s), olharMedido: olhar, idioma: s.perfil && s.perfil.guiao && s.perfil.guiao.idioma === 'en' ? 'en' : 'pt',
-        perguntas: s.perguntas.map(function (p) {
-          return {
-            codigo: p.codigo, tipo: p.tipo, texto: p.texto, reformulada: !!p.textoReformulado, silencios: p.reacoes.length,
-            resposta: p.resposta ? p.resposta.texto : null, duracaoSegundos: p.resposta ? p.resposta.duracaoSegundos : null,
-            percentagemOlhar: p.resposta ? p.resposta.percentagemOlhar : null
-          };
-        })
-      });
+      const dados = dadosRelatorio(s);
+      const cedo = S.relCedo;
+      S.relCedo = null;
+      const r = await (cedo && cedo.chave === JSON.stringify(dados) ? cedo.pedido : IA.gerarRelatorio(dados));
       rel = {
         estado: 'gerado', notaGlobal: calcularNotaGlobal(r.resultado.parametros), proximoPasso: r.resultado.proximoPasso,
         tentativas: tentativas, modeloIA: r.modelo, versaoPrompt: r.versaoPrompt,

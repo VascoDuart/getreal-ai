@@ -9,7 +9,7 @@
  * alternativa opcional (clienteAnthropic). O cliente é criado por quem chama (Deno ou Node) e passado a tratarPedido.
  */
 
-export const VERSAO_PROMPT = 'v7-2026-12-03';
+export const VERSAO_PROMPT = 'v8-2026-12-03';
 export const MODELO_PADRAO = 'claude-opus-5-5';   // só usado com GETREAL_IA=anthropic
 
 export const CORS = {
@@ -46,7 +46,7 @@ const objFala = {
   properties: { texto: { type: 'string' }, reformulacao: { type: 'string' } }
 };
 const listaObservacoes = {
-  type: 'array', minItems: 2, maxItems: 3,
+  type: 'array', minItems: 2, maxItems: 2,
   items: { type: 'object', additionalProperties: false, required: ['texto', 'excerto'], properties: { texto: { type: 'string' }, excerto: { type: 'string' } } }
 };
 const ESQUEMAS = {
@@ -77,7 +77,7 @@ const ESQUEMAS = {
       }
     }
   },
-  seguimento: objFala,
+  seguimento: { type: 'object', additionalProperties: false, required: ['texto'], properties: { texto: { type: 'string' } } },
   relatorio: {
     type: 'object', additionalProperties: false, required: ['parametros', 'pontosFortes', 'aMelhorar', 'proximoPasso'],
     properties: {
@@ -196,8 +196,8 @@ function pedidoSeguimento(d) {
     'Pergunta feita: ' + pergunta,
     'Resposta do candidato (transcrição automática, pode ter erros): ' + dados(resposta) + (limpa.removido ? ' ' + AVISO_REMOVIDO : ''),
     '',
-    'Regras: o seguimento aprofunda um ponto concreto da resposta (por exemplo o resultado, o papel do candidato ou o que faria de diferente); se a resposta for vaga ou curta, pede um exemplo concreto; pode começar com uma só palavra de transição (' + (en ? '"I see.", "Right."' : '"Percebo.", "Certo."') + '); no máximo 2 frases e 250 caracteres. A reformulação diz o mesmo de forma mais simples e começa por "Claro." ou "Com certeza.".',
-    en ? 'Idioma: a entrevista é em inglês. Escreve o seguimento e a reformulação em inglês britânico formal (a reformulação começa por "Of course." ou "Sure.").' : ''
+    'Regras: o seguimento aprofunda um ponto concreto da resposta (por exemplo o resultado, o papel do candidato ou o que faria de diferente); se a resposta for vaga ou curta, pede um exemplo concreto; pode começar com uma só palavra de transição (' + (en ? '"I see.", "Right."' : '"Percebo.", "Certo."') + '); no máximo 2 frases e 200 caracteres.',
+    en ? 'Idioma: a entrevista é em inglês. Escreve o seguimento em inglês britânico formal.' : ''
   ].filter(Boolean).join('\n');
 }
 
@@ -234,8 +234,8 @@ function pedidoRelatorio(d) {
     '</transcricao>',
     '',
     'Regras:',
-    '- parametros: um objeto para cada parâmetro: "clareza" (ritmo, palavras de preenchimento, vocabulário), "estrutura das respostas" (situação, ação e resultado), "resposta a seguimentos" (como respondeu à pergunta de seguimento, às reações ao silêncio e às reformulações; se não houve, avalia a coerência entre respostas)' + (olhar ? ' e "contacto visual" (a partir das percentagens)' : '') + '. Nota inteira de 0 a 10. Explicação com 1 ou 2 frases, concreta, com números quando existirem, ' + (idiomaDe(d) === 'en' ? 'em inglês, a tratar o candidato por "you" (nunca em português).' : 'a tratar o candidato por "tu".'),
-    '- pontosFortes: 2 ou 3 coisas que o candidato fez bem. aMelhorar: 2 ou 3 aspetos a melhorar, cada um a dizer o que fazer da próxima vez. Mesmo numa entrevista boa há aspetos a melhorar e, mesmo numa fraca, há pontos de partida; não inventes qualidades.',
+    '- parametros: um objeto para cada parâmetro: "clareza" (ritmo, palavras de preenchimento, vocabulário), "estrutura das respostas" (situação, ação e resultado), "resposta a seguimentos" (como respondeu à pergunta de seguimento, às reações ao silêncio e às reformulações; se não houve, avalia a coerência entre respostas)' + (olhar ? ' e "contacto visual" (a partir das percentagens)' : '') + '. Nota inteira de 0 a 10. Explicação numa só frase curta (até 25 palavras), concreta, com números quando existirem, ' + (idiomaDe(d) === 'en' ? 'em inglês, a tratar o candidato por "you" (nunca em português).' : 'a tratar o candidato por "tu".'),
+    '- pontosFortes: exatamente 2 coisas que o candidato fez bem. aMelhorar: exatamente 2 aspetos a melhorar, cada um a dizer o que fazer da próxima vez. Mesmo numa entrevista boa há aspetos a melhorar e, mesmo numa fraca, há pontos de partida; não inventes qualidades.',
     '- Cada observação é uma frase sobre um assunto diferente: não repitas ideias, nem dentro de uma lista nem entre as duas. excerto: uma citação curta copiada exatamente, letra a letra, de uma resposta do candidato que ilustre o ponto, ou texto vazio se não houver.',
     idiomaDe(d) === 'en' ? '' : '- Nas explicações e nas observações, não comeces as frases por "Tu": em português de Portugal o sujeito fica implícito (por exemplo "Deste um exemplo concreto." e não "Tu deste um exemplo concreto.").',
     idiomaDe(d) === 'en' ? '' : '- proximoPasso: uma frase com o que treinar na próxima sessão, também a tratar o candidato por "tu" (por exemplo "Treina..." e não "Treine...").',
@@ -328,7 +328,10 @@ function ptPortugal(t) {
   return PT_BR.reduce(function (x, par) { return x.replace(par[0], par[1]); }, t).replace(/\s+([?.!,])/g, '$1');
 }
 // Relatório: "Tu deu" -> "Deste", "Tu deverias" -> "Deverias", "Pratique" -> "Pratica" (Q6)
-const PRETERITO = { deu: 'deste', fez: 'fizeste', foi: 'foste', teve: 'tiveste', disse: 'disseste', esteve: 'estiveste', pôs: 'puseste', soube: 'soubeste', quis: 'quiseste' };
+const PRETERITO = { deu: 'deste', fez: 'fizeste', foi: 'foste', teve: 'tiveste', disse: 'disseste', esteve: 'estiveste', pôs: 'puseste', soube: 'soubeste', quis: 'quiseste', manteve: 'mantiveste', mantive: 'mantiveste', propôs: 'propuseste' };
+/* Q13 (medição de 3 dez, prompt v8): verbos no pretérito na 3.ª ou na 1.ª pessoa no início de uma frase do relatório
+   ("Mencionou interesse", "Mantive"). Só estes verbos, porque outros ("Faltou resultado", "Foi uma resposta curta") podem não ter o candidato como sujeito */
+const VERBOS_CANDIDATO = new Set(['mencionou', 'mostrou', 'demonstrou', 'deu', 'manteve', 'mantive', 'explicou', 'falou', 'usou', 'utilizou', 'referiu', 'descreveu', 'apresentou', 'revelou', 'conseguiu', 'soube', 'tentou', 'partilhou', 'respondeu', 'reconheceu', 'identificou', 'admitiu', 'destacou', 'indicou', 'expressou', 'evidenciou', 'deixou', 'abordou', 'assumiu', 'propôs']);
 function preteritoTu(v) {
   const x = v.toLowerCase();
   if (PRETERITO[x]) return PRETERITO[x];
@@ -338,16 +341,29 @@ function preteritoTu(v) {
   return x;
 }
 const IMPERATIVO = { pratique: 'pratica', treine: 'treina', prepare: 'prepara', evite: 'evita', estruture: 'estrutura', responda: 'responde', use: 'usa', utilize: 'utiliza', foque: 'foca', organize: 'organiza', desenvolva: 'desenvolve', explique: 'explica', inclua: 'inclui', tente: 'tenta', procure: 'procura', mantenha: 'mantém', aumente: 'aumenta', reduza: 'reduz', melhore: 'melhora', dê: 'dá', faça: 'faz', mostre: 'mostra', apresente: 'apresenta', concentre: 'concentra', trabalhe: 'trabalha', reforce: 'reforça' };
-function relatorioTu(t) {
-  return ptPortugal(t)
+function relatorioTu(t, conselho) {
+  const x = ptPortugal(t)
     .replace(/(^|[.!?]\s+)Tu\s+(n[aã]o\s+)?(\p{L}+)/gu, function (m, ini, nao, v) { const f = (nao ? 'não ' : '') + preteritoTu(v); return ini + f[0].toUpperCase() + f.slice(1); })
+    .replace(/(^|[.!?]\s+)(N[aã]o\s+)?(\p{L}+)(?![\p{L}-])/gu, function (m, ini, nao, v) {
+      if (!VERBOS_CANDIDATO.has(v.toLowerCase())) return m;
+      const f = (nao ? 'não ' : '') + preteritoTu(v);
+      return ini + f[0].toUpperCase() + f.slice(1);
+    })
+    // Numa frase que começa por um verbo em "tu" ("Não respondeste ... e ficou em silêncio"), os verbos coordenados também passam a "tu"
+    .split(/(?<=[.!?])\s+/).map(function (frase) {
+      if (!/^(N[aã]o\s+)?\p{L}+(aste|este|iste)(?![\p{L}])/u.test(frase)) return frase;
+      return frase.replace(/(\s(?:e|mas)\s+|,\s+(?:e\s+|mas\s+)?)(n[aã]o\s+)?(\p{L}+(?:ou|eu|iu))(-se)?(?![\p{L}-])/gu, function (m, lig, nao, v, se) {
+        if (/^(faltou|pareceu|aconteceu|resultou|correu|bastou|custou|ocorreu|surgiu)$/i.test(v)) return m;   // o sujeito não é o candidato
+        return lig + (nao || '') + preteritoTu(v) + (se ? '-te' : '');
+      });
+    }).join(' ')
     // só no início da frase ou de uma oração coordenada, onde é um imperativo ("Pratique ... e prepare-se")
     .replace(/(^|[.!?:;]\s+|,\s+e\s+|\se\s+|,\s+)(\p{L}+)(-se)?(?![\p{L}-])/gu, function (m, ini, v, se) {
       const novo = IMPERATIVO[v.toLowerCase()];
       return novo ? ini + maiuscula(v, novo) + (se ? '-te' : '') : m;
     })
-    // Q7: conselho contraditório
-    .replace(/(?<![\p{L}])(usa|use|utiliza|inclui)\s+(mais\s+)?palavras de preenchimento/giu, function (m) { return maiuscula(m, 'evita palavras de preenchimento'); });
+  // Q7: conselho contraditório; só nos conselhos, porque numa explicação "usa palavras de preenchimento" descreve o que aconteceu
+  return conselho ? x.replace(/(?<![\p{L}])(usa|use|utiliza|inclui)\s+(mais\s+)?palavras de preenchimento/giu, function (m) { return maiuscula(m, 'evita palavras de preenchimento'); }) : x;
 }
 function lingua(t, idioma) { return idioma === 'en' ? t.replace(/(?<![\p{L}])Ltda\.?(?![\p{L}])/gu, 'Lda') : ptPortugal(t); }
 
@@ -430,7 +446,7 @@ function validarRelatorio(r, d) {
   const olhar = d.olharMedido === true;
   // Q11 (medição de 3 dez): num relatório em inglês, uma frase que o modelo escreveu em português fica pelo menos em "tu"
   const PT_FRASE = /(?<![\p{L}])(tu|não|deste|foste|respostas|o que|também)(?![\p{L}])/iu;
-  const rel = function (t) { return idiomaDe(d) === 'en' && !PT_FRASE.test(t) ? t : relatorioTu(t); };
+  const rel = function (t, conselho) { return idiomaDe(d) === 'en' && !PT_FRASE.test(t) ? t : relatorioTu(t, conselho); };
   const esperados = olhar ? PARAMETROS : PARAMETROS.slice(1);
   const parametros = [];
   esperados.forEach(function (nome) {
@@ -453,7 +469,7 @@ function validarRelatorio(r, d) {
   [['ponto forte', r.pontosFortes], ['a melhorar', r.aMelhorar]].forEach(function (par) {
     let quantos = 0;
     (Array.isArray(par[1]) ? par[1] : []).forEach(function (o) {
-      const frase = filtrar(rel(fala(o.texto, 400)), true);
+      const frase = filtrar(rel(fala(o.texto, 400), par[0] === 'a melhorar'), true);
       const chave = normalizar(frase);
       if (quantos === 3 || vistos.has(chave) || copia(frase)) return;
       vistos.add(chave);
@@ -464,7 +480,7 @@ function validarRelatorio(r, d) {
     });
     if (!quantos) throw new ErroIA('relatório sem ' + (par[0] === 'ponto forte' ? 'pontos fortes' : 'aspetos a melhorar'));
   });
-  return { parametros: parametros, observacoes: observacoes, proximoPasso: filtrar(rel(fala(r.proximoPasso, 400)), true) };
+  return { parametros: parametros, observacoes: observacoes, proximoPasso: filtrar(rel(fala(r.proximoPasso, 400), true), true) };
 }
 
 /* ---------------------------------------------------------------------
@@ -553,6 +569,12 @@ async function chamarModelo(cliente, operacao, conteudo) {
  * Trata um pedido { operacao, dados } e devolve { estado, corpo } (estado HTTP e JSON de resposta).
  * cliente: clienteOllama(...) ou clienteAnthropic(...).
  */
+/* Reformulação do seguimento: a mesma pergunta, sem a palavra de transição, com "Claro." ou "Of course." */
+function reformulacaoSeguimento(t, idioma) {
+  const sem = t.replace(/^(percebo|certo|entendo|muito bem|ok|i see|right|understood|ok)[.,!]\s+/i, '');
+  return (idioma === 'en' ? 'Of course. ' : 'Claro. ') + sem.charAt(0).toUpperCase() + sem.slice(1);
+}
+
 export async function tratarPedido(cliente, pedido) {
   const inicio = Date.now();
   try {
@@ -569,7 +591,9 @@ export async function tratarPedido(cliente, pedido) {
     if (pedido.operacao === 'perfil') resultado = validarPerfil(r.json, d);
     else if (pedido.operacao === 'seguimento') {
       const idioma = idiomaDe(d);
-      resultado = { texto: filtrar(lingua(transicoes(fala(r.json.texto), idioma), idioma)), reformulacao: filtrar(lingua(reformulacaoEn(transicoes(fala(r.json.reformulacao), idioma), idioma), idioma)) };
+      const t = filtrar(lingua(transicoes(fala(r.json.texto), idioma), idioma));
+      // RNF-D02 (medição de 3 dez): a reformulação deixa de ser gerada pelo modelo (metade dos tokens do seguimento)
+      resultado = { texto: t, reformulacao: reformulacaoSeguimento(t, idioma) };
     }
     else resultado = validarRelatorio(r.json, d);
 

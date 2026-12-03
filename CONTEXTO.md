@@ -27,7 +27,7 @@ A IA pode ser usada, mas o relatório deve identificar as contribuições gerada
 ## Meta atual: Meta 3 (Fase III), Aula 12 - MVP funcional (apresentação a 3 de dezembro de 2026)
 Objetivo: MVP funcional em `mvp/` com conta, persistência (Supabase ou browser), IA real e gratuita (Ollama no computador do João), voz do browser e contacto visual medido no telemóvel.
 Estado a 2 de dezembro de 2026:
-- Aulas 09 a 11 completas (`docs/06` a `docs/10`); verificação do MVP em `docs/12_verificacao_mvp.md` (29 de 45 RNF cumpridos, 5 em parte, 2 não cumpridos: RNF-D02 e RNF-D04); medição com o Ollama real e revisão em `docs/medicao_ia/` e `docs/14_revisao_medicao_ia.md`.
+- Aulas 09 a 11 completas (`docs/06` a `docs/10`); verificação do MVP em `docs/12_verificacao_mvp.md` (31 de 45 RNF cumpridos, 5 em parte, 0 não cumpridos; o RNF-D02 e o RNF-D04 cumprem-se com o prompt v8, medição de 3 dez); medição com o Ollama real e revisão em `docs/medicao_ia/` e `docs/14_revisao_medicao_ia.md`.
 - Plano das tarefas que faltam, com os modelos do Claude a usar em cada uma: `docs/13_plano_proximos_passos.md` (publicar no Supabase e no Netlify, testes de usabilidade com 5 utilizadores, relatório final e apresentação).
 - Guia do MVP (como correr e publicar): `mvp/LEIAME.md`. Testes de usabilidade: `docs/11_testes_usabilidade.md`.
 

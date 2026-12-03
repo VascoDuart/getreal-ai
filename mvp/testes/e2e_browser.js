@@ -1,7 +1,7 @@
 // Teste de ponta a ponta do MVP, corrido dentro do browser (modo local).
 // Servidor: node mvp/servidor-local.mjs --ia-teste --porta 8081 (IA com o núcleo verdadeiro e um cliente falso).
 // Abrir http://localhost:8081/?rapido=1&semvoz=1 e correr na consola, por ordem, recarregando entre fases:
-//   const t = await import('/testes/e2e_browser.js?' + Date.now()); await t.fase1();   (e depois fase2, fase3, fase4)
+//   const t = await import('/testes/e2e_browser.js?' + Date.now()); await t.fase1();   (e depois fase2, fase3, fase4; fase6 depois da fase1)
 // Cada fase devolve a lista de verificações (OK / FALHA).
 
 const G = () => window.GETREAL;
@@ -234,6 +234,46 @@ export async function fase5b() {
   await clicar('button[data-a="pedirTerminar"]');
   await clicar('button[data-a="confirmarTerminar"]');
   await fetch('/api/teste/falha?ligar=0', { method: 'POST' });
+  return linhas;
+}
+
+/* ---------- Fase 6 (depois da fase 1 e de recarregar): entrevista até ao fim e relatório pedido durante a despedida (RNF-D04) ---------- */
+export async function fase6() {
+  const { ok, linhas } = novoRegisto();
+  await fetch('/api/teste/falha?ligar=0', { method: 'POST' });
+  await ecra('E03');
+  await permissoesConcedidas();
+  G().painel.medirOlhar = false;
+  const ia = G().ia;
+  const original = ia.gerarRelatorio;
+  const chamadas = [];
+  ia.gerarRelatorio = function () { chamadas.push(S().ecra === 'E06' && S().ent ? S().ent.item.tipo : S().ecra); return original.apply(this, arguments); };
+  try {
+    await clicar('button[data-a="novaEntrevista"]');
+    await preencher('campoCargo', 'Programador júnior');
+    await clicar('button[data-a="nivel"][data-arg="Média"]');
+    await clicar('button[data-a="continuarConfig"]');
+    ok(await ate(() => S().perfilEstado === 'ok'), 'perfil gerado');
+    await clicar('button[data-a="iniciarEntrevista"]');
+    ok(await ecra('E06'), 'E05 > E06');
+    let fecho = false;
+    for (let i = 0; i < 1500 && S().ecra === 'E06'; i++) {
+      const e = S().ent;
+      if (e.fase === 'ouvir' && $('#campoResposta')) {
+        if (e.item.tipo === 'fecho') fecho = true;
+        await preencher('campoResposta', 'Resposta de teste para ' + e.chave + ' com um exemplo concreto do projeto final.');
+        await clicar('button[data-a="enviarEscrita"]');
+      }
+      await espera(100);
+    }
+    ok(fecho, 'a entrevista chega à pergunta de fecho');
+    ok(await ecra('E07'), 'despedida > E07');
+    ok(await ate(() => S().sessoes[0].relatorio && S().sessoes[0].relatorio.estado === 'gerado', 20000), 'relatório gerado');
+    ok(chamadas.length === 1 && chamadas[0] === 'fecho', 'RNF-D04: um só pedido do relatório, feito ao acabar a resposta ao fecho (' + chamadas.join(', ') + ')');
+    ok(S().relCedo === null, 'o pedido antecipado é usado e limpo');
+  } finally {
+    ia.gerarRelatorio = original;
+  }
   return linhas;
 }
 

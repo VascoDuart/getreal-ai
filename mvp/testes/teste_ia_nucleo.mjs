@@ -61,7 +61,7 @@ cli = clienteFalso();
 await tratarPedido(cli, pedidoRel);
 const esq = cli.pedidos[0].esquema;
 for (const lista of ['pontosFortes', 'aMelhorar']) {
-  ok(esq.required.includes(lista) && esq.properties[lista]?.minItems === 2 && esq.properties[lista]?.maxItems === 3, 'esquema do relatório: ' + lista + ' obrigatória, com 2 a 3 itens');
+  ok(esq.required.includes(lista) && esq.properties[lista]?.minItems === 2 && esq.properties[lista]?.maxItems === 2, 'esquema do relatório: ' + lista + ' obrigatória, com 2 itens (RNF-D04)');
 }
 ok(/não comeces as frases por "Tu"/.test(cli.pedidos[0].conteudo), 'relatório: pede para não começar as frases por "Tu"');
 const alterarRel = (mudar) => clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, ...mudar(j) } : j });
@@ -211,6 +211,28 @@ ok(/em inglês, a tratar o candidato por "you"/.test(cli.pedidos[0].conteudo) &&
 r = await tratarPedido(alterarRel((j) => { j.parametros.forEach((p) => { p.explicacao = 'Tu não usaste a estrutura situação-ação-resultado.'; }); j.proximoPasso = 'Practice the STAR structure.'; return j; }),
   { operacao: 'relatorio', dados: { cargo: 'Estágio', nivel: 'Alta', idioma: 'en', perguntas } });
 ok(r.corpo.resultado.parametros.every((p) => p.explicacao === 'Não usaste a estrutura situação-ação-resultado.') && r.corpo.resultado.proximoPasso === 'Practice the STAR structure.', 'Q11: explicação em português sem "Tu"; o inglês fica igual');
+
+// ---------- Latência (RNF-D02 e RNF-D04, medição de 3 dez) ----------
+cli = clienteFalso();
+await tratarPedido(cli, { operacao: 'seguimento', dados: { nivel: 'Média', pergunta: 'Um conflito?', resposta: 'Falei com ele.' } });
+ok(JSON.stringify(cli.pedidos[0].esquema.required) === '["texto"]' && !/reformula/i.test(cli.pedidos[0].conteudo), 'RNF-D02: o seguimento pede só o texto ao modelo');
+r = await tratarPedido(clienteFalso({ alterar: (j, req) => (req.includes('parametros') || req.includes('perfil') ? j : { texto: 'Percebo. Qual foi o resultado?' }) }),
+  { operacao: 'seguimento', dados: { nivel: 'Média', pergunta: 'Um conflito?', resposta: 'Falei com ele.' } });
+ok(r.estado === 200 && r.corpo.resultado.reformulacao === 'Claro. Qual foi o resultado?', 'RNF-D02: a reformulação do seguimento é feita no código, sem a transição');
+r = await tratarPedido(clienteFalso({ alterar: (j, req) => (req.includes('parametros') || req.includes('perfil') ? j : { texto: 'I see. What was the result?' }) }),
+  { operacao: 'seguimento', dados: { nivel: 'Média', pergunta: 'A conflict?', resposta: 'I talked to him.', idioma: 'en' } });
+ok(r.corpo.resultado.reformulacao === 'Of course. What was the result?', 'RNF-D02: reformulação do seguimento em inglês');
+cli = clienteFalso();
+await tratarPedido(cli, pedidoRel);
+ok(/exatamente 2 coisas/.test(cli.pedidos[0].conteudo) && /numa só frase curta/.test(cli.pedidos[0].conteudo), 'RNF-D04: relatório mais curto (2 observações por lista, explicações de uma frase)');
+
+// Q13 (prompt v8): verbos na 3.ª ou 1.ª pessoa no relatório; o Q7 só se aplica aos conselhos
+r = await tratarPedido(alterarRel((j) => {
+  j.parametros.forEach((p) => { p.explicacao = 'Fala com ritmo regular, mas usa palavras de preenchimento. Faltou resultado. Conseguiu situação e ação, mas faltou resultado.'; });
+  return { parametros: j.parametros, pontosFortes: [{ texto: 'Mencionou interesse na empresa.', excerto: '' }, { texto: 'Mantive uma resposta coerente.', excerto: '' }], aMelhorar: [{ texto: 'Não respondeu ao seguimento e ficou em silêncio, mas deixou-se ficar calmo.', excerto: '' }, { texto: 'Usa mais palavras de preenchimento.', excerto: '' }] };
+}), pedidoRel);
+ok(r.corpo.resultado.parametros.every((p) => p.explicacao === 'Fala com ritmo regular, mas usa palavras de preenchimento. Faltou resultado. Conseguiste situação e ação, mas faltou resultado.'), 'Q7 e Q13: a descrição das palavras de preenchimento fica igual e "faltou" não passa a "tu"');
+ok(r.corpo.resultado.observacoes.map((o) => o.texto).join('|') === 'Mencionaste interesse na empresa.|Mantiveste uma resposta coerente.|Não respondeste ao seguimento e ficaste em silêncio, mas deixaste-te ficar calmo.|Evita palavras de preenchimento.', 'Q13: "Mencionou", "Mantive", "Não respondeu" e os verbos coordenados passam a "tu"; Q7 continua nos conselhos');
 
 // ---------- Adaptador do Ollama, contra um servidor de imitação da API /api/chat ----------
 const recebidos = [];
