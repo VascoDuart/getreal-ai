@@ -282,6 +282,16 @@ export async function fase6() {
   } finally {
     ia.gerarRelatorio = original;
   }
+  G().acoes.irInicio();
+  await espera(300);
+  ok(await ecra('E03'), 'E07 > E03 (início)');
+  const evo = $('[data-estado="evolucao"]');
+  ok(!!evo, 'E03 mostra o cartão "Evolução"');
+  ok(!!evo && !!evo.querySelector('svg[role="img"]'), 'com 2 sessões avaliadas, "Evolução" tem o gráfico das notas');
+  const ult = $('[data-estado="ultimo-treino"]');
+  const tu = ult ? ult.textContent : '';
+  ok(tu.includes('desde o anterior') || tu.includes('Igual ao anterior'), '"Último treino" mostra a variação face ao treino anterior');
+  ok(tu.includes('Duração'), '"Último treino" mostra a duração');
   return linhas;
 }
 
