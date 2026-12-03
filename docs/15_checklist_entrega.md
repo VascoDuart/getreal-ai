@@ -56,7 +56,7 @@ O relatório integra as três fases e revê os artefactos anteriores quando for 
 | Requisitos não funcionais com critérios de validação | `docs/10_rnf_anti_personas.md`, verificação em `docs/12_verificacao_mvp.md` | [x] |
 | Anti-personas | `docs/10_rnf_anti_personas.md` (AP1 a AP6) | [x] |
 | Relatório de usabilidade (método, participantes, tarefas, resultados, problemas, melhorias; mínimo 5 utilizadores) | `docs/11_testes_usabilidade.md` (guião); estrutura pronta no relatório final, secção 9 | [ ] depende dos testes |
-| Link de acesso aberto ao MVP com persistência | - | [ ] publicar no Netlify e no Supabase (T8, Vasco) e pôr o link no relatório |
+| Link de acesso aberto ao MVP com persistência | https://getreal-ai-mei.netlify.app | [x] publicado e link no relatório e no diapositivo de fecho |
 | Contribuições da IA, prompts e refinamentos | `docs/registo_ia.md` (53 linhas) | [x] relatório final, secção 12 (Fase III, linhas 19 a 55, agrupadas) |
 | Rastreabilidade: objetivos, requisitos, casos de uso, diagramas de sequência, modelo de domínio e funcionalidades | `docs/09_casos_de_uso.md` (O1 a O6, RF), `docs/10` (RF e RNF), `docs/12` (cobertura dos RF) | [x] matriz única no relatório final, secção 10 |
 
@@ -67,8 +67,8 @@ O relatório integra as três fases e revê os artefactos anteriores quando for 
 ## C. Antes de publicar ou entregar
 
 - [x] Nenhuma chave, palavra-passe ou token no repositório nem no relatório (verificado a 3 dez) (`GETREAL_IA_TOKEN` só no servidor).
-- [ ] Depois de publicar, confirmar que `/servidor-local.mjs` e `/testes/e2e.mjs` respondem 404 no site.
-- [ ] Publicar outra vez a função `ia` com o núcleo do prompt v8; correr outra vez `mvp/supabase/schema.sql`.
+- [x] Publicado em https://getreal-ai-mei.netlify.app (3 dez); `/servidor-local.mjs`, `/testes/e2e.mjs`, `/supabase/schema.sql` e `/LEIAME.md` respondem 404.
+- [x] Função `ia` publicada com o prompt v8 e esquema corrido no projeto Supabase `getreal-ai` (eu-west-1).
 - [ ] Confirmar a decisão T3 (acesso à IA nos testes e na demonstração).
 - [x] Testes automáticos a passar no `main` (3 dez): `cd mvp && npm run testes`; teste de ponta a ponta (fases 1 a 5 e fase 6).
 

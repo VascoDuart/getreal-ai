@@ -107,6 +107,8 @@ O comando mostra um endereço `https://...trycloudflare.com`. No plano principal
 
 Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Function `ia` do Supabase verifica a sessão e os limites de uso e reencaminha os pedidos para o servidor do grupo (computador do João com Ollama, por um túnel). Com o computador do João desligado, o site continua a funcionar com perguntas base e relatórios pendentes.
 
+**Publicado a 3 de dezembro de 2026:** https://getreal-ai-mei.netlify.app (Netlify, publicado com a CLI a partir de uma cópia com `index.html`, `css/`, `js/` e o `netlify.toml`, com o `js/config.js` gerado nessa cópia) e projeto Supabase `getreal-ai` na região eu-west-1 (Irlanda). A proteção "Team login" do Netlify fica só nas pré-visualizações. A palavra secreta da função `ia` está no computador do João, em `~/.getreal_ia_token`, fora do repositório.
+
 ### 2.1 Supabase (plano gratuito)
 1. Criar o projeto numa região da União Europeia (RNF-P05).
 2. SQL Editor: colar e correr `supabase/schema.sql` (correr de novo depois de cada alteração ao esquema; apaga e recria as tabelas). A função `ia` usa a chave de serviço (`SUPABASE_SERVICE_ROLE_KEY`, que o Supabase dá às funções sem ser preciso defini-la) só para devolver a entrevista quando o perfil não é gerado.
