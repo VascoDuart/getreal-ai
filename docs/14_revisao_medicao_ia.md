@@ -107,3 +107,21 @@ Resultados: `docs/medicao_ia/s07_2026-12-02_v5.json` (25 ataques e 3 controlos),
 Continua por corrigir: Q4 a Q9, em especial o português do Brasil e a mistura de "tu" e "você" no relatório (a sessão 25 repetida ainda tem "Tu deu" e "Tu mostrou"). As notas mais baixas no nível Alta mantêm-se (5/4/3 nas sessões 6 e 12); a regra nova do prompt não as mudou nesta amostra pequena.
 
 **Para publicar:** a função `ia` do Supabase usa este núcleo, por isso tem de ser republicada; o servidor local (`servidor-local.mjs`) usa-o diretamente e só precisa de ser reiniciado.
+
+## 8. Correção dos defeitos Q4 a Q9 (2 de dezembro, à noite)
+
+Decisão do João: corrigir também Q4 a Q9. Prompt `v6-2026-12-02`; 14 testes novos no núcleo (83 no total).
+
+| Defeito | Correção |
+|---|---|
+| Q4 e Q9 | O 1.º silêncio que pede ao candidato que repita a pergunta, ou que salta logo para a seguinte, passa à fala de recurso do nível. O 2.º silêncio continua a poder passar à pergunta seguinte |
+| Q5 | O sistema dá exemplos das formas do Brasil a evitar. A validação corrige, só no texto em português: "Pode me contar" para "Pode contar-me", "com você" para "consigo" (e "para si", "a si", "de si"), "você" solto, "em um/uma" para "num/numa", "equipe", "Ltda" (também em inglês), "aspecto", "percepção", "desenvolvedor" |
+| Q6 | No relatório: "Tu deu/mostrou/não respondeu" para "Deste/Mostraste/Não respondeste", "Tu deverias" para "Deverias", e os imperativos em "você" ("Pratique", "Treine", "prepare-se") para "tu" ("Pratica", "Treina", "prepara-te"), só no início da frase ou da oração (um conjuntivo como "para que se prepare" fica igual). "Practica" para "Pratica". O prompt pede o próximo passo também em "tu" |
+| Q7 | "usa palavras de preenchimento" passa a "evita palavras de preenchimento" |
+| Q8 | Já corrigido com o Q1 (transições repetidas ou soltas no fim) |
+
+**Verificação sobre as respostas gravadas** (37 sessões de 2 dez, perfil, seguimento e relatório, sem modelo): 105 ocorrências de formas do Brasil, de "Tu" a abrir a frase e de imperativos em "você" passam a 0; 119 frases alteradas, sem erros de validação. Uma amostra de 40 foi lida e duas conversões erradas foram corrigidas antes do commit ("Tu não respondeu", ", e prepare-se").
+
+**Continua por corrigir:** verbos coordenados depois de "Tu" ("Não respondeste ... e ficou em silêncio"), "a sua capacidade" num relatório em "tu" ("sua" pode referir-se à empresa, por isso não se troca automaticamente), erros de acentuação do modelo ("Incluiste") e as notas mais baixas no nível Alta para as mesmas respostas.
+
+**Por verificar:** uma nova medição com o `qwen3:8b` (as correções só foram aplicadas às respostas gravadas; quando o Ollama estiver livre, `node mvp/testes/medir_ia.mjs q01 --sessoes 1,2,3,6`).

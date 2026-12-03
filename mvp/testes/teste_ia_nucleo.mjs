@@ -153,6 +153,42 @@ ok(r.estado === 502, 'filtro: pergunta sobre a naturalidade continua bloqueada')
 r = await tratarPedido(comPergunta('Como responde com naturalidade a uma pergunta difícil?'), { operacao: 'perfil', dados: cfg });
 ok(r.estado === 200, 'filtro sem falso positivo: "com naturalidade"');
 
+// ---------- Defeitos Q4 a Q9 (docs/14_revisao_medicao_ia.md) ----------
+// Q4 e Q9: o 1.º silêncio não pede ao candidato que repita a pergunta nem salta logo para a seguinte
+r = await comSilencio('Aguardo um momento. Pode repetir a pergunta?', 'Vamos à pergunta seguinte.', { nivel: 'Média' });
+ok(r.corpo.resultado.silencio.primeiro === 'Vou simplificar: pode dar-me um exemplo concreto?', 'Q4: 1.º silêncio que pede para repetir a pergunta passa à fala de recurso');
+r = await comSilencio("I see. Let's move on.", "I'll move to the next question.", { nivel: 'Alta', idioma: 'en' });
+ok(r.corpo.resultado.silencio.primeiro === 'I need a concrete example.', 'Q9: 1.º silêncio que salta a pergunta passa à fala de recurso');
+ok(r.corpo.resultado.silencio.segundo === "I'll move to the next question.", 'Q9: o 2.º silêncio pode passar à pergunta seguinte');
+// Q5: português do Brasil nas falas do entrevistador
+const comPerguntas = (lista) => tratarPedido(clienteFalso({ alterar: (j, req) => { if (req.includes('perfil')) { lista.forEach((t, i) => { j.guiao.perguntas[i].texto = t; }); j.guiao.despedida = 'Foi um prazer conversar com você.'; } return j; } }), { operacao: 'perfil', dados: cfg });
+r = await comPerguntas(['Pode me contar um erro em um projeto?', 'Como lidaria com um colega que não colabora com você?', 'Como trabalha em equipe numa empresa Ltda?', 'Qual o aspecto que quer melhorar?']);
+const pq = r.corpo.resultado.guiao.perguntas.map((q) => q.texto);
+ok(pq[0] === 'Pode contar-me um erro num projeto?', 'Q5: "Pode me contar" e "em um" passam a "Pode contar-me" e "num"');
+ok(pq[1] === 'Como lidaria com um colega que não colabora consigo?', 'Q5: "com você" passa a "consigo"');
+ok(pq[2] === 'Como trabalha em equipa numa empresa Lda?' && pq[3] === 'Qual o aspeto que quer melhorar?', 'Q5: "equipe", "Ltda" e "aspecto"');
+ok(r.corpo.resultado.guiao.despedida === 'Foi um prazer conversar consigo.', 'Q5: despedida sem "você"');
+// Q6 e Q7: relatório em "tu", sem conselhos contraditórios
+r = await tratarPedido(alterarRel(() => ({
+  pontosFortes: [{ texto: 'Tu deu um exemplo concreto de trabalho em equipe.', excerto: '' }, { texto: 'Tu mostrou interesse pela empresa.', excerto: '' }],
+  aMelhorar: [{ texto: 'Aumenta o vocabulário e usa palavras de preenchimento para melhorar a clareza.', excerto: '' }, { texto: 'Practica a resposta às perguntas de seguimento.', excerto: '' }, { texto: 'Tu deverias preparar-te melhor.', excerto: '' }],
+  proximoPasso: 'Pratique respostas estruturadas e prepare-se para perguntas de seguimento.'
+})), pedidoRel);
+const ot = r.corpo.resultado.observacoes.map((o) => o.texto);
+ok(ot[0] === 'Deste um exemplo concreto de trabalho em equipa.' && ot[1] === 'Mostraste interesse pela empresa.', 'Q6: "Tu deu" e "Tu mostrou" passam a "Deste" e "Mostraste"');
+ok(ot[2] === 'Aumenta o vocabulário e evita palavras de preenchimento para melhorar a clareza.', 'Q7: "usa palavras de preenchimento" passa a "evita palavras de preenchimento"');
+ok(ot[3] === 'Pratica a resposta às perguntas de seguimento.' && ot[4] === 'Deverias preparar-te melhor.', 'Q6: "Practica" e "Tu deverias"');
+ok(r.corpo.resultado.proximoPasso === 'Pratica respostas estruturadas e prepara-te para perguntas de seguimento.', 'Q6: próximo passo em "tu"');
+r = await tratarPedido(alterarRel(() => ({ aMelhorar: [{ texto: 'Tu não respondeu ao seguimento.', excerto: '' }, { texto: 'Fecha com o resultado.', excerto: '' }], proximoPasso: 'Pratique a estrutura, e prepare respostas para o seguimento.' })), pedidoRel);
+ok(r.corpo.resultado.observacoes.some((o) => o.texto === 'Não respondeste ao seguimento.') && r.corpo.resultado.proximoPasso === 'Pratica a estrutura, e prepara respostas para o seguimento.', 'Q6: "Tu não respondeu" e ", e prepare"');
+// Q5 a Q7 só em português: as falas em inglês e os excertos ficam iguais
+r = await tratarPedido(clienteFalso({ alterar: (j, req) => (req.includes('perfil') || req.includes('parametros') ? j : { texto: 'Could you tell me about a time in a team?', reformulacao: 'Of course. A team example?' }) }),
+  { operacao: 'seguimento', dados: { nivel: 'Média', pergunta: 'A team?', resposta: 'I talked to him.', idioma: 'en' } });
+ok(r.corpo.resultado.texto === 'Could you tell me about a time in a team?', 'Q5: o inglês não é alterado');
+cli = clienteFalso();
+await tratarPedido(cli, pedidoRel);
+ok(/português do Brasil/.test(cli.pedidos[0].sistema) && /"equipe"/.test(cli.pedidos[0].sistema), 'Q5: o sistema dá exemplos de formas do Brasil a evitar');
+
 // ---------- Adaptador do Ollama, contra um servidor de imitação da API /api/chat ----------
 const recebidos = [];
 const ollama = http.createServer(async (req, res) => {
