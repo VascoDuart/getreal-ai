@@ -19,6 +19,7 @@ drop function if exists public.sessao_json(uuid) cascade;
 drop function if exists public.carregar_dados() cascade;
 drop function if exists public.apagar_conta() cascade;
 drop function if exists public.registar_uso_ia(text) cascade;
+drop function if exists public.devolver_uso_ia(uuid) cascade;
 drop table if exists public.uso_ia, public.observacao, public.avaliacao_parametro, public.relatorio,
   public.evento_sessao, public.resposta, public.reacao_silencio, public.pergunta, public.pergunta_base,
   public.perfil_entrevistador, public.sessao, public.configuracao, public.consentimento, public.utilizador cascade;
@@ -529,6 +530,19 @@ begin
    where utilizador_id = v_utilizador and dia = current_date;
   return true;
 end $$;
+
+-- Devolve a entrevista contada por registar_uso_ia quando o perfil não chegou a ser gerado
+-- (IA indisponível, resposta inválida ou recusada): as novas tentativas e o "Tentar novamente" não gastam o limite.
+-- As chamadas continuam contadas (limite de 200 por dia). Só a chave de serviço, usada pela função ia no
+-- servidor, a pode executar: se o utilizador a pudesse chamar, repunha o próprio limite.
+create function public.devolver_uso_ia(p_conta uuid) returns void
+language sql security definer set search_path = public as $$
+  update uso_ia set entrevistas = entrevistas - 1
+   where utilizador_id = (select id from utilizador where id_conta = p_conta)
+     and dia = current_date and entrevistas > 0
+$$;
+revoke execute on function public.devolver_uso_ia(uuid) from public, anon, authenticated;
+grant execute on function public.devolver_uso_ia(uuid) to service_role;
 
 -- Permissões: só quem tem sessão iniciada usa as funções
 revoke execute on function public.guardar_configuracao(jsonb), public.guardar_sessao(jsonb), public.guardar_relatorio(uuid, jsonb),

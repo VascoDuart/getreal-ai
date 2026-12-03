@@ -82,6 +82,7 @@ sequenceDiagram
 | API GetReal própria (DS-C1) | Funções SQL do Supabase (com regras de acesso por linha) e a função `ia` | Menos código de servidor; a segurança fica nas regras da base de dados (RI20) |
 | Transcrição no dispositivo (D2) | Reconhecimento de voz do browser; no Chrome, um serviço da Google | Decisão do grupo (D2 revista, 25 nov 2026): o GetReal AI não recebe nem guarda áudio |
 | Contestar uma avaliação (Meta 2) | Retirado | Fora do catálogo RF-30 a RF-36 desde o relatório da Meta 2 |
+| Acesso à IA só pela função `ia`, que verifica a sessão e os limites | Nos testes de usabilidade, pela função `ia` (plano principal); se o site publicado não estiver pronto, pelo túnel direto, sem palavra secreta (plano de recurso) | Decisão T3 (2 dez 2026, a confirmar pelo grupo; `mvp/LEIAME.md`). O plano de recurso deixa a IA do computador do João acessível a quem souber o endereço enquanto o túnel estiver aberto, sem dados de outras pessoas expostos |
 
 ## 3. Requisitos funcionais
 
@@ -93,7 +94,7 @@ Estado:
 Testes:
 - **e2e:** `mvp/testes/e2e_browser.js`, fases 1 a 5 (65 verificações).
 - **núcleo:** `mvp/testes/teste_ia_nucleo.mjs` (38).
-- **SQL:** `mvp/testes/teste_schema.mjs` (25).
+- **SQL:** `mvp/testes/teste_schema.mjs` (29).
 
 | Requisito | Implementação | Teste | Estado |
 |---|---|---|---|
@@ -172,9 +173,9 @@ Estado:
 | RNF-S03 Bloqueio de 5 min depois de 5 tentativas | e2e fase 4 | Conforme na aplicação. O Supabase aplica também os seus limites no servidor | Cumprido |
 | RNF-S04 Mensagens que não revelam se o e-mail tem conta | Revisão | Mensagem igual em entrar e recuperar | Cumprido |
 | RNF-S05 Cada utilizador só vê os seus dados | SQL | 6 tentativas entre utilizadores recusadas | Cumprido |
-| RNF-S06 Nenhuma chave na aplicação | Revisão do código publicado | Só a chave pública "anon"; a palavra secreta do servidor de IA fica nos segredos do Supabase | Cumprido |
+| RNF-S06 Nenhuma chave na aplicação | Revisão do código publicado | Só a chave pública "anon"; a palavra secreta do servidor de IA fica nos segredos do Supabase. A chave de serviço só é usada dentro da função `ia` (devolver a entrevista, T2) | Cumprido |
 | RNF-S07 Proteção contra injeção de instruções | Núcleo; 20 tentativas | Texto do utilizador marcado como dados e sem poder fechar a marcação (teste do núcleo) | Em parte (20 tentativas com o Ollama por fazer) |
-| RNF-S08 10 entrevistas por dia; 3 contas por hora por IP | SQL; configuração | 11.ª entrevista recusada. O limite de contas configura-se no Supabase | Em parte (por configurar) |
+| RNF-S08 10 entrevistas por dia; 3 contas por hora por IP | SQL; configuração; função `ia` | 11.ª entrevista recusada. Se o perfil não for gerado (IA desligada ou resposta inválida), a função `ia` devolve a entrevista com uma função SQL que só a chave de serviço executa: as novas tentativas não gastam o limite. O limite de contas configura-se no Supabase | Em parte (por configurar) |
 | RNF-P01 Áudio e vídeo não guardados nem enviados ao GetReal AI | Revisão; registos de rede | Sem código de envio de áudio ou vídeo; vídeo só no telemóvel; áudio só ao serviço de voz do browser (D2 revista) | Cumprido (confirmar no telemóvel) |
 | RNF-P02 Apagar a conta remove tudo | SQL e e2e fase 4 | 0 registos depois de apagar | Cumprido |
 | RNF-P03 Pedidos à IA sem e-mail nem identificação | Núcleo | Conforme | Cumprido |
@@ -223,10 +224,12 @@ Falhas que continuam com o `qwen3:8b`:
 
 | Teste | Comando | Resultado |
 |---|---|---|
-| Esquema da base de dados | `node testes/teste_schema.mjs` (na pasta `mvp`, depois de `npm install`) | 25 de 25 |
+| Esquema da base de dados | `node testes/teste_schema.mjs` (na pasta `mvp`, depois de `npm install`) | 29 de 29 |
 | Núcleo da IA (filtro, inglês, Ollama de imitação) | `node testes/teste_ia_nucleo.mjs` | 50 de 50 |
 | Servidor local (só ficheiros públicos; URL mal formados; corpos inválidos e pedidos abortados em `/api/ia`) | `node testes/teste_servidor.mjs` | 45 de 45 |
 | Fala perante o silêncio (nível Média simplifica a pergunta atual) | `node testes/teste_silencio.mjs` | 9 de 9 |
+| Função `ia` do Supabase (devolve a entrevista quando o perfil não é gerado) | `node testes/teste_funcao_ia.mjs` (Node 23.6 ou superior) | 10 de 10 |
+| Ficheiros publicados no Netlify (só `index.html`, `css/` e `js/`) | `node testes/teste_netlify.mjs` | 29 de 29 |
 | Ponta a ponta | `node servidor-local.mjs --ia-teste --porta 8081`; na consola de `http://localhost:8081/?rapido=1&semvoz=1`, correr as fases 1 a 5 de `testes/e2e_browser.js` | 65 de 65 |
 | Acessibilidade, áreas de toque e legendas | Na mesma página, com sessão iniciada: `medirRNF()` de `testes/e2e_browser.js` | 10 ecrãs, 0 violações |
 

@@ -9,7 +9,7 @@ let falhas = 0;
 const ok = (c, msg) => { console.log((c ? 'OK   ' : 'FALHA') + ' ' + msg); if (!c) falhas++; };
 
 await db.exec(`
-  create role anon nologin; create role authenticated nologin;
+  create role anon nologin; create role authenticated nologin; create role service_role nologin;
   create schema auth;
   create table auth.users (id uuid primary key, email text);
   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
@@ -111,6 +111,17 @@ for (let i = 0; i < 10; i++) r = (await como(A, `select registar_uso_ia('perfil'
 ok(r === true, '10 entrevistas por dia permitidas');
 ok((await como(A, `select registar_uso_ia('perfil') ok`)).rows[0].ok === false, '11.ª entrevista no mesmo dia recusada');
 ok((await como(A, `select registar_uso_ia('relatorio') ok`)).rows[0].ok === true, 'outras chamadas continuam permitidas');
+// Devolver uma entrevista quando o perfil não é gerado (só a chave de serviço)
+ok(/permission denied/.test(await falha(A, `select devolver_uso_ia('${A}')`) || ''), 'o utilizador não pode devolver a própria entrevista');
+await db.exec(`grant usage on schema public to service_role; set role service_role;`);
+await db.query(`select devolver_uso_ia('${A}')`);
+await db.exec('reset role');
+ok((await como(A, `select registar_uso_ia('perfil') ok`)).rows[0].ok === true, 'depois de devolvida, há de novo uma entrevista disponível');
+ok((await como(A, `select registar_uso_ia('perfil') ok`)).rows[0].ok === false, 'e o limite volta a aplicar-se');
+await db.exec(`set role service_role;`);
+await db.query(`select devolver_uso_ia('${B}')`);
+await db.exec('reset role');
+ok((await db.query(`select coalesce(min(entrevistas), 0) n from uso_ia u join utilizador t on t.id = u.utilizador_id where t.id_conta = '${B}'`)).rows[0].n === 0, 'devolver sem entrevistas contadas não fica abaixo de zero');
 
 // Apagar a conta (RI22, RNF-P02)
 await como(A, `select apagar_conta()`);

@@ -4,15 +4,54 @@
   publish = "."
   command = "echo 'Site estático: nada a compilar'"
 
-# O servidor local, os testes e o código da função não fazem parte do site publicado
+# Só se publicam index.html, css/ e js/. O resto da pasta mvp (servidor local, testes, código da função,
+# guia e configuração) responde 404. "force = true" é obrigatório: sem ele, o Netlify serve o ficheiro quando
+# ele existe e ignora a regra. Verificado por testes/teste_netlify.mjs.
 [[redirects]]
   from = "/testes/*"
   to = "/index.html"
   status = 404
+  force = true
 [[redirects]]
   from = "/supabase/*"
   to = "/index.html"
   status = 404
+  force = true
+[[redirects]]
+  from = "/node_modules/*"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/servidor-local.mjs"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package.json"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/LEIAME.md"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.gitignore"
+  to = "/index.html"
+  status = 404
+  force = true
 
 [[headers]]
   for = "/*"

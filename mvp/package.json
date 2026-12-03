@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "local": "node servidor-local.mjs",
-    "testes": "node testes/teste_ia_nucleo.mjs && node testes/teste_schema.mjs && node testes/teste_servidor.mjs && node testes/teste_silencio.mjs"
+    "testes": "node testes/teste_ia_nucleo.mjs && node testes/teste_schema.mjs && node testes/teste_servidor.mjs && node testes/teste_silencio.mjs && node testes/teste_funcao_ia.mjs && node testes/teste_netlify.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.0"
