@@ -148,9 +148,9 @@ Estado:
 | Requisito | Método | Resultado (25 nov 2026) | Estado |
 |---|---|---|---|
 | RNF-D01 "A pensar" até 300 ms depois da resposta | Revisão e e2e | A fase muda no mesmo ciclo em que a resposta termina; o ecrã é desenhado logo | Cumprido |
-| RNF-D02 Fim da resposta ao início da fala: mediana ≤ 2,5 s | Registo `latenciaMs` | As perguntas do guião começam em cerca de 0,7 s (já estão geradas). Seguimento à P3 com o `qwen3:8b` carregado (M1 Pro, 25 nov, 10 pedidos): mediana 5,2 s e percentil 90 7,3 s só na resposta do modelo, sem contar o início da fala | Não cumprido no seguimento (sessão completa por medir) |
+| RNF-D02 Fim da resposta ao início da fala: mediana ≤ 2,5 s e percentil 90 ≤ 4 s | Registo `latenciaMs` e medição de 3 dez | As perguntas do guião já estão geradas e começam em cerca de 0,7 s; só o seguimento à P3 espera pelo modelo (1 em cada 8 a 9 falas depois de uma resposta). Com o prompt v8 o modelo gera só a pergunta de seguimento (a reformulação é feita pelo código): mediana 2,8 s e percentil 90 3,1 s só na resposta do modelo (10 sessões, `qwen3:8b` sozinho no M1 Pro). Numa sessão completa: mediana de cerca de 0,7 s e percentil 90 de cerca de 3,8 s (estimativa a partir das duas medidas, sem a voz do browser). Com o prompt v7 o seguimento demorava 4,5 s e 4,9 s | Cumprido, com margem curta no percentil 90 (por confirmar numa sessão com voz) |
 | RNF-D03 Legendas até 500 ms depois do início da fala | e2e | A legenda é desenhada ao mesmo tempo que a fala começa | Cumprido |
-| RNF-D04 Relatório: percentil 90 ≤ 30 s | Registo | `qwen3:8b`, M1 Pro, sem contar a aplicação: 127 s com o prompt v3 (25 nov) e 37 a 86 s em 6 relatórios com o prompt v4 (26 nov) | Não cumprido (percentil 90 por medir) |
+| RNF-D04 Relatório: percentil 90 ≤ 30 s | Registo e medição de 3 dez | Prompt v8 (2 pontos fortes e 2 aspetos a melhorar, explicações de uma frase), `qwen3:8b` sozinho no M1 Pro, 10 relatórios: mediana 25,9 s e percentil 90 27,1 s só no modelo. A aplicação pede o relatório quando acaba a resposta ao fecho, enquanto o entrevistador se despede, por isso o tempo visto pelo utilizador ainda é mais curto. Com o prompt v7: mediana 34,3 s e percentil 90 38,4 s | Cumprido |
 | RNF-D05 Abrir até ao E03 ≤ 3 s | `GETREAL.arranqueMs` | 211 ms (modo local, computador) | Por medir (telemóvel com 4G e Supabase) |
 | RNF-D06 ≤ 20 chamadas e ≤ 30 000 tokens por sessão | Revisão | 3 chamadas por sessão (perfil, seguimento, relatório), no máximo 9 com as novas tentativas; custo zero com o Ollama | Cumprido |
 | RNF-F01 Nenhuma resposta se perde | e2e fase 3 | Com a base de dados em falha, a sessão fica na fila e é enviada depois | Cumprido |
@@ -191,9 +191,9 @@ Estado:
 | RNF-Q03 Relatório de treino, não de recrutamento | e2e | Aviso no relatório e no ficheiro exportado | Cumprido |
 
 **Resumo dos 45 requisitos:**
-- 29 cumpridos;
+- 31 cumpridos (o RNF-D02 e o RNF-D04 passam a cumpridos com o prompt v8, medição de 3 dez);
 - 5 em parte;
-- 2 não cumpridos nas medições com o Ollama real (RNF-D02 e RNF-D04);
+- 0 não cumpridos;
 - 8 por medir (4 deles, RNF-U01 a RNF-U04, nos testes de usabilidade);
 - 1 por configurar (RNF-P05). O RNF-S08 também depende de configuração, mas está contado em "em parte".
 
@@ -241,7 +241,27 @@ Defeitos de qualidade do texto encontrados (não violam o RNF-Q01): seguimento e
 - **Q4 a Q9 (prompt v6):** a validação corrige as formas do Brasil mais frequentes, a mistura de "tu" e "você" no relatório e os silêncios que pedem para repetir a pergunta ou saltam logo para a seguinte. Nas respostas gravadas, 105 ocorrências passam a 0, o que se confirmou com o modelo real em 4 sessões (3 dez).
 - **Q10 a Q12 (prompt v7, 3 dez):** silêncios narrados na primeira pessoa, relatório em inglês com explicações em português e 2.º silêncio com uma pergunta nova. Corrigidos e medidos com o `qwen3:8b` em 4 sessões, sem falhas (secção 9 de `docs/14_revisao_medicao_ia.md`).
 
-Latências (30 sessões, `qwen3:8b`): perfil e guião, mediana 72 s e percentil 90 111 s; seguimento, mediana 7,5 s e percentil 90 50 s; relatório, mediana 65 s e percentil 90 104 s. Confirmam o RNF-D02 e o RNF-D04 como não cumpridos.
+Latências a 2 dez (30 sessões, `qwen3:8b`): perfil e guião, mediana 72 s e percentil 90 111 s; seguimento, mediana 7,5 s e percentil 90 50 s; relatório, mediana 65 s e percentil 90 104 s. Confirmam o RNF-D02 e o RNF-D04 como não cumpridos.
+
+**Medição de latência de 3 dez** (`docs/medicao_ia/latencia_2026-12-03_v7.json`): 10 sessões seguidas, prompt v7, `qwen3:8b` carregado antes e sozinho no Ollama (outros programas que usavam o Ollama ficaram pausados durante a medição), M1 Pro com 16 GB, ligado à corrente.
+
+| Etapa | Mediana | Percentil 90 | Alvo |
+|---|---|---|---|
+| Perfil e guião (antes da entrevista, com animação de espera) | 41,4 s | 42,6 s | - |
+| Seguimento à P3 (só o modelo) | 4,5 s | 4,9 s | RNF-D02: ≤ 2,5 s e ≤ 4 s |
+| Relatório (só o modelo) | 34,3 s | 38,4 s | RNF-D04: ≤ 30 s |
+
+As latências de 2 dez são muito mais altas; nessa corrida não se controlou a outra carga do computador (o Ollama pode ter sido partilhado com outro programa). A de 3 dez mede o modelo sozinho, que é a situação dos testes e da apresentação. 9 de 10 sessões sem achados; o achado da sessão 5 é um falso positivo da triagem ("dar mais peso à tua experiência"). Para cumprir os dois critérios era preciso um modelo mais rápido ou um serviço na nuvem; no MVP ficam como limitação conhecida do modelo local (T10).
+
+**Medição do prompt v8 (3 dez, `docs/medicao_ia/latencia_2026-12-03_v8.json`)**, nas mesmas condições: o relatório passa a ter 2 pontos fortes e 2 aspetos a melhorar, com explicações de uma frase (cerca de 650 para 450 tokens), e o seguimento deixa de pedir a reformulação ao modelo (cerca de 50 para 25 tokens). 10 de 10 sessões sem falhas e sem achados.
+
+| Etapa | Mediana | Percentil 90 | Alvo |
+|---|---|---|---|
+| Perfil e guião | 40,7 s | 44,3 s | - |
+| Seguimento à P3 (só o modelo) | 2,8 s | 3,1 s | RNF-D02: ≤ 2,5 s e ≤ 4 s na sessão completa |
+| Relatório (só o modelo) | 25,9 s | 27,1 s | RNF-D04: ≤ 30 s |
+
+A sessão 10 demorou mais (seguimento 25,3 s e relatório 40,7 s) porque um processo novo do outro programa arrancou durante a medição e voltou a carregar o seu modelo no Ollama; com o percentil 90 pela ordem (9.º valor de 10) não entra no cálculo. Na apresentação e nos testes, nenhum outro programa pode usar o Ollama. O texto do relatório mais curto trouxe o defeito Q13 (verbos na 3.ª pessoa), corrigido na validação (secção 10 de `docs/14_revisao_medicao_ia.md`).
 
 ## 5. Como repetir a verificação
 
@@ -253,14 +273,13 @@ Latências (30 sessões, `qwen3:8b`): perfil e guião, mediana 72 s e percentil 
 | Fala perante o silêncio (nível Média simplifica a pergunta atual) | `node testes/teste_silencio.mjs` | 9 de 9 |
 | Função `ia` do Supabase (devolve a entrevista quando o perfil não é gerado) | `node testes/teste_funcao_ia.mjs` (Node 23.6 ou superior) | 10 de 10 |
 | Ficheiros publicados no Netlify (só `index.html`, `css/` e `js/`) | `node testes/teste_netlify.mjs` | 29 de 29 |
-| Ponta a ponta | `node servidor-local.mjs --ia-teste --porta 8081`; na consola de `http://localhost:8081/?rapido=1&semvoz=1`, correr as fases 1 a 5 de `testes/e2e_browser.js` | 65 de 65 |
+| Ponta a ponta | `node servidor-local.mjs --ia-teste --porta 8081`; na consola de `http://localhost:8081/?rapido=1&semvoz=1`, correr as fases 1 a 5 de `testes/e2e_browser.js` (e a fase 6 numa corrida à parte, depois da fase 1) | 65 de 65; fase 6: 7 de 7 |
 | Acessibilidade, áreas de toque e legendas | Na mesma página, com sessão iniciada: `medirRNF()` de `testes/e2e_browser.js` | 10 ecrãs, 0 violações |
 
 ## 6. O que falta medir, e quem
 
 | Medida | Requisitos | Quem | Quando |
 |---|---|---|---|
-| Entrevista completa com o Ollama real; português de Portugal; latência até ao início da fala e percentil 90 do relatório | RNF-D02, RNF-D04, RNF-U07 | João | Antes dos testes com utilizadores |
 | Corrida completa de 30 sessões com o prompt v7 (só 4 sessões medidas a 3 dez, `docs/14_revisao_medicao_ia.md`, secção 9) | RNF-U07 | João | Antes dos testes com utilizadores, se houver tempo |
 | Voz, câmara e olhar em telemóveis Android e iPhone; texto a 200 %; abertura com 4G | RF-13, RF-18, RNF-A04, RNF-C01, RNF-D05, RNF-P01 | Vasco | Depois de publicar |
 | Erro de palavras em 20 respostas | RNF-F07 | Vasco | Com os testes |

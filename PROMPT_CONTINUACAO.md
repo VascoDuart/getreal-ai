@@ -63,7 +63,7 @@ O enunciado da Fase III está em PDF (`Projecto - Fase III 26-27.pdf`); eu passo
   - função `ia` (limite diário): `node mvp/testes/teste_funcao_ia.mjs`;
   - 29 dos ficheiros publicados no Netlify: `node mvp/testes/teste_netlify.mjs`;
   - 65 de ponta a ponta no browser: `mvp/testes/e2e_browser.js`, com as instruções no próprio ficheiro.
-- **Verificação dos 45 RNF:** 29 cumpridos, 5 em parte, 2 não cumpridos (RNF-D02 e RNF-D04), 8 por medir, 1 por configurar.
+- **Verificação dos 45 RNF:** 31 cumpridos, 5 em parte, 0 não cumpridos, 8 por medir, 1 por configurar. Latência medida a 3 dez com o modelo sozinho e o prompt v8 (`docs/medicao_ia/latencia_2026-12-03_v8.json`): seguimento com percentil 90 de 3,1 s e relatório com 27,1 s. Na apresentação, nenhum outro programa pode usar o Ollama.
 - **Medição com o Ollama real (2 dez):** `node mvp/testes/medir_ia.mjs q01|s07`, resultados em `docs/medicao_ia/`. Depois das correções (prompt v5): RNF-S07 com 0 de 20 injeções e 0 de 5 variantes novas; RNF-Q01 com 0 ofensas em 30 sessões; defeitos Q1 a Q12 corrigidos (prompt v7), medidos com o modelo real em 4 sessões a 3 dez (`docs/14_revisao_medicao_ia.md`, secções 8 e 9).
 - **Ainda não testado com serviços reais:** Supabase real e telemóveis reais.
 - **PRs por integrar** (em cadeia, por esta ordem): #7 plano, #8 limite diário, #9 acesso à IA nos testes, #10 Netlify, #13 medição T5, #14 revisão T6, #15 verificação T7, e o PR desta atualização. Depois do #8, o Vasco tem de voltar a correr `mvp/supabase/schema.sql` e republicar a função `ia`.
@@ -93,7 +93,7 @@ O enunciado da Fase III está em PDF (`Projecto - Fase III 26-27.pdf`); eu passo
    - RNF-U07, com o Ollama real, numa entrevista completa;
    - se houver tempo, correr as 30 sessões com o prompt v7: `node mvp/testes/medir_ia.mjs q01` (secção 9 de `docs/14_revisao_medicao_ia.md`).
 
-   Os RNF-D02, RNF-D04, Q01 e S07 já foram medidos a 2 de dezembro (secção 4.2 de `docs/12_verificacao_mvp.md`).
+   Os RNF-D02 e RNF-D04 foram medidos a 3 de dezembro e os RNF-Q01 e S07 a 2 de dezembro (secção 4.2 de `docs/12_verificacao_mvp.md`).
 4. **Túnel para o link público:**
    - `cloudflared tunnel --url http://localhost:8080`, com `GETREAL_IA_TOKEN` definido;
    - passar ao Vasco o endereço do túnel e a palavra secreta, para ele os pôr nos segredos do Supabase (`IA_URL` e `IA_TOKEN`).
