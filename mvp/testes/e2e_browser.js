@@ -79,18 +79,23 @@ export async function fase1() {
   ok(!!$('[data-estado="cargo-em-falta"]'), 'RI01: cargo em falta');
   await preencher('campoCargo', 'Programador júnior');
   await clicar('button[data-a="nivel"][data-arg="Alta"]');
+  ok($('button[data-a="duracao"][data-arg="5"]').getAttribute('aria-checked') === 'true', 'RF-08: duração de 5 minutos por omissão');
+  await clicar('button[data-a="duracao"][data-arg="10"]');
   await preencher('campoContexto', 'Foco em perguntas comportamentais');
   await clicar('button[data-a="continuarConfig"]');
   ok(await ecra('E05'), 'E04 > E05');
+  ok($('[data-estado="duracao"]').textContent.includes('10 minutos'), 'RF-08: E05 mostra a duração escolhida');
   ok(await ate(() => S().perfilEstado === 'ok'), 'perfil gerado');
   ok($('.perfil-top').textContent.includes('Marta Ribeiro'), 'perfil gerado pela IA no resumo');
   ok($('[data-estado="origem-perfil"]').textContent.includes('Gerado por IA'), 'origem do perfil indicada');
   ok(await ate(() => S().configs.length === 1), 'configuração guardada com o perfil');
+  ok(S().configs[0].duracao === 10, 'RF-08: a duração fica guardada na configuração');
 
   // Entrevista com respostas escritas (UC-001)
   G().painel.medirOlhar = false;
   await clicar('button[data-a="iniciarEntrevista"]');
   ok(await ecra('E06'), 'E05 > E06');
+  ok(S().ent.total === 600 && S().ent.restante > 590, 'RF-10: temporizador com a duração escolhida (10 min)');
   const respostas = {
     P1: 'Acabei a licenciatura em engenharia informática e fiz um projeto final em equipa com uma aplicação web.',
     P2: 'Gosto de trabalhar em equipas pequenas e quero aprender com programadores mais experientes.',

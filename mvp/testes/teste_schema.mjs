@@ -47,6 +47,10 @@ await como(A, `select guardar_configuracao($1)`, [JSON.stringify({ id: cfgId, ca
 ok((await como(A, `select count(*)::int n, max(nome) nome from perfil_entrevistador where configuracao_id = $1`, [cfgId])).rows[0].nome === 'Ana Lopes', 'editar a configuração substitui o perfil (1 perfil)');
 ok(/check/.test(await falha(A, `select guardar_configuracao($1)`, [JSON.stringify({ cargo: 'x', nivel: 'Alta' })]) || ''), 'RI01: cargo com 1 carácter é recusado');
 ok(/check/.test(await falha(A, `select guardar_configuracao($1)`, [JSON.stringify({ cargo: 'Analista', nivel: 'Extrema' })]) || ''), 'RI02: nível inválido é recusado');
+ok((await como(A, `select duracao from configuracao where id = $1`, [cfgId])).rows[0].duracao === 5, 'RF-08: duração de 5 minutos por omissão');
+await como(A, `select guardar_configuracao($1)`, [JSON.stringify({ id: cfgId, cargo: 'Programador júnior', nivel: 'Média', duracao: 10, contexto: '', guardada: true })]);
+ok((await como(A, `select duracao from configuracao where id = $1`, [cfgId])).rows[0].duracao === 10, 'RF-08: a duração escolhida fica guardada');
+ok(/check/.test(await falha(A, `select guardar_configuracao($1)`, [JSON.stringify({ cargo: 'Analista', nivel: 'Alta', duracao: 7 })]) || ''), 'RF-08: duração fora de 3, 5 e 10 é recusada');
 
 // Sessão completa
 const sessaoId = '33333333-3333-3333-3333-333333333333';

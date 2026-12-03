@@ -68,8 +68,9 @@ Prioridade MoSCoW: **M** (must, obrigatório no MVP), **S** (should). Os requisi
 | RF-05 | O utilizador edita a configuração antes de iniciar, e o perfil é gerado de novo. | UC-002 | O3 | S |
 | RF-06 | O utilizador guarda a configuração e reutiliza-a mais tarde sem nova geração do perfil. | UC-002 | O3, O6 | S |
 | RF-07 | Se o perfil não puder ser gerado, o utilizador pode tentar de novo ou usar perguntas base. | UC-002 | O1 | M |
+| RF-08 | O utilizador escolhe a duração da entrevista: 3, 5 ou 10 minutos (5 por omissão). Acrescentado depois dos testes do MVP (3 dez 2026). | UC-002 | O3 | S |
 | **UC-001 Realizar simulação de entrevista** | | | | |
-| RF-10 | O sistema inicia uma sessão de 5 minutos com a configuração escolhida. | UC-001 | O1 | M |
+| RF-10 | O sistema inicia uma sessão com a duração e a configuração escolhidas (5 minutos por omissão). | UC-001 | O1 | M |
 | RF-11 | O entrevistador faz cada pergunta com vídeo e voz do avatar e com legendas por baixo do avatar. | UC-001 | O1 | M |
 | RF-12 | Enquanto a IA prepara a pergunta, o avatar mostra uma animação de espera e o temporizador não conta. | UC-001 | O5 | M |
 | RF-13 | O utilizador responde por voz numa janela de resposta, e a resposta é transcrita pela aplicação (reconhecimento de voz do browser). | UC-001 | O1, O4 | M |
@@ -243,7 +244,7 @@ Mesma estrutura da ficha UC-001 da Fase II. A ficha UC-001 é a versão revista 
 - Reutilizar uma configuração guardada não chama o Serviço LLM.
 - Com o Serviço LLM indisponível, é possível treinar com perguntas base.
 
-**14. Rastreabilidade:** RF-01 a RF-07 · DSS-01 · E03, E04, E05 · Configuração, PerfilEntrevistador, PerguntaBase · O1, O3, O6.
+**14. Rastreabilidade:** RF-01 a RF-08 · DSS-01 · E03, E04, E05 · Configuração, PerfilEntrevistador, PerguntaBase · O1, O3, O6.
 
 ---
 
@@ -387,7 +388,7 @@ Liga cada objetivo aos requisitos, casos de uso, diagramas de sequência, entida
 |---|---|---|---|---|---|---|---|
 | O1 Treino realista | RF-02, RF-04, RF-10 a RF-14, RF-19, RF-20 | UC-001, UC-002 | DSS-01, DSS-02a, DSS-02b, DSS-02d | Sessão, Pergunta, ReaçãoSilêncio, Resposta, PerfilEntrevistador | E04 a E06 | Sim (IA simulada) | Sim: IA real (Ollama), voz do browser; avatar desenhado (desvio justificado) |
 | O2 Feedback personalizado | RF-18, RF-30 a RF-36 | UC-003 | DSS-03 | Relatório, AvaliaçãoParâmetro, Observação | E03, E07 | Sim (relatório simulado) | Sim: relatório gerado e validado; olhar medido no telemóvel |
-| O3 Controlo do utilizador | RF-01 a RF-03, RF-05, RF-06, RF-15 a RF-17 | UC-001, UC-002 | DSS-01, DSS-02b, DSS-02c | Configuração | E04, E05, E06 | Sim | Sim, incluindo entrevista em inglês (RF-03) |
+| O3 Controlo do utilizador | RF-01 a RF-03, RF-05, RF-06, RF-08, RF-15 a RF-17 | UC-001, UC-002 | DSS-01, DSS-02b, DSS-02c | Configuração | E04, E05, E06 | Sim | Sim, incluindo entrevista em inglês (RF-03) |
 | O4 Privacidade e RGPD | RF-13, RF-G01, RF-G02, RF-C06, RF-C07, RF-C09 | UC-001, UC-003, UC-004 | DSS-00, DSS-03, DSS-06 | Utilizador, Consentimento, Resposta | E01, E02, E07, E08, E12 | Parcial (sem conta; texto ainda fala de gravação) | Sim: conta, consentimento v3, apagar transcrição e conta, regras de acesso por linha |
 | O5 Latência percebida baixa | RF-12, RF-20 | UC-001 | DSS-02a, DS-C1 | Pergunta (latênciaMs) | E06 | Sim (animação "a pensar") | Sim: guião gerado no início; seguimento com percentil 90 de 3,1 s e relatório de 27,1 s (RNF-D02 e RNF-D04 cumpridos, prompt v8) |
 | O6 Continuidade do treino | RF-06, RF-34, RF-35, RF-C01 a RF-C03 | UC-002, UC-003, UC-004 | DSS-01, DSS-03, DSS-04 | Utilizador, Configuração, Sessão, Relatório | E03, E08, E09, E10 | Parcial (histórico em memória, sem conta) | Sim: dados no Supabase, sessão iniciada no dispositivo |

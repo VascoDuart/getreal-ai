@@ -184,7 +184,8 @@ button.chip { cursor: pointer; min-height: 44px; }
 .nota-peq { font-family: var(--mono); font-weight: 600; color: var(--acento); font-size: 15px; white-space: nowrap; }
 
 /* ---------- Mini avatar (E05) ---------- */
-.mini-avatar { width: 56px; height: 56px; border-radius: 999px; overflow: hidden; background: var(--video); border: 1px solid var(--contorno); flex: none; }
+.mini-avatar { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; background: var(--video); border: 1px solid var(--contorno); flex: none; }
+.mini-avatar svg { display: block; }
 .mini-avatar.base { display: grid; place-items: center; color: var(--sec); }
 .perfil-top { display: flex; gap: 12px; align-items: center; }
 .perfil-top strong { display: block; font-size: 17px; }
