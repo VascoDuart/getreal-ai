@@ -140,8 +140,8 @@ Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Functi
    Como o endereço do túnel muda, atualizar o segredo `IA_URL` antes de cada sessão (ou criar um túnel com nome fixo numa conta Cloudflare gratuita).
 
 ### 2.2 Aplicação
-1. Em `js/config.js`, preencher `supabaseUrl` e `supabaseAnonKey` (Project Settings > API). A chave "anon" é pública por definição.
-2. Netlify: novo site a partir do repositório GitHub, com Base directory `mvp`, Build command vazio e Publish directory `mvp`. O `netlify.toml` acrescenta cabeçalhos de segurança e só deixa publicados `index.html`, `css/` e `js/`: o resto da pasta (servidor local, testes, código da função, guia e configuração) responde 404 (verificado por `testes/teste_netlify.mjs`). Depois de publicar, confirmar no browser que, por exemplo, `/servidor-local.mjs` e `/testes/e2e.mjs` respondem 404.
+1. Não preencher `js/config.js` no repositório. No Netlify, em Site configuration > Environment variables, criar `SUPABASE_URL` e `SUPABASE_ANON_KEY` (Supabase > Project Settings > API). O comando de publicação do `netlify.toml` gera o `js/config.js` com esses valores.
+2. Netlify: novo site a partir do repositório GitHub, com Base directory `mvp`, Build command vazio (usa o do `netlify.toml`) e Publish directory `mvp`. O `netlify.toml` acrescenta cabeçalhos de segurança e só deixa publicados `index.html`, `css/` e `js/`: o resto da pasta (servidor local, testes, código da função, guia e configuração) responde 404 (verificado por `testes/teste_netlify.mjs`). Depois de publicar, confirmar no browser que, por exemplo, `/servidor-local.mjs` e `/testes/e2e.mjs` respondem 404.
 
 ## 3. Painel do facilitador
 
