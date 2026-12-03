@@ -78,23 +78,32 @@
     });
   }
 
-  /* Avatar do mockup v2: formas planas simples (sem fotografia) */
+  /* Avatar (redesign A claro): figura simples num escritório claro, no lugar do vídeo fotorrealista (sem fotografia) */
   function avatarSVG(mini) {
     const vb = mini ? '93 40 180 180' : '0 0 366 420';
     const tam = mini ? 'width="56" height="56"' : 'width="366" height="420"';
     return '<svg class="avatar" ' + tam + ' viewBox="' + vb + '" role="img" aria-label="Avatar do entrevistador, do peito para cima">' +
-      '<path d="M28 420 C 36 330, 96 292, 183 286 C 270 292, 330 330, 338 420 Z" fill="#2B3A52"/>' +
-      '<path d="M140 286 L 183 340 L 226 286 Z" fill="#E9EEF5"/>' +
-      '<path d="M173 306 L 183 322 L 193 306 L 189 384 L 183 392 L 177 384 Z" fill="#2E8F86"/>' +
-      '<rect x="158" y="230" width="50" height="66" rx="20" fill="#C99A7A"/>' +
+      (mini ? '<rect x="93" y="40" width="180" height="180" fill="#D7DCE1"/>' : '') +
+      '<rect x="236" y="0" width="122" height="230" rx="6" fill="#EEF1F4"/>' +
+      '<rect x="243" y="8" width="52" height="214" fill="#F7F9FA"/>' +
+      '<rect x="12" y="150" width="90" height="8" fill="#BCC4CC"/>' +
+      '<rect x="20" y="118" width="12" height="32" fill="#8E99A5"/>' +
+      '<rect x="34" y="124" width="10" height="26" fill="#A7B1BB"/>' +
+      '<rect x="46" y="114" width="14" height="36" fill="#7F8B98"/>' +
+      '<path d="M18 420 C 30 330, 96 292, 183 286 C 270 292, 336 330, 348 420 Z" fill="#2B3440"/>' +
+      '<path d="M150 288 L 183 350 L 216 288 Z" fill="#F2F4F7"/>' +
+      '<rect x="160" y="226" width="46" height="70" rx="20" fill="#A87C60"/>' +
       '<g class="cabeca">' +
-      '<ellipse cx="183" cy="150" rx="84" ry="102" fill="#D9AC8A"/>' +
-      '<path d="M99 140 C 95 58, 146 36, 186 38 C 236 40, 272 72, 267 140 C 257 100, 235 80, 186 78 C 140 78, 111 98, 99 140 Z" fill="#2C2420"/>' +
-      '<ellipse cx="153" cy="156" rx="8" ry="9" fill="#2C2420"/>' +
-      '<ellipse cx="213" cy="156" rx="8" ry="9" fill="#2C2420"/>' +
-      '<path d="M137 136 q 16 -9 32 0" stroke="#2C2420" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
-      '<path d="M197 136 q 16 -9 32 0" stroke="#2C2420" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
-      '<path class="boca" d="M164 208 q 19 10 38 0" stroke="#8E5A48" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="102" cy="158" rx="12" ry="22" fill="#B88A6C"/>' +
+      '<ellipse cx="264" cy="158" rx="12" ry="22" fill="#B88A6C"/>' +
+      '<ellipse cx="183" cy="150" rx="82" ry="100" fill="#C59A7B"/>' +
+      '<path d="M101 146 C 95 60, 146 38, 185 38 C 236 38, 274 66, 266 146 C 256 100, 232 82, 185 82 C 140 82, 112 100, 101 146 Z" fill="#2E211B"/>' +
+      '<ellipse cx="155" cy="160" rx="7" ry="8" fill="#1E1714"/>' +
+      '<ellipse cx="211" cy="160" rx="7" ry="8" fill="#1E1714"/>' +
+      '<path d="M139 140 q 16 -9 32 0" stroke="#3A2A22" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M195 140 q 16 -9 32 0" stroke="#3A2A22" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M184 172 l -7 26 h 14" stroke="#9C7258" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path class="boca" d="M164 214 q 19 10 38 0" stroke="#7E4F3E" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
       '</g></svg>';
   }
 
