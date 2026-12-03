@@ -91,6 +91,9 @@ Prioridade MoSCoW: **M** (must, obrigatório no MVP), **S** (should). Os requisi
 | RF-34 | O utilizador consulta o histórico de sessões e reabre os relatórios. | UC-003 | O6 | M |
 | RF-35 | O ecrã inicial mostra o último treino e o próximo foco (parâmetro com a nota mais baixa). | UC-003 | O2, O6 | S |
 | RF-36 | O utilizador exporta ou partilha o relatório. | UC-003 | O2 | S |
+| RF-37 | No relatório, o utilizador revê cada pergunta com a sua resposta e as reações ao silêncio (exceto se a transcrição foi apagada). Acrescentado a 3 dez 2026. | UC-003 | O2 | S |
+| RF-38 | O ecrã inicial mostra a evolução da nota global nos últimos treinos e as notas por parâmetro do último; o relatório e o último treino mostram a variação face ao treino anterior. Acrescentado a 3 dez 2026. | UC-003 | O2, O6 | S |
+| RF-39 | No fim do relatório, o utilizador treina o próximo passo ou repete a mesma entrevista. Acrescentado a 3 dez 2026. | UC-003 | O2, O6 | S |
 | RF-G02 | O utilizador apaga a transcrição de uma sessão; ficam só as notas e as explicações. | UC-003 | O4 | M |
 | **UC-004 Gerir conta** | | | | |
 | RF-C01 a RF-C08 | Criar conta, entrar, sessão iniciada no dispositivo, recuperar palavra-passe, terminar sessão, apagar conta, retirar consentimento, só ver os próprios dados. | UC-004 | O4, O6 | M |
@@ -303,7 +306,7 @@ Mesma estrutura da ficha UC-001 da Fase II. A ficha UC-001 é a versão revista 
 - Com o Serviço LLM indisponível, a sessão aparece no histórico como "Relatório pendente" e pode ser gerada depois.
 - Depois de apagar a transcrição, o relatório mostra só as notas e as explicações.
 
-**14. Rastreabilidade:** RF-30 a RF-36, RF-G02 · DSS-03 · E03, E07, E08 · Relatório, AvaliaçãoParâmetro, Observação · O2, O4, O6.
+**14. Rastreabilidade:** RF-30 a RF-39, RF-G02 · DSS-03 · E03, E07, E08 · Relatório, AvaliaçãoParâmetro, Observação · O2, O4, O6.
 
 ---
 
@@ -387,8 +390,8 @@ Liga cada objetivo aos requisitos, casos de uso, diagramas de sequência, entida
 | Objetivo | Requisitos | Caso de uso | Diagramas de sequência | Entidades | Ecrãs | Protótipo da Meta 2 | MVP (Meta 3) |
 |---|---|---|---|---|---|---|---|
 | O1 Treino realista | RF-02, RF-04, RF-10 a RF-14, RF-19, RF-20 | UC-001, UC-002 | DSS-01, DSS-02a, DSS-02b, DSS-02d | Sessão, Pergunta, ReaçãoSilêncio, Resposta, PerfilEntrevistador | E04 a E06 | Sim (IA simulada) | Sim: IA real (Ollama), voz do browser; avatar desenhado (desvio justificado) |
-| O2 Feedback personalizado | RF-18, RF-30 a RF-36 | UC-003 | DSS-03 | Relatório, AvaliaçãoParâmetro, Observação | E03, E07 | Sim (relatório simulado) | Sim: relatório gerado e validado; olhar medido no telemóvel |
+| O2 Feedback personalizado | RF-18, RF-30 a RF-39 | UC-003 | DSS-03 | Relatório, AvaliaçãoParâmetro, Observação | E03, E07 | Sim (relatório simulado) | Sim: relatório gerado e validado; olhar medido no telemóvel |
 | O3 Controlo do utilizador | RF-01 a RF-03, RF-05, RF-06, RF-08, RF-15 a RF-17 | UC-001, UC-002 | DSS-01, DSS-02b, DSS-02c | Configuração | E04, E05, E06 | Sim | Sim, incluindo entrevista em inglês (RF-03) |
 | O4 Privacidade e RGPD | RF-13, RF-G01, RF-G02, RF-C06, RF-C07, RF-C09 | UC-001, UC-003, UC-004 | DSS-00, DSS-03, DSS-06 | Utilizador, Consentimento, Resposta | E01, E02, E07, E08, E12 | Parcial (sem conta; texto ainda fala de gravação) | Sim: conta, consentimento v3, apagar transcrição e conta, regras de acesso por linha |
 | O5 Latência percebida baixa | RF-12, RF-20 | UC-001 | DSS-02a, DS-C1 | Pergunta (latênciaMs) | E06 | Sim (animação "a pensar") | Sim: guião gerado no início; seguimento com percentil 90 de 3,1 s e relatório de 27,1 s (RNF-D02 e RNF-D04 cumpridos, prompt v8) |
-| O6 Continuidade do treino | RF-06, RF-34, RF-35, RF-C01 a RF-C03 | UC-002, UC-003, UC-004 | DSS-01, DSS-03, DSS-04 | Utilizador, Configuração, Sessão, Relatório | E03, E08, E09, E10 | Parcial (histórico em memória, sem conta) | Sim: dados no Supabase, sessão iniciada no dispositivo |
+| O6 Continuidade do treino | RF-06, RF-34, RF-35, RF-38, RF-39, RF-C01 a RF-C03 | UC-002, UC-003, UC-004 | DSS-01, DSS-03, DSS-04 | Utilizador, Configuração, Sessão, Relatório | E03, E08, E09, E10 | Parcial (histórico em memória, sem conta) | Sim: dados no Supabase, sessão iniciada no dispositivo |
