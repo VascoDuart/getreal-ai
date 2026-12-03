@@ -126,6 +126,7 @@
       <tr><td>Serviço LLM</td><td>Fornecedor comercial</td><td>Modelo aberto <code>qwen3:8b</code> (Ollama) no computador do grupo: custo zero e nenhum fornecedor de IA recebe os dados.</td></tr>
     </tbody>
   </table>
+  <div class="bloco-inteiro">
   <h2>Âmbito do MVP</h2>
   <div class="duas">
     <div>
@@ -148,6 +149,7 @@
         <li>Gravação de áudio ou vídeo; contestar avaliações.</li>
       </ul>
     </div>
+  </div>
   </div>
   <h2>Stakeholders e objetivos</h2>
   <p>Mantêm-se os stakeholders da Fase I (utilizador final, universidades e RH, equipa de desenvolvimento, DPO/CNPD, lojas de aplicações) e os seis objetivos do produto, O1 a O6 (<code>docs/09_casos_de_uso.md</code>, secção 3): treino realista (O1), feedback personalizado (O2), controlo do utilizador (O3), privacidade e RGPD (O4), latência percebida baixa (O5) e continuidade do treino (O6).</p>
@@ -214,15 +216,15 @@
     </tbody>
   </table>
   <figure><img class="diag" src="../docs/verificacao_mvp/DS-C2.png"><figcaption>Figura 3 - DS-C2: componentes do MVP na simulação de entrevista</figcaption></figure>
-  <figure><img class="diag alta" src="../docs/diagramas_sequencia/DSS-02b.png"><figcaption>Figura 4 - DSS-02b: reação ao silêncio prolongado conforme o nível</figcaption></figure>
+  <figure><img class="diag media" src="../docs/diagramas_sequencia/DSS-02b.png"><figcaption>Figura 4 - DSS-02b: reação ao silêncio prolongado conforme o nível</figcaption></figure>
 </section>
 
 <!-- ============================ 5 ============================ -->
-<section class="secao quebra">
+<section class="secao">
   <h1>5. Modelo de domínio</h1>
   <p class="nota">Detalhe: <code>docs/07_modelo_dominio.md</code> (Aula 10), com atributos, multiplicidades e regras de integridade; implementado em <code>mvp/supabase/schema.sql</code>.</p>
-  <figure><img class="diag media" src="../docs/modelo_dominio/MD-01.png"><figcaption>Figura 5 - Modelo de domínio (vista geral)</figcaption></figure>
   <p>Entidades principais: <strong>Utilizador</strong>, <strong>Consentimento</strong>, <strong>Configuração</strong>, <strong>PerfilEntrevistador</strong>, <strong>Sessão</strong>, <strong>Pergunta</strong>, <strong>Resposta</strong>, <strong>ReaçãoSilêncio</strong>, <strong>Relatório</strong>, <strong>AvaliaçãoParâmetro</strong> e <strong>Observação</strong>. Regras relevantes: um utilizador só lê e altera os seus dados (regras de acesso por linha); a nota global é a média das notas por parâmetro; o tempo da entrevista não passa da duração escolhida (3, 5 ou 10 minutos, no máximo 600 s) e só conta o tempo das respostas, não a fala do entrevistador, o "a pensar", as pausas nem os diálogos (RI04); apagar a transcrição remove o texto das respostas mas mantém o relatório; apagar a conta remove tudo.</p>
+  <figure><img class="diag media" src="../docs/modelo_dominio/MD-01.png"><figcaption>Figura 5 - Modelo de domínio (vista geral)</figcaption></figure>
 </section>
 
 <!-- ============================ 6 ============================ -->
@@ -292,7 +294,7 @@
   <h2>Estado dos 45 requisitos não funcionais</h2>
   <table class="inteira">
     <thead><tr><th>Cumpridos</th><th>Em parte</th><th>Não cumpridos</th><th>Por medir</th><th>Por configurar</th></tr></thead>
-    <tbody><tr><td class="c">31</td><td class="c">5</td><td class="c">0</td><td class="c">8</td><td class="c">1</td></tr></tbody>
+    <tbody><tr><td class="c">32</td><td class="c">5</td><td class="c">0</td><td class="c">8</td><td class="c">0</td></tr></tbody>
   </table>
   <h2>Medições com o modelo real (<code>qwen3:8b</code>)</h2>
   <table>
@@ -307,7 +309,7 @@
   <h2>Evolução do prompt</h2>
   <p>A medição encontrou defeitos que foram corrigidos de forma iterativa, cada um com teste automático: injeção (v5), silêncios que repetiam a pergunta e formas do português do Brasil (v6), silêncios narrados na primeira pessoa e relatório em inglês misturado com português (v7), relatório e seguimento mais curtos para cumprir a latência (v8). Os 97 testes do núcleo da IA e o teste do esquema passam no <code>main</code> (<code>npm run testes</code>); no teste de ponta a ponta no browser, a fase 1 passa com 36 de 36 verificações e a fase 6 com 12 de 12, incluindo a duração, a revisão das respostas e a evolução.</p>
   <h2>Por medir</h2>
-  <p>RNF-U01 a RNF-U04 (testes de usabilidade, secção 9); voz, câmara e olhar em telemóveis reais (RNF-C01, RNF-A04, RNF-D05); erro de transcrição (RNF-F07); região UE e limites no Supabase publicado (RNF-P05, RNF-S08).</p>
+  <p>RNF-U01 a RNF-U04 (testes de usabilidade, secção 9); voz, câmara e olhar em telemóveis reais (RNF-C01, RNF-A04, RNF-D05); erro de transcrição (RNF-F07); limite de criação de contas no Supabase publicado (RNF-S08). O RNF-P05 fica cumprido: o projeto publicado está em eu-west-1 (Irlanda).</p>
 </section>
 
 <!-- ============================ 9 ============================ -->
