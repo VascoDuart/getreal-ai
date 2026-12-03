@@ -546,6 +546,14 @@ $$;
 revoke execute on function public.devolver_uso_ia(uuid) from public, anon, authenticated;
 grant execute on function public.devolver_uso_ia(uuid) to service_role;
 
+-- Permissões das tabelas: os projetos novos do Supabase já não as dão por omissão (3 dez 2026).
+-- Quem tem sessão iniciada lê e escreve; as regras de acesso por linha acima limitam cada pessoa aos seus dados
+-- (no uso_ia só há regra de leitura, por isso o utilizador não consegue alterar o próprio limite). O "anon" não recebe nada.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+
 -- Permissões: só quem tem sessão iniciada usa as funções
 revoke execute on function public.guardar_configuracao(jsonb), public.guardar_sessao(jsonb), public.guardar_relatorio(uuid, jsonb),
   public.apagar_transcricao(uuid), public.sessao_json(uuid), public.carregar_dados(), public.apagar_conta(),
