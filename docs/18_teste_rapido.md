@@ -68,16 +68,20 @@ Versão curta dos testes de `docs/11_testes_usabilidade.md`, para fazer hoje com
 
 ---
 
-## Folha de resultados (preencher com as respostas reais)
+## Folha de resultados (respostas reais, 3 de dezembro de 2026)
+
+Cinco participantes, conhecidos do grupo, identificados como U1 a U5 por ordem alfabética dos nomes. Os questionários com os nomes ficam fora do repositório (RGPD). Sem observador a registar o perfil, a causa das dificuldades nem a verificação da P4.
+
+**Resultado:** taxa de sucesso sem ajuda de 90 % (P1 e P2: 9 de 10); facilidade média de 4,8 em 5; 4 de 5 hesitaram no máximo uma vez.
 
 | Participante | Perfil (técnico ou não) | P1 | P2 | P3 | P4 (certo?) | P5 | Dificuldade observada |
 |---|---|---|---|---|---|---|---|
-| U1 | | | | | | | |
-| U2 | | | | | | | |
-| U3 | | | | | | | |
-| U4 | | | | | | | |
-| U5 | | | | | | | |
-| **Resultado** | | __ / 5 | __ / 5 | __ com A ou B | __ / 5 | média __ | |
+| U1 | não registado | A | A | A (nunca) | Clareza (não verificado) | 5 | não registada |
+| U2 | não registado | A | A | C (duas ou três vezes) | Resposta a seguimentos (não verificado) | 4 | não registada |
+| U3 | não registado | A | A | B (uma vez) | Estrutura das respostas (não verificado) | 5 | não registada |
+| U4 | não registado | A | B (com ajuda) | B (uma vez) | Contacto visual (não verificado) | 5 | não registada |
+| U5 | não registado | A | A | B (uma vez) | Estrutura das respostas (não verificado) | 5 | não registada |
+| **Resultado** | | **5 / 5** | **4 / 5** | **4 com A ou B** | 5 / 5 indicaram um parâmetro; nenhum "não percebi" | **média 4,8** | |
 
 **Para o diapositivo 14 e a secção 9 do relatório:**
 - **Taxa de sucesso média:** (P1 + P2 + P4 com sucesso) ÷ 15.

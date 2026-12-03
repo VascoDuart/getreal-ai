@@ -332,32 +332,32 @@ const HEX = { fundo: 'F4F6F8', escuro: '0E1116', acento: '0B7A71', acentoClaro: 
   s.addNotes('A cor indica o impacto. Detalhe e matriz de impacto em docs/10_rnf_anti_personas.md, secção 2.');
 
   // =========================================================
-  // 14. Usabilidade
+  // 14. Usabilidade (teste rápido de 3 dez, docs/18_teste_rapido.md)
   s = slide('Qualidade');
   kicker(s, 'Usabilidade');
-  titulo(s, 'Testes com 5 participantes: 7 tarefas e questionário SUS');
-  cartao(s, 0.6, 1.75, 5.6, 5.0, 'Método');
-  texto(s, 'MÉTODO', { x: 0.9, y: 1.98, w: 5, h: 0.3, fontSize: 12, bold: true, charSpacing: 1, color: C.accent1 });
-  texto(s, 'Tarefas reais no MVP, um participante de cada vez. Um observador regista sucesso, tempo, erros e ajudas; no fim, o SUS.', { x: 0.9, y: 2.3, w: 5.0, h: 0.95, fontSize: 15 });
-  ['Criar conta', 'Configurar', 'Entrevista com pausa', 'Ler o relatório', 'Apagar a transcrição', 'IA indisponível', 'Apagar a conta'].forEach((t, i) => {
-    const y = 3.35 + i * 0.47;
-    circuloNumero(s, 'T' + (i + 1), 0.9, y, 0.4);
-    texto(s, t, { x: 1.45, y: y + 0.03, w: 4.5, h: 0.36, fontSize: 15 });
+  titulo(s, 'Teste rápido com 5 participantes: 3 tarefas e 5 perguntas');
+  cartao(s, 0.6, 1.75, 5.0, 5.0, 'Método');
+  texto(s, 'MÉTODO', { x: 0.9, y: 1.98, w: 4.5, h: 0.3, fontSize: 12, bold: true, charSpacing: 1, color: C.accent1 });
+  texto(s, 'MVP publicado, IA real, um participante de cada vez. Depois das tarefas, 5 perguntas de escolha múltipla (cerca de 3 minutos).', { x: 0.9, y: 2.3, w: 4.4, h: 1.25, fontSize: 15 });
+  ['Criar conta e chegar ao início', 'Entrevista de 3 minutos, com pausa', 'Ler o relatório'].forEach((t, i) => {
+    const y = 3.7 + i * 0.58;
+    circuloNumero(s, 'T' + (i + 1), 0.9, y, 0.42);
+    texto(s, t, { x: 1.5, y: y + 0.04, w: 3.9, h: 0.38, fontSize: 15 });
   });
-  const preencher = { cor: 'FFFBF5', linha: C.accent3, traco: 'dash', espessura: 1.25, semSombra: true };
-  cartao(s, 6.6, 1.75, 2.95, 2.2, 'Taxa de sucesso', preencher);
-  texto(s, '__ %', { x: 6.85, y: 1.95, w: 2.5, h: 0.95, fontSize: 44, bold: true, color: C.accent3 });
-  texto(s, 'taxa de sucesso média das tarefas (alvo: 80 % ou mais)', { x: 6.85, y: 2.95, w: 2.5, h: 0.8, fontSize: 14 });
-  cartao(s, 9.75, 1.75, 2.95, 2.2, 'SUS médio', preencher);
-  texto(s, '__', { x: 10.0, y: 1.95, w: 2.5, h: 0.95, fontSize: 44, bold: true, color: C.accent3 });
-  texto(s, 'SUS médio (alvo: 70 ou mais, RNF-U04)', { x: 10.0, y: 2.95, w: 2.5, h: 0.8, fontSize: 14 });
-  cartao(s, 6.6, 4.2, 6.1, 1.2, 'Problemas encontrados', preencher);
-  texto(s, 'PROBLEMAS ENCONTRADOS', { x: 6.85, y: 4.35, w: 5.6, h: 0.3, fontSize: 12, bold: true, charSpacing: 1, color: C.accent3 });
-  texto(s, 'A preencher: 2 ou 3 problemas, com a tarefa e quantos participantes.', { x: 6.85, y: 4.7, w: 5.6, h: 0.6, fontSize: 14, color: C.accent5 });
-  cartao(s, 6.6, 5.55, 6.1, 1.2, 'Melhorias', preencher);
-  texto(s, 'MELHORIAS', { x: 6.85, y: 5.7, w: 5.6, h: 0.3, fontSize: 12, bold: true, charSpacing: 1, color: C.accent3 });
-  texto(s, 'A preencher: o que foi corrigido no MVP e o que fica proposto.', { x: 6.85, y: 6.05, w: 5.6, h: 0.6, fontSize: 14, color: C.accent5 });
-  s.addNotes('Os campos a tracejado laranja recebem os resultados dos testes (docs/11_testes_usabilidade.md, Anexo C). Se os testes não estiverem feitos: apresentar o método e dizer que os resultados entram no relatório final.');
+  texto(s, 'Versão curta, feita no dia: autorrelato, sem tempos nem SUS completo.', { x: 0.9, y: 5.65, w: 4.4, h: 0.9, fontSize: 13, italic: true, color: C.accent5 });
+  [['90 %', 'taxa de sucesso sem ajuda (criar conta 5 de 5; entrevista 4 de 5)'], ['4,8 / 5', 'facilidade média; 5 de 5 deram 4 ou 5']].forEach((m, i) => {
+    const x = 6.0 + i * 3.4;
+    cartao(s, x, 1.75, 3.15, 2.2, 'Resultado ' + m[0]);
+    texto(s, m[0], { x: x + 0.25, y: 1.95, w: 2.7, h: 0.95, fontSize: 44, bold: true, color: C.accent1 });
+    texto(s, m[1], { x: x + 0.25, y: 2.95, w: 2.7, h: 0.85, fontSize: 14 });
+  });
+  cartao(s, 6.0, 4.2, 6.55, 1.2, 'Problemas encontrados');
+  texto(s, 'PROBLEMAS ENCONTRADOS', { x: 6.25, y: 4.35, w: 6.1, h: 0.3, fontSize: 12, bold: true, charSpacing: 1, color: C.accent4 });
+  texto(s, '1 em 5 precisou de ajuda na entrevista; 4 em 5 hesitaram no máximo uma vez, 1 hesitou duas ou três vezes.', { x: 6.25, y: 4.68, w: 6.1, h: 0.65, fontSize: 14 });
+  cartao(s, 6.0, 5.55, 6.55, 1.2, 'Próximo passo');
+  texto(s, 'PRÓXIMO PASSO', { x: 6.25, y: 5.7, w: 6.1, h: 0.3, fontSize: 12, bold: true, charSpacing: 1, color: C.accent1 });
+  texto(s, 'Repetir com o guião completo (observação, tempos e SUS) para achar a causa de cada hesitação.', { x: 6.25, y: 6.03, w: 6.1, h: 0.65, fontSize: 14 });
+  s.addNotes('Resultados reais de 5 participantes (U1 a U5), a 3 dez, em docs/18_teste_rapido.md e no relatório, secção 9. Dizer as limitações: conhecidos do grupo, autorrelato, sem tempos nem SUS; a pergunta sobre o pior parâmetro do relatório não foi verificada no ecrã. Os RNF-U01 a U04 continuam por medir com o guião completo.');
 
   // =========================================================
   // 15. Utilização de IA

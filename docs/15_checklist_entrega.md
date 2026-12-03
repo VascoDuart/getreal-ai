@@ -29,7 +29,7 @@ O enunciado pede que a apresentação demonstre cinco pontos e inclua um cenári
 
 ### A5. Usabilidade (testes com utilizadores, problemas e melhorias)
 - [x] Guião, tarefas T1 a T7, SUS e folhas de registo (`docs/11_testes_usabilidade.md`).
-- [ ] **Fazer os testes com 5 participantes** (mínimo do enunciado): taxa de sucesso por tarefa, erros, dificuldades e SUS. Responsável: grupo.
+- [~] Teste rápido com 5 participantes feito a 3 dez (`docs/18_teste_rapido.md`): sucesso sem ajuda 90 %, facilidade 4,8 em 5, hesitações contadas. Autorrelato, sem tempos nem SUS; o guião completo fica para uma próxima ronda.
 - [ ] Preencher o Anexo C de `docs/11_testes_usabilidade.md` (resultados consolidados).
 - [ ] Escolher 2 ou 3 problemas encontrados e, se houver tempo, corrigir um pequeno para mostrar como melhoria introduzida.
 - [~] Diapositivo "Usabilidade" com o método; faltam os números (marcados com [__]).
