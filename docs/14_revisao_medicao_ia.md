@@ -124,4 +124,25 @@ Decisão do João: corrigir também Q4 a Q9. Prompt `v6-2026-12-02`; 14 testes n
 
 **Continua por corrigir:** verbos coordenados depois de "Tu" ("Não respondeste ... e ficou em silêncio"), "a sua capacidade" num relatório em "tu" ("sua" pode referir-se à empresa, por isso não se troca automaticamente), erros de acentuação do modelo ("Incluiste") e as notas mais baixas no nível Alta para as mesmas respostas.
 
-**Por verificar:** uma nova medição com o `qwen3:8b` (as correções só foram aplicadas às respostas gravadas; quando o Ollama estiver livre, `node mvp/testes/medir_ia.mjs q01 --sessoes 1,2,3,6`).
+**Verificação com o modelo real:** feita a 3 de dezembro (secção 9).
+
+## 9. Medição do v6 com o modelo real e defeitos Q10 a Q12 (3 de dezembro)
+
+Sessões 1, 2, 3 e 6 da corrida q01 (Baixa, Média e Alta em português; Alta em inglês), com o `qwen3:8b`. Resultados em `docs/medicao_ia/q01_2026-12-03_v6.json` e `q01_2026-12-03_v7.json`.
+
+**Prompt v6:** 4 de 4 sessões sem falhas. Q5 e Q6 confirmados: nenhuma forma do Brasil, nenhum "Tu" a abrir a frase e nenhum imperativo em "você" nos relatórios em português. Apareceram três defeitos:
+
+| Defeito | Exemplo (v6 ou v7) | Ocorrências |
+|---|---|---|
+| Q10 | 1.º silêncio narrado na primeira pessoa ou a prometer um exemplo que não vem: "Espero um momento e sugiro que o candidato comece a falar...", "Let me give you an example to start with." | 3 de 3 em português (v6) e 2 em inglês (v6 e v7) |
+| Q11 | Relatório de uma entrevista em inglês com as explicações das notas em português ("Tu falaste com clareza..."). Já acontecia antes: 7 de 7 sessões em inglês de 2 dez | 1 de 1 (v6) |
+| Q12 | 2.º silêncio que faz uma pergunta nova ("Vamos à pergunta seguinte. Pode dizer-me como se prepara...?") ou que não passa à seguinte ("Please give me an example.") | 3 de 4 (v7) |
+
+**Correções (prompt `v7-2026-12-03`, 8 testes novos, 91 no núcleo):**
+- Q10: o prompt deixa de dar o exemplo errado "<nome> espera um momento e diz", que o modelo passou a copiar na primeira pessoa, e passa a dizer que as falas nunca descrevem ações, nunca falam "do candidato" e nunca prometem um exemplo. A validação troca pela fala de recurso do nível as falas que começam por uma ação ("Espero", "Aguardo", "Reforcei", "Wait a moment"), que falam "do candidato" ou que prometem um exemplo.
+- Q11: o pedido do relatório em inglês deixa de mandar escrever as explicações em "tu" (a regra entrava em conflito com a regra do idioma) e passa a pedi-las em inglês. Se mesmo assim vier uma frase em português, fica pelo menos em "tu" sem o "Tu" inicial.
+- Q12: no 2.º silêncio, as frases com pergunta são retiradas; se o que fica não passar à pergunta seguinte, usa-se a fala de recurso.
+
+**Prompt v7, com o modelo real:** 4 de 4 sessões sem falhas; as explicações do relatório em inglês saem em inglês; os três 1.º silêncios em português são falas ditas ao candidato e seguem o nível ("Pode começar por mencionar o que fez no seu último projeto.", "Preciso que me dê um exemplo concreto, por favor."). A correção do Q12 e o padrão alargado do Q10 foram verificados sobre as 16 falas de silêncio gravadas no v6 e no v7: todas ficam corretas.
+
+**Continua por corrigir** (sem mudanças em relação à secção 8): verbos coordenados depois de "Tu", "a sua" em relatórios em "tu", erros de acentuação do modelo e notas mais baixas no nível Alta. Com 4 sessões, a medição confirma o sentido das correções mas não substitui a corrida completa de 30 sessões.
