@@ -204,6 +204,22 @@
       notaGlobal: r.notaGlobal
     };
   }
+  /* Sessão avaliada imediatamente anterior a s (S.sessoes vai da mais recente para a mais antiga) */
+  function sessaoAnteriorA(s) {
+    const i = S.sessoes.indexOf(s);
+    if (i < 0) return null;
+    return S.sessoes.slice(i + 1).find(function (x) { return sEstado(x) === 'ok'; }) || null;
+  }
+  /* Etiqueta com a variação da nota de um parâmetro em relação ao treino anterior */
+  function variacaoParam(p, pa) {
+    if (!pa || !p.avaliado || !pa.avaliado) return '';
+    const d = Math.round((p.nota - pa.nota) * 10) / 10;
+    const n = String(Math.abs(d)).replace('.', ',');
+    if (d === 0) return '<span class="variacao igual" aria-label="Igual ao treino anterior">=</span>';
+    return d > 0
+      ? '<span class="variacao sobe" aria-label="Mais ' + n + ' do que no treino anterior">+' + n + '</span>'
+      : '<span class="variacao desce" aria-label="Menos ' + n + ' do que no treino anterior">-' + n + '</span>';
+  }
   /* RI14: média dos parâmetros avaliados, com uma casa decimal (calculada pela aplicação, não pelo LLM) */
   function calcularNotaGlobal(parametros) {
     const n = parametros.map(function (p) { return p.nota; });
@@ -774,13 +790,16 @@
       h += faixa('erro', 'alert-triangle', 'Não foi possível exportar o relatório.', 'Permite janelas novas neste site ou usa "Copiar texto".', '<button class="btn-peq" data-a="tentarExport">Tentar novamente</button>', 'exportar-erro');
     }
     h += '<p class="aviso-treino" data-estado="aviso-treino">' + ic('info', 16) + AVISO_TREINO + '</p>';
-    h += '<p class="sec peq">' + esc(sCargo(s)) + ' · Agressividade ' + sNivel(s).toLowerCase() + ' · ' + sData(s) + ' · ' + sDuracao(s) +
+    h += '<p class="sec peq">' + esc(sCargo(s)) + ' · Agressividade ' + sNivel(s).toLowerCase() + ' · ' + sData(s) + ' · Duração ' + sDuracao(s) +
       (s.modo !== 'normal' ? ' · ' + s.modo : '') + '</p>';
     h += '<div class="cartao"><span class="rotulo">Nota global</span><div class="nota-global"><strong id="notaGlobal">' + notaTxt(r.notaGlobal) + '</strong><span>/ 10</span></div></div>';
     if (apagado) h += faixa('info', 'trash-2', 'Transcrição apagada.', 'Ficam as notas e as explicações, sem excertos.');
     h += '<h2 class="sub">Notas por parâmetro</h2>';
+    const anterior = sessaoAnteriorA(s);
+    const rAnt = anterior ? relUI(anterior) : null;
     r.parametros.forEach(function (p) {
-      h += '<div class="cartao" data-param="' + p.id + '"><div class="param-top"><strong>' + p.nome + '</strong><span class="param-nota"><b>' + (p.avaliado ? p.nota + ' / 10' : '-') + '</b></span></div>' +
+      const pa = rAnt ? rAnt.parametros.find(function (x) { return x.id === p.id; }) : null;
+      h += '<div class="cartao" data-param="' + p.id + '"><div class="param-top"><strong>' + p.nome + '</strong><span class="param-nota">' + variacaoParam(p, pa) + '<b>' + (p.avaliado ? p.nota + ' / 10' : '-') + '</b></span></div>' +
         '<div class="barra' + (p.avaliado ? '' : ' cinza') + '"><span style="width:' + (p.avaliado ? p.nota * 10 : 0) + '%"></span></div>' +
         '<p class="sec" style="font-size:14px">' + esc(p.explicacao) + '</p></div>';
     });
@@ -791,10 +810,24 @@
       return '<li>' + esc(a.texto) + (a.excerto ? '<span class="citacao">"' + esc(a.excerto) + '"</span>' : '') + '</li>';
     }).join('') + '</ul>';
     h += '<div class="cartao"><span class="rotulo">Próximo passo sugerido</span><p style="margin:0;line-height:1.45">' + esc(r.proximo) + '</p></div>';
+    if (!apagado) {
+      const itens = (s.perguntas || []).filter(function (p) { return p.tipo !== 'abertura' && p.tipo !== 'despedida'; });
+      if (itens.length) {
+        h += '<h2 class="sub">As tuas respostas</h2>';
+        itens.forEach(function (p, i) {
+          const resp = p.resposta && p.resposta.texto ? '<p class="resposta-texto">' + esc(p.resposta.texto) + '</p>' : '<p class="sec">Sem resposta</p>';
+          const reac = (p.reacoes || []).map(function (rc) { return '<p class="resposta-reacao">' + esc(rc.texto) + '</p>'; }).join('');
+          h += '<details class="cartao resposta-item" data-estado="resposta-item"><summary><span class="resposta-num">' + (i + 1) + '.</span><span class="resposta-perg">' + esc(p.texto) + '</span></summary>' +
+            '<div class="resposta-corpo">' + reac + resp + '</div></details>';
+        });
+      }
+    }
     h += '<p class="sec peq">Gerado por ' + esc(s.relatorio.modeloIA || '-') + (s.relatorio.versaoPrompt && s.relatorio.versaoPrompt !== '-' ? ' · prompt ' + esc(s.relatorio.versaoPrompt) : '') + '</p>';
     h += '<button class="btn sec" data-a="partilhar">' + ic('share', 18) + 'Exportar/partilhar</button>';
     if (!apagado) h += '<button class="btn perigo" data-a="pedirApagar" data-arg="' + s.id + '">' + ic('trash-2', 18) + 'Apagar transcrição</button>';
-    h += '</div><div class="rodape"><button class="btn prim" data-a="irInicio">Voltar ao início</button></div>';
+    h += '<button class="btn sec" data-a="repetirSessao" data-arg="' + s.id + '">' + ic('refresh-cw', 18) + 'Repetir esta entrevista</button>';
+    h += '<button class="btn-texto centro" data-a="irInicio">Voltar ao início</button>';
+    h += '</div><div class="rodape"><button class="btn prim" data-a="treinarFoco" data-arg="' + s.id + '" ' + (podeTreinar() ? '' : 'disabled') + '>Treinar o próximo passo</button></div>';
     return h;
   };
 
@@ -1781,6 +1814,15 @@
       S.config = { cargo: sCargo(s), nivel: sNivel(s), duracao: durMin(s.configuracao), contexto: (s.configuracao && s.configuracao.contexto) || '', guardar: false, idGuardada: null, foco: C.focos[p.id] };
       S.modoBase = false;
       log('Treinar este ponto: ' + C.focos[p.id]);
+      gerarPerfilAsync();
+      ir('E05');
+    },
+    repetirSessao: function (el, id) {
+      const s = S.sessoes.find(function (x) { return x.id === id; });
+      if (!s) return;
+      S.config = { cargo: sCargo(s), nivel: sNivel(s), duracao: durMin(s.configuracao), contexto: (s.configuracao && s.configuracao.contexto) || '', guardar: false, idGuardada: null };
+      S.modoBase = false;
+      log('Repetir esta entrevista: ' + sCargo(s) + ' (' + sNivel(s) + ')');
       gerarPerfilAsync();
       ir('E05');
     },

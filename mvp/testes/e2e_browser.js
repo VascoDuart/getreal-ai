@@ -150,6 +150,10 @@ export async function fase1() {
   ok($('[data-estado="aviso-treino"]').textContent.includes('Não é uma avaliação de recrutamento'), 'RNF-Q03: aviso de relatório de treino');
   ok($('[data-param="contacto"]').textContent.includes('Não avaliado'), 'contacto visual não avaliado sem medição');
   ok(!$('[data-a="contestar"]'), 'contestar já não existe');
+  ok($('[data-estado="relatorio"] p.sec.peq').textContent.includes('Duração'), 'E07: o cabeçalho mostra "Duração"');
+  const itensResp = $$('[data-estado="resposta-item"]');
+  ok(itensResp.length > 0 && Object.values(respostas).some((t) => itensResp[0].textContent.includes(t)), 'E07: rever as respostas (a primeira mostra a resposta escrita)');
+  ok(!!$('button[data-a="treinarFoco"]') && !!$('button[data-a="repetirSessao"]'), 'E07: botões "Treinar o próximo passo" e "Repetir esta entrevista"');
   return linhas;
 }
 
