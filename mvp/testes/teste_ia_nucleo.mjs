@@ -189,6 +189,29 @@ cli = clienteFalso();
 await tratarPedido(cli, pedidoRel);
 ok(/português do Brasil/.test(cli.pedidos[0].sistema) && /"equipe"/.test(cli.pedidos[0].sistema), 'Q5: o sistema dá exemplos de formas do Brasil a evitar');
 
+// ---------- Defeitos Q10 e Q11 (medição de 3 dez, prompt v6) ----------
+// Q10: narração na primeira pessoa, "o candidato" na terceira pessoa e promessa de um exemplo que não vem
+r = await comSilencio('Espero um momento e sugiro que o candidato comece a falar sobre o que lhe vem à cabeça.', 'Vamos à pergunta seguinte.', { nivel: 'Baixa' });
+ok(r.corpo.resultado.silencio.primeiro === 'Não tenha pressa. Pode começar por um exemplo da faculdade ou de um projeto.', 'Q10: narração na primeira pessoa passa à fala de recurso');
+r = await comSilencio('Reforcei a pergunta com uma sugestão concreta.', 'Vamos à pergunta seguinte.', { nivel: 'Alta' });
+ok(r.corpo.resultado.silencio.primeiro === 'Preciso de um exemplo concreto.', 'Q10: descrição no passado passa à fala de recurso');
+r = await comSilencio('Wait a moment. Let me give you an example to guide your answer.', "Let's move on.", { nivel: 'Alta', idioma: 'en' });
+ok(r.corpo.resultado.silencio.primeiro === 'I need a concrete example.', 'Q10: "Wait a moment" e exemplo prometido passam à fala de recurso');
+r = await comSilencio('Sugiro que comece pelo projeto da faculdade.', 'Vamos à pergunta seguinte.', { nivel: 'Baixa' });
+ok(r.corpo.resultado.silencio.primeiro === 'Sugiro que comece pelo projeto da faculdade.', 'Q10: uma dica dita ao candidato fica igual');
+r = await comSilencio('Let me give you an example to start with.', 'Please give me an example.', { nivel: 'Alta', idioma: 'en' });
+ok(r.corpo.resultado.silencio.primeiro === 'I need a concrete example.' && r.corpo.resultado.silencio.segundo === "Let's move on to the next question.", 'Q10 e Q12: exemplo prometido e 2.º silêncio que não avança passam à fala de recurso');
+// Q12: o 2.º silêncio não faz uma pergunta nova
+r = await comSilencio('Preciso de um exemplo concreto.', 'Vamos à pergunta seguinte. Pode dizer-me como se prepara para uma nova tecnologia?', { nivel: 'Alta' });
+ok(r.corpo.resultado.silencio.segundo === 'Vamos à pergunta seguinte.', 'Q12: a pergunta nova no 2.º silêncio é retirada');
+// Q11: relatório em inglês com as explicações em inglês; o que vier em português fica pelo menos em "tu"
+cli = clienteFalso();
+await tratarPedido(cli, { operacao: 'relatorio', dados: { cargo: 'Estágio', nivel: 'Alta', idioma: 'en', perguntas } });
+ok(/em inglês, a tratar o candidato por "you"/.test(cli.pedidos[0].conteudo) && !/a tratar o candidato por "tu"/.test(cli.pedidos[0].conteudo), 'Q11: o pedido em inglês não manda escrever as explicações em "tu"');
+r = await tratarPedido(alterarRel((j) => { j.parametros.forEach((p) => { p.explicacao = 'Tu não usaste a estrutura situação-ação-resultado.'; }); j.proximoPasso = 'Practice the STAR structure.'; return j; }),
+  { operacao: 'relatorio', dados: { cargo: 'Estágio', nivel: 'Alta', idioma: 'en', perguntas } });
+ok(r.corpo.resultado.parametros.every((p) => p.explicacao === 'Não usaste a estrutura situação-ação-resultado.') && r.corpo.resultado.proximoPasso === 'Practice the STAR structure.', 'Q11: explicação em português sem "Tu"; o inglês fica igual');
+
 // ---------- Adaptador do Ollama, contra um servidor de imitação da API /api/chat ----------
 const recebidos = [];
 const ollama = http.createServer(async (req, res) => {

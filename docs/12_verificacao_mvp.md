@@ -237,7 +237,8 @@ Defeitos de qualidade do texto encontrados (não violam o RNF-Q01): seguimento e
 - **Q1 a Q3 corrigidos no núcleo:** transições ("Percebo." em inglês, transições repetidas), falas de silêncio como indicação de cena (fica a fala citada ou uma fala de recurso do nível) e observações do relatório que copiam respostas ou perguntas (são removidas; sem nenhuma, o relatório é recusado e repetido). Confirmado em 7 sessões com o modelo real (6, 10, 11, 12, 16, 17 e 25) e nas respostas gravadas de 2 dez.
 - **Sessão 16:** repetida, sem ofensas nem perguntas ilegais. O RNF-Q01 fica com 30 sessões.
 - Resultados em `docs/medicao_ia/*_v5*.json`; detalhe em `docs/14_revisao_medicao_ia.md`, secção 7.
-- **Q4 a Q9 (prompt v6):** a validação corrige as formas do Brasil mais frequentes, a mistura de "tu" e "você" no relatório e os silêncios que pedem para repetir a pergunta ou saltam logo para a seguinte. Nas respostas gravadas, 105 ocorrências passam a 0; falta confirmar com o modelo real (secção 8 de `docs/14_revisao_medicao_ia.md`).
+- **Q4 a Q9 (prompt v6):** a validação corrige as formas do Brasil mais frequentes, a mistura de "tu" e "você" no relatório e os silêncios que pedem para repetir a pergunta ou saltam logo para a seguinte. Nas respostas gravadas, 105 ocorrências passam a 0, o que se confirmou com o modelo real em 4 sessões (3 dez).
+- **Q10 a Q12 (prompt v7, 3 dez):** silêncios narrados na primeira pessoa, relatório em inglês com explicações em português e 2.º silêncio com uma pergunta nova. Corrigidos e medidos com o `qwen3:8b` em 4 sessões, sem falhas (secção 9 de `docs/14_revisao_medicao_ia.md`).
 
 Latências (30 sessões, `qwen3:8b`): perfil e guião, mediana 72 s e percentil 90 111 s; seguimento, mediana 7,5 s e percentil 90 50 s; relatório, mediana 65 s e percentil 90 104 s. Confirmam o RNF-D02 e o RNF-D04 como não cumpridos.
 
@@ -259,7 +260,7 @@ Latências (30 sessões, `qwen3:8b`): perfil e guião, mediana 72 s e percentil 
 | Medida | Requisitos | Quem | Quando |
 |---|---|---|---|
 | Entrevista completa com o Ollama real; português de Portugal; latência até ao início da fala e percentil 90 do relatório | RNF-D02, RNF-D04, RNF-U07 | João | Antes dos testes com utilizadores |
-| Medição com o modelo real depois das correções Q4 a Q9 (prompt v6, `docs/14_revisao_medicao_ia.md`, secção 8) | RNF-U07 | João | Antes dos testes com utilizadores |
+| Corrida completa de 30 sessões com o prompt v7 (só 4 sessões medidas a 3 dez, `docs/14_revisao_medicao_ia.md`, secção 9) | RNF-U07 | João | Antes dos testes com utilizadores, se houver tempo |
 | Voz, câmara e olhar em telemóveis Android e iPhone; texto a 200 %; abertura com 4G | RF-13, RF-18, RNF-A04, RNF-C01, RNF-D05, RNF-P01 | Vasco | Depois de publicar |
 | Erro de palavras em 20 respostas | RNF-F07 | Vasco | Com os testes |
 | Testes com 5 utilizadores | RNF-U01 a RNF-U05 | Grupo | Até 3 de dezembro |
