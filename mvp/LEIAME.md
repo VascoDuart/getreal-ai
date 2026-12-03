@@ -111,7 +111,7 @@ Arquitetura: site estático no Netlify; conta e dados no Supabase; a Edge Functi
 
 ### 2.1 Supabase (plano gratuito)
 1. Criar o projeto numa região da União Europeia (RNF-P05).
-2. SQL Editor: colar e correr `supabase/schema.sql` (correr de novo depois de cada alteração ao esquema; apaga e recria as tabelas). A função `ia` usa a chave de serviço (`SUPABASE_SERVICE_ROLE_KEY`, que o Supabase dá às funções sem ser preciso defini-la) só para devolver a entrevista quando o perfil não é gerado.
+2. SQL Editor: colar e correr `supabase/schema.sql` (correr de novo depois de cada alteração ao esquema; apaga e recria as tabelas). **Atenção aos acentos:** copiar o texto de um editor que leia o ficheiro sem ser em UTF-8 estraga os acentos ("Média" fica "M√©dia") e as regras passam a recusar os valores da app (a 3 dez, "Não foi possível guardar a configuração" no site publicado). Para evitar, correr pelo CLI, que lê o ficheiro em UTF-8: `npx supabase db query --remote=<ref> --yes -f supabase/schema.sql`. A função `ia` usa a chave de serviço (`SUPABASE_SERVICE_ROLE_KEY`, que o Supabase dá às funções sem ser preciso defini-la) só para devolver a entrevista quando o perfil não é gerado.
 3. Authentication > Sign In / Providers > Email: ativo. "Confirm email" pode ficar ligado (a aplicação mostra "Confirma o teu e-mail") ou desligado para os testes.
 4. Authentication > Rate Limits: limitar a criação de contas por endereço IP (RNF-S08: no máximo 3 por hora).
 5. Authentication > URL Configuration: em "Site URL", o endereço do Netlify (necessário para a ligação de recuperação da palavra-passe).
